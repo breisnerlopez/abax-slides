@@ -182,24 +182,34 @@ Los placeholders siguen la convención `[texto entre corchetes]`:
 | `[Texto]` | Texto libre obligatorio | `[Nombre del Proyecto]` |
 | `[Clave \| valor por defecto]` | Texto opcional con default | `[Título Slide 2 \| Resumen ejecutivo]` |
 | `[DD/MM/AAAA]` | Fecha | `[01/01/2026]` |
+| `[DD/MM HH:MM]` | Fecha + hora (timestamps de incidente) | `[14/05 09:23]` |
+| `[HH:MM]` | Hora | `[09:23]` |
 | `[##]` | Número entero | `[25]` |
-| `[##.#] %` | Porcentaje | `[85.5] %` |
+| `[##] %` | Porcentaje entero | `[85] %` |
+| `[##.#] %` | Porcentaje con decimal | `[85.5] %` |
 | `[Verde / Ámbar / Rojo]` | Semáforo | `[Verde]` |
+| `[Tema \| theme-navy]` | Tema visual (clase del `<body>`) | `theme-navy`, `theme-graphite`, `theme-bronze` |
 
 **Placeholders con default**: si el JSON no incluye la clave (o la incluye vacía), la tool inyecta el valor por defecto definido en la plantilla. Útil para títulos de slide, eyebrows y otros textos que rara vez se personalizan.
+
+**Versión completa vs express**: cada plantilla incluye su versión completa (8–11 slides) y una versión express (3 slides: portada + resumen + decisiones). Ambas viven en el mismo `index.html`, separadas por un tag `Express` en el encabezado.
 
 ### Componentes Reutilizables
 
 Ver `templates-pack/components.html` para el catálogo completo:
 
-- KPI cards (`.kpi`)
+- KPI cards (`.kpi`) y grids de KPI (`.kpi-grid--3/--4/--5/--6`)
 - Tablas ejecutivas (`.exec-table`)
-- Semáforos (`.chip--green/amber/red`)
-- Timeline (`.timeline--h/v`)
+- Semáforos chip (`.chip--green/amber/red`) y dot inline (`.dot--green/amber/red`)
+- Timeline horizontal/vertical (`.timeline--h/v`)
 - Roadmap (`.roadmap`)
 - Matriz de riesgos (`.risk-matrix`)
 - Bloque de decisión (`.decision`)
 - Plan de acción (`.action-plan`)
+- Panel con cabecera (`.panel` + `.panel__head` + `.panel__title`)
+- Fact list (`.fact-list` + `.fact` + `.fact__k` + `.fact__v`)
+- Callouts (`.callout--brand/accent/green/amber/red`)
+- Utilidades tipográficas (`.mono`, `.muted`, `.is-emph`, `.is-meta`, `.is-num`, `.eyebrow`, `.title`)
 
 ---
 

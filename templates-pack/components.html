@@ -53,7 +53,7 @@
       <div>
         <p class="eyebrow"><a href="index.html" class="back-link">← Volver al índice</a></p>
         <h1>Catálogo de componentes</h1>
-        <p>Once componentes reutilizables que comparten todas las plantillas. Copia el HTML y úsalo en cualquier slide.</p>
+        <p>Componentes y utilidades reutilizables que comparten todas las plantillas. Copia el HTML y úsalo en cualquier slide.</p>
       </div>
       <span class="tag">v1.0</span>
     </header>
@@ -318,6 +318,99 @@
             <div class="callout callout--accent"><span class="callout__label">Foco 2</span><p class="callout__title">Integraciones</p></div>
             <div class="callout callout--brand"><span class="callout__label">Foco 3</span><p class="callout__title">Operación</p></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEMÁFORO INLINE (DOT) ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Semáforo inline (dot)</h2>
+          <p>Punto de estado para usar en línea con texto: estados de KPI, listas y tablas. Variante "compacta" del chip.</p>
+          <code class="component__class">.dot · .dot--green/amber/red</code>
+        </div>
+        <div class="demo" style="display:flex;flex-direction:column;gap:8px;">
+          <p><span class="dot dot--green"></span> Servicio operativo</p>
+          <p><span class="dot dot--amber"></span> Servicio degradado</p>
+          <p><span class="dot dot--red"></span> Servicio caído</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FACT LIST ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Fact list (pares clave-valor)</h2>
+          <p>Lista compacta de metadatos. Ideal para fichas de sistema, definiciones técnicas o resúmenes en sidebar.</p>
+          <code class="component__class">.fact-list · .fact · .fact__k · .fact__v</code>
+        </div>
+        <div class="demo">
+          <div class="fact-list">
+            <div class="fact"><span class="fact__k">Sistema</span><span class="fact__v">Core bancario</span></div>
+            <div class="fact"><span class="fact__k">Ambiente</span><span class="fact__v mono">prod-eu-west-1</span></div>
+            <div class="fact"><span class="fact__k">SLA</span><span class="fact__v">99.95% / mes</span></div>
+            <div class="fact"><span class="fact__k">Responsable</span><span class="fact__v">Equipo Pagos</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PANEL ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Panel (caja con cabecera)</h2>
+          <p>Contenedor con título y meta para agrupar contenido relacionado: top N, resumen lateral, leyendas.</p>
+          <code class="component__class">.panel · .panel__head · .panel__title</code>
+        </div>
+        <div class="demo">
+          <div class="panel">
+            <div class="panel__head">
+              <h3 class="panel__title">Top 3 riesgos</h3>
+              <span class="muted mono">priorizados</span>
+            </div>
+            <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;">
+              <li><strong>Caída del proveedor de pagos</strong><br/><span class="muted" style="font-size:var(--t-small)">Crítico · Pagos</span></li>
+              <li><strong>Saturación de la BD principal</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto · Plataforma</span></li>
+              <li><strong>Vencimiento de certificados TLS</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto · Seguridad</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UTILIDADES TIPOGRÁFICAS ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Utilidades tipográficas</h2>
+          <p>Clases atómicas usadas en celdas, metadatos y números para mantener el ritmo visual entre plantillas.</p>
+          <code class="component__class">.mono · .muted · .is-emph · .is-meta · .is-num · .eyebrow · .title</code>
+        </div>
+        <div class="demo" style="display:flex;flex-direction:column;gap:10px;">
+          <p><code class="mono">.mono</code> — <span class="mono">monospace para IDs, paths, comandos</span></p>
+          <p><code class="mono">.muted</code> — <span class="muted">texto secundario / atenuado</span></p>
+          <p><code class="mono">.is-emph</code> — <span class="is-emph">énfasis en celda de tabla</span></p>
+          <p><code class="mono">.is-meta</code> — <span class="is-meta">meta en celda de tabla (responsable, etiqueta)</span></p>
+          <p><code class="mono">.is-num</code> — <span class="is-num">número alineado a la derecha en tabla</span></p>
+          <p><code class="mono">.eyebrow</code> — <span class="eyebrow">eyebrow encima de un título</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GRIDS / KPI GRIDS ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Grids predefinidos</h2>
+          <p>Layouts de columna fija que las plantillas usan para alinear KPI cards, callouts y bloques de contenido.</p>
+          <code class="component__class">.grid · .grid-2 / -3 / -4 / -5 · .kpi-grid · .kpi-grid--3 / --4 / --5 / --6</code>
+        </div>
+        <div class="demo" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="grid grid-3"><div class="callout"><span class="callout__label">Col 1</span><p class="callout__title">grid-3</p></div><div class="callout"><span class="callout__label">Col 2</span><p class="callout__title">grid-3</p></div><div class="callout"><span class="callout__label">Col 3</span><p class="callout__title">grid-3</p></div></div>
+          <div class="kpi-grid kpi-grid--4"><div class="kpi"><span class="kpi__label">A</span><span class="kpi__value">12</span></div><div class="kpi"><span class="kpi__label">B</span><span class="kpi__value">34</span></div><div class="kpi"><span class="kpi__label">C</span><span class="kpi__value">56</span></div><div class="kpi"><span class="kpi__label">D</span><span class="kpi__value">78</span></div></div>
         </div>
       </div>
     </section>
