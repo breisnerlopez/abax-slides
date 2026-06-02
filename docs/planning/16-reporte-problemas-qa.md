@@ -1,7 +1,17 @@
 # Reporte de Problemas - Templates y Presentaciones Generadas
 
 ## Fecha: 24 Mayo 2026
-## Estado: REQUIERE CORRECCIÓN
+## Estado: ✅ RESUELTO (ver cierre al final)
+
+> **Nota de cierre**: todos los problemas críticos descritos en este reporte
+> fueron corregidos en `presentation.ts` / `presentation-helpers.ts` (CSS inline,
+> deck.js inline, reemplazo del 100% de placeholders, filtrado de atributos HTML).
+> El detalle de la validación final está en
+> **[docs/qa/test-results.md](../qa/test-results.md)**:
+> 494/494 placeholders reemplazados en las 7 presentaciones de prueba.
+>
+> Este documento se conserva como histórico de la fase 5 QA y para trazar el
+> origen de cada corrección hecha sobre la tool.
 
 ---
 
@@ -234,12 +244,11 @@ function createProjectDir(projectName: string, version: number): string {
 
 ## Próximos Pasos
 
-1. **Revisar este reporte** con el equipo
-2. **Priorizar correcciones** según impacto
-3. **Implementar soluciones** en presentation.ts
-4. **Actualizar pruebas** para validar estilos y placeholders
-5. **Regenerar presentaciones** con código corregido
-6. **Volver a subir** ZIPs corregidos a FerriShare
+1. ✅ **Revisar este reporte** con el equipo
+2. ✅ **Priorizar correcciones** según impacto
+3. ✅ **Implementar soluciones** en presentation.ts (ver `presentation-helpers.ts`)
+4. ✅ **Actualizar pruebas** para validar estilos y placeholders (`tests/quality/validation.test.ts`)
+5. ✅ **Regenerar presentaciones** con código corregido
 
 ---
 

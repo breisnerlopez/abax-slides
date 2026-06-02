@@ -98,7 +98,7 @@ Abre `templates/0X-…/index.html` y reemplaza los placeholders por contenido re
 <span class="ph">[Estado]</span> ←  cambia a:  <span class="ph">Verde</span>
 ```
 
-Convención de placeholders:
+Convención de placeholders (ejemplos típicos para edición manual):
 
 | Tipo | Placeholder |
 |---|---|
@@ -107,7 +107,13 @@ Convención de placeholders:
 | Responsable | `[Responsable / Equipo]` |
 | Fecha | `[DD/MM/AAAA]` |
 | Cantidad | `[##]` |
-| Métrica | `[Métrica]` o `[##.#] %` |
+| Porcentaje | `[##.#] %` |
+| Semáforo | `[Verde / Ámbar / Rojo]` |
+| Tema | `[Tema | theme-navy]` *(opciones: `theme-navy`, `theme-graphite`, `theme-bronze`)* |
+| Texto con default | `[Clave \| valor por defecto]` *(usado por el agente; si no se personaliza, queda el default)* |
+
+> Para el detalle formal del parser usado por el agente (`/presentacion`) ver la
+> sección **Placeholders** en el [README raíz](../README.md#placeholders).
 
 ### Cambiar el estado de un semáforo
 

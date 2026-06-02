@@ -51,7 +51,16 @@
 
 | # | Documento | Propósito | Autor |
 |---|-----------|-----------|-------|
-| 16 | [Reporte Problemas QA](./16-reporte-problemas-qa.md) | Problemas encontrados en pruebas E2E | QA |
+| 16 | [Reporte Problemas QA](./16-reporte-problemas-qa.md) | Problemas encontrados en pruebas E2E (cerrado) | QA |
+
+Documentos QA fuera de `planning/`:
+
+| Documento | Propósito |
+|-----------|-----------|
+| [docs/qa/test-results.md](../qa/test-results.md) | Resultado final de la suite (89/92, validación 100%) |
+| [docs/qa-report.md](../qa-report.md) | Reporte ejecutivo de QA |
+| [docs/qa-validation-guide.md](../qa-validation-guide.md) | Guía de las pruebas de calidad |
+| [docs/qa-interactive-session.md](../qa-interactive-session.md) | Sesión interactiva de validación |
 
 ---
 
@@ -136,10 +145,10 @@ La creación de presentaciones ejecutivas consume 4-8 horas por presentación, c
 | Pruebas Unitarias | ✅ Completo | 41 pruebas pasando |
 | Pruebas Integración | ✅ Completo | 8 pruebas pasando |
 | Pruebas E2E | ✅ Completo | 22 pruebas pasando |
-| Pruebas Validación Calidad | ⚠️ Fallan | `tests/quality/validation.test.ts` |
-| Reporte Problemas | ⚠️ Requiere corrección | Documento 16 |
+| Pruebas Validación Calidad | ✅ Completo | 494/494 placeholders, CSS y JS inline |
+| Reporte Problemas | ✅ Cerrado | Documento 16 (ver nota de cierre) |
 
-**Conclusión:** Fase 0, 1, 2, 3 y 4 completas. Fase 5 QA identificó problemas críticos en generación.
+**Conclusión:** Fase 0–5 completas. Los problemas detectados en la fase 5 (CSS, placeholders, deck.js) fueron corregidos; quedan 3 pruebas E2E que fallan por ejecución paralela del historial, no por calidad de salida — ver [docs/qa/test-results.md](../qa/test-results.md).
 
 ---
 
@@ -185,17 +194,16 @@ Presentación generada en presentations/{nombre}-v{version}/
 
 ## Próximos Pasos
 
-### Fase 5: Correcciones QA (Prioridad Alta)
-1. Corregir `presentation.ts` para incluir CSS inline
-2. Reemplazar TODOS los placeholders en generación
-3. Copiar assets y dependencias
-4. Regenerar presentaciones de prueba
-5. Validar que HTML se ve correctamente en navegador
-
 ### Fase 6: Cierre
 1. Testing de aceptación con usuario real
 2. Documentación de usuario final
 3. Retrospectiva y cierre del proyecto
+
+### Mejoras Identificadas (post-V1)
+1. Sanitización adicional de inputs en la tool (paths, JSON)
+2. Modo express con argumentos al comando
+3. Edición de versión existente (precarga `data.json`)
+4. Subcomandos `list` / `open` para gestionar presentaciones generadas
 
 ---
 

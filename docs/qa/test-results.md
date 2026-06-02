@@ -155,11 +155,11 @@ npm run test:coverage
 
 | Archivo | Contenido |
 |---------|-----------|
-| `docs/planning/16-reporte-problemas-qa.md` | Reporte de problemas (ACTUALIZADO) |
-| `docs/qa-validation-guide.md` | Guía de pruebas de calidad |
-| `docs/planning/README.md` | Índice de documentación |
+| [`../planning/16-reporte-problemas-qa.md`](../planning/16-reporte-problemas-qa.md) | Reporte original de problemas (cerrado) |
+| [`../qa-validation-guide.md`](../qa-validation-guide.md) | Guía de pruebas de calidad |
+| [`../planning/README.md`](../planning/README.md) | Índice de documentación |
 | `tests/quality/validation.test.ts` | Pruebas de validación |
-| `presentations/validation-report.md` | Reporte de validación |
+| [`../../presentations/validation-report.md`](../../presentations/validation-report.md) | Reporte de validación generado por la tool |
 
 ---
 

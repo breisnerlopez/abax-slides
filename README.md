@@ -319,9 +319,11 @@ La tool está en `.opencode/tools/presentation.ts`. Para cambios:
 
 ## Documentación
 
-- [README Principal](./README.md) - Este documento
-- [Pack de Plantillas](./templates-pack/README.md) - Documentación del templates-pack
-- [Planificación](./docs/planning/README.md) - Índice de documentación de producto
+- [Pack de Plantillas](./templates-pack/README.md) — Guía de edición manual de plantillas y componentes
+- [Planificación](./docs/planning/README.md) — Índice de documentación de producto (fases 0–5)
+- [Resultados de pruebas](./docs/qa/test-results.md) — Estado final de la suite (validación 100%)
+- [Reporte de QA](./docs/qa-report.md) — Resumen ejecutivo de QA
+- [Guía de validación](./docs/qa-validation-guide.md) — Cómo correr y leer las pruebas de calidad
 
 ---
 
