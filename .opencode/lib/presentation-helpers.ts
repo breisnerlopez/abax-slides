@@ -5,8 +5,30 @@
 import * as fs from "fs";
 import * as path from "path";
 
-export const PRESENTATIONS_DIR = path.join(process.cwd(), "presentations");
+const ROOT_DIR =
+  process.env.SLIDEDECK_ROOT_DIR ?? process.cwd();
+
+export const PRESENTATIONS_DIR =
+  process.env.SLIDEDECK_PRESENTATIONS_DIR ?? path.join(ROOT_DIR, "presentations");
+
+export const TEMPLATES_DIR =
+  process.env.SLIDEDECK_TEMPLATES_DIR ??
+  path.join(ROOT_DIR, "templates-pack", "templates");
+
 export const HISTORY_FILE = path.join(PRESENTATIONS_DIR, ".history", "index.json");
+
+const PROJECT_NAME_RE = /^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$/;
+
+export function isValidProjectName(name: string): boolean {
+  return PROJECT_NAME_RE.test(name);
+}
+
+export function isInsideDir(child: string, parent: string): boolean {
+  const c = path.resolve(child);
+  const p = path.resolve(parent);
+  const rel = path.relative(p, c);
+  return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+}
 
 export interface PresentationData {
   [key: string]: string | number | boolean;

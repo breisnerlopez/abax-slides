@@ -16,6 +16,9 @@ import {
   createProjectDir,
   generateHTML,
   validateHTML,
+  isValidProjectName,
+  isInsideDir,
+  TEMPLATES_DIR,
   type PresentationData,
   type VersionData,
 } from "../lib/presentation-helpers";
@@ -66,13 +69,29 @@ export default tool({
 
 function toResult(payload: unknown) {
   const text = typeof payload === "string" ? payload : JSON.stringify(payload, null, 2);
-  return { output: text, metadata: typeof payload === "object" && payload !== null ? (payload as any) : undefined };
+  const metadata =
+    typeof payload === "object" && payload !== null
+      ? (payload as Record<string, unknown>)
+      : undefined;
+  return { output: text, metadata };
 }
 
 function handleGenerate(params: { projectName?: string; templatePath?: string; data?: string }) {
   try {
     if (!params.projectName || !params.templatePath || !params.data) {
       return toResult({ error: "Faltan parámetros requeridos: projectName, templatePath, data" });
+    }
+    if (!isValidProjectName(params.projectName)) {
+      return toResult({
+        error:
+          "projectName inválido: usa kebab-case (a-z, 0-9, '-'), entre 1 y 50 caracteres, " +
+          "sin empezar ni terminar con '-'",
+      });
+    }
+    if (!isInsideDir(params.templatePath, TEMPLATES_DIR)) {
+      return toResult({
+        error: `templatePath debe estar dentro de ${TEMPLATES_DIR}`,
+      });
     }
     if (!fs.existsSync(params.templatePath)) {
       return toResult({ error: `Plantilla no encontrada: ${params.templatePath}` });
@@ -83,6 +102,9 @@ function handleGenerate(params: { projectName?: string; templatePath?: string; d
       parsedData = JSON.parse(params.data);
     } catch {
       return toResult({ error: "Datos no son un JSON válido" });
+    }
+    if (typeof parsedData !== "object" || parsedData === null || Array.isArray(parsedData)) {
+      return toResult({ error: "Datos deben ser un objeto JSON (no array, no primitivo)" });
     }
 
     const history = loadHistory();
@@ -216,15 +238,16 @@ function handleDiff(params: { projectName?: string; version?: number }) {
       v2 = project.versions[project.versions.length - 2];
     }
 
+    type Cell = PresentationData[string];
     const changes = {
-      added: {} as Record<string, any>,
-      removed: {} as Record<string, any>,
-      changed: {} as Record<string, { old: any; new: any }>,
+      added: {} as Record<string, Cell>,
+      removed: {} as Record<string, Cell>,
+      changed: {} as Record<string, { old: Cell; new: Cell }>,
     };
     for (const [key, value] of Object.entries(v1.data)) {
       if (!(key in v2.data)) changes.added[key] = value;
-      else if (JSON.stringify((v2.data as any)[key]) !== JSON.stringify(value))
-        changes.changed[key] = { old: (v2.data as any)[key], new: value };
+      else if (JSON.stringify(v2.data[key]) !== JSON.stringify(value))
+        changes.changed[key] = { old: v2.data[key], new: value };
     }
     for (const [key, value] of Object.entries(v2.data)) {
       if (!(key in v1.data)) changes.removed[key] = value;

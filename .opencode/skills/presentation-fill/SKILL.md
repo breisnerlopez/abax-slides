@@ -47,9 +47,13 @@ Los placeholders siguen estos patrones según la documentación del templates-pa
 | [Texto entre corchetes] | Texto libre obligatorio | [Nombre del Proyecto] | Cualquier texto — se PREGUNTA |
 | [Clave \| valor por defecto] | Texto opcional con default | [Título Slide 2 \| Resumen ejecutivo] | Si el usuario no personaliza, se inyecta el default — NO se pregunta uno a uno |
 | [DD/MM/AAAA] | Fecha | [01/01/2026] | Formato de fecha europeo |
+| [DD/MM HH:MM] | Fecha + hora | [14/05 09:23] | Timestamps de incidente |
+| [HH:MM] | Hora | [09:23] | Hora del día (24h) |
 | [##] | Número entero | [25] | Número sin decimales |
-| [##.#] % | Porcentaje | [85.5] % | Número con un decimal seguido de % |
+| [##] % | Porcentaje entero | [85] % | Número entero seguido de % |
+| [##.#] % | Porcentaje con decimal | [85.5] % | Número con un decimal seguido de % |
 | [Verde / Ámbar / Rojo] | Semáforo | Verde | Valor debe ser uno de los opciones separados por / |
+| [Tema \| theme-navy] | Tema visual (placeholder fijo) | theme-navy | `theme-navy` (default) \| `theme-graphite` \| `theme-bronze` |
 
 ### Detección de defaults
 Un placeholder con un `|` dentro del corchete tiene la forma `[clave | valor por defecto]`:
@@ -71,11 +75,16 @@ Los placeholders se agrupan naturalmente por:
 Todos los placeholders se consideran obligatorios a menos que la plantilla indique lo contrario (mediante comentarios o convenciones).
 
 ### Validación de Formatos
-- Texto: Cualquier valor no vacío
-- Fecha: Debe coincidir con regex /^\d{2}\/\d{2}\/\d{4}$/ y ser una fecha válida
-- Número entero: Debe coincidir con regex /^\d+$/
-- Porcentaje: Debe coincidir con regex /^\d+\.\d+$/ y estar entre 0 y 100
-- Semáforo: Debe coincidir exactamente con una de las opciones (case-insensitive)
+- **Texto**: cualquier valor no vacío
+- **Fecha `[DD/MM/AAAA]`**:
+  1. Debe coincidir con regex `/^\d{2}\/\d{2}\/\d{4}$/`
+  2. Además debe ser una **fecha real**: construir `new Date(año, mes-1, día)` y verificar que `getDate()`, `getMonth()+1` y `getFullYear()` coincidan con los valores parseados (rechaza `30/02/2026`, `31/04/2026`, etc.)
+- **Fecha + hora `[DD/MM HH:MM]`**: regex `/^\d{2}\/\d{2}\s\d{2}:\d{2}$/` + validación de día/mes (mismo método) + horas 0–23 + minutos 0–59
+- **Hora `[HH:MM]`**: regex `/^\d{2}:\d{2}$/` + horas 0–23 + minutos 0–59
+- **Número entero**: regex `/^\d+$/`
+- **Porcentaje**: regex `/^\d+(\.\d+)?$/` (acepta entero `85` o decimal `85.5`) y valor entre 0 y 100
+- **Semáforo**: debe coincidir exactamente con una de las opciones (case-insensitive)
+- **Tema** (cuando aplica): debe ser `theme-navy`, `theme-graphite` o `theme-bronze`
 
 ### Validación de Completitud
 Después de recopilar todos los datos, verificar que no queden placeholders sin llenar.

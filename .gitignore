@@ -22,3 +22,8 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+
+# Artefactos de tests (presentaciones con timestamp ISO en el nombre)
+presentations/*T*-*-*Z-v*/
+presentations/.qa-runs/
+presentations/.qa-evidence/2*.json
