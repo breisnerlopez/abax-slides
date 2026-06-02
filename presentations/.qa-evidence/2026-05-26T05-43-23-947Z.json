@@ -1,0 +1,14 @@
+{
+  "runId": "2026-05-26T05-43-23-947Z",
+  "createdAt": "2026-05-26T05:43:24.584Z",
+  "suite": "generate-all-presentations",
+  "dirsCreated": [
+    "comite-ejecutivo-q2-2026-05-26T05-43-23-947Z-v1",
+    "incidente-pagos-mayo-2026-05-26T05-43-23-947Z-v1",
+    "roadmap-transformacion-digital-2026-05-26T05-43-23-947Z-v1",
+    "propuesta-cloud-aws-2026-05-26T05-43-23-947Z-v1",
+    "riesgos-proyecto-sap-2026-05-26T05-43-23-947Z-v1",
+    "equipos-squads-agiles-2026-05-26T05-43-23-947Z-v1",
+    "rollout-migracion-cloud-2026-05-26T05-43-23-947Z-v1"
+  ]
+}

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pack de Plantillas Ejecutivas — Jefatura de Aplicaciones</title>
+  <link rel="stylesheet" href="shared/slide-deck.css" />
+  <link rel="stylesheet" href="shared/components.css" />
+  <style>
+    body { background: oklch(0.97 0.005 250); }
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 56px 96px;
+    }
+    .page__head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page__head h1 {
+      font-size: 44px;
+      letter-spacing: var(--tracking-tight);
+      font-weight: 600;
+      margin: 8px 0 0;
+      line-height: 1.1;
+    }
+    .page__head p {
+      color: var(--ink-2);
+      font-size: var(--t-h3);
+      margin: 8px 0 0;
+      max-width: 60ch;
+    }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      gap: 20px;
+      align-items: start;
+      padding: 24px 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 120ms, box-shadow 120ms, transform 120ms;
+    }
+    .card:hover {
+      border-color: var(--ink-3);
+      box-shadow: var(--shadow-1);
+    }
+    .card__num {
+      font-family: var(--font-mono);
+      font-size: 44px;
+      letter-spacing: var(--tracking-tight);
+      color: var(--ink-3);
+      line-height: 1;
+    }
+    .card__title { font-size: var(--t-h3); font-weight: 600; margin: 0 0 4px; }
+    .card__desc { font-size: var(--t-small); color: var(--ink-2); margin: 0; line-height: 1.4; }
+    .card__meta { font-family: var(--font-mono); font-size: var(--t-micro); color: var(--ink-3); margin-top: 8px; letter-spacing: var(--tracking-meta); text-transform: uppercase; }
+    .card__arrow {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--ink-3);
+      align-self: center;
+    }
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .resources .card { grid-template-columns: 1fr auto; padding: 18px 20px; }
+    .section-head {
+      display: flex; align-items: baseline; gap: 14px;
+      margin: 48px 0 0;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-meta);
+      font-size: var(--t-small);
+      color: var(--ink-3);
+    }
+    .section-head::after {
+      content: ""; flex: 1; height: 1px; background: var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="page__head">
+      <div>
+        <p class="eyebrow">Pack de plantillas ejecutivas</p>
+        <h1>Jefatura de Aplicaciones<br/>Plantillas de presentación</h1>
+        <p>Ocho formatos ejecutivos para el día a día: comité, roadmap, post mortem, business case, arquitectura, riesgos, equipos y despliegue. Diseño 16:9, sobrio, listo para editar.</p>
+      </div>
+      <div class="stack-tight" style="text-align:right;">
+        <span class="tag">v1.0</span>
+        <span class="muted mono" style="font-size:var(--t-micro);letter-spacing:var(--tracking-meta);text-transform:uppercase;">Mayo 2026</span>
+      </div>
+    </header>
+
+    <div class="section-head">Plantillas — 8 formatos</div>
+    <nav class="toc">
+      <a class="card" href="templates/01-ejecutivo-comite/index.html">
+        <span class="card__num">01</span>
+        <div>
+          <h3 class="card__title">Ejecutivo / Comité</h3>
+          <p class="card__desc">Estado general, semáforos, riesgos, bloqueos y decisiones requeridas.</p>
+          <p class="card__meta">8 slides + express · comité</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+      <a class="card" href="templates/02-roadmap/index.html">
+        <span class="card__num">02</span>
+        <div>
+          <h3 class="card__title">Roadmap / Estado de Proyectos</h3>
+          <p class="card__desc">Avance de iniciativas, fechas, dependencias, riesgos y entregables.</p>
+          <p class="card__meta">9 slides + express · portafolio</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+      <a class="card" href="templates/03-incidente-post-mortem/index.html">
+        <span class="card__num">03</span>
+        <div>
+          <h3 class="card__title">Incidente / Post Mortem</h3>
+          <p class="card__desc">Línea de tiempo, impacto, causa raíz y plan correctivo / preventivo.</p>
+          <p class="card__meta">10 slides + express · incidente</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+      <a class="card" href="templates/04-propuesta-business-case/index.html">
+        <span class="card__num">04</span>
+        <div>
+          <h3 class="card__title">Propuesta / Business Case</h3>
+          <p class="card__desc">Problema, solución, opciones, beneficios y decisión requerida.</p>
+          <p class="card__meta">10 slides + express · aprobación</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+      <a class="card" href="templates/05-arquitectura/index.html">
+        <span class="card__num">05</span>
+        <div>
+          <h3 class="card__title">Arquitectura / Solución Técnica</h3>
+          <p class="card__desc">Diseño, componentes, flujos, seguridad, observabilidad y riesgos.</p>
+          <p class="card__meta">11 slides + express · técnico</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+      <a class="card" href="templates/06-riesgos/index.html">
+        <span class="card__num">06</span>
+        <div>
+          <h3 class="card__title">Riesgos</h3>
+          <p class="card__desc">Matriz 3×3, top riesgos, mitigación por categoría y escalamientos.</p>
+          <p class="card__meta">10 slides + express · riesgos</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+      <a class="card" href="templates/07-equipos-squads/index.html">
+        <span class="card__num">07</span>
+        <div>
+          <h3 class="card__title">Seguimiento de Equipos / Squads</h3>
+          <p class="card__desc">Estado, foco, avance, carga, bloqueos y necesidades de cada squad.</p>
+          <p class="card__meta">9 slides + express · equipos</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+      <a class="card" href="templates/08-rollout-despliegue/index.html">
+        <span class="card__num">08</span>
+        <div>
+          <h3 class="card__title">Rollout / Despliegue</h3>
+          <p class="card__desc">Alcance, criterios, fases, monitoreo, rollback y comunicación.</p>
+          <p class="card__meta">11 slides + express · despliegue</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+    </nav>
+
+    <div class="section-head">Recursos</div>
+    <div class="resources">
+      <a class="card" href="examples/index.html">
+        <div>
+          <h3 class="card__title">Ejemplos · 24 escenarios</h3>
+          <p class="card__desc">Tres escenarios reales por plantilla — banca, retail, salud, fintech, infra…</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+      <a class="card" href="components.html">
+        <div>
+          <h3 class="card__title">Catálogo de componentes</h3>
+          <p class="card__desc">KPI cards, tablas, semáforos, timeline, matriz, checklist, decisión.</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+      <a class="card" href="README.md">
+        <div>
+          <h3 class="card__title">README · cómo usar el pack</h3>
+          <p class="card__desc">Cómo abrir, editar, cambiar colores y exportar a PDF.</p>
+        </div>
+        <span class="card__arrow">→</span>
+      </a>
+    </div>
+
+    <div class="section-head">Notas de uso</div>
+    <div class="grid grid-3" style="margin-top: 24px;">
+      <div class="callout">
+        <span class="callout__label">Navegación</span>
+        <p class="callout__title">Teclado y modos</p>
+        <p class="muted" style="margin:0;font-size:var(--t-small)">← / → para cambiar slide. <span class="mono">P</span> alterna vista total / presentación. <span class="mono">Esc</span> sale de presentación.</p>
+      </div>
+      <div class="callout">
+        <span class="callout__label">Exportar a PDF</span>
+        <p class="callout__title">Ctrl/Cmd + P</p>
+        <p class="muted" style="margin:0;font-size:var(--t-small)">Cada slide imprime en una página 16:9 (13.33 × 7.5 in). Selecciona "Bordes: ninguno" / "Background graphics: on".</p>
+      </div>
+      <div class="callout">
+        <span class="callout__label">Editar</span>
+        <p class="callout__title">HTML plano</p>
+        <p class="muted" style="margin:0;font-size:var(--t-small)">Sin minificar, sin compilación. Cualquier IA o editor (incluyendo OpenCode) puede leer y modificar el HTML y CSS directamente.</p>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

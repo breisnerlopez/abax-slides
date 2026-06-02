@@ -1,0 +1,12 @@
+/* Plantilla 01 — Ejecutivo / Comité
+   Importa los estilos compartidos del pack.
+   Para cambiar colores globalmente edita /shared/tokens.css
+   Para cambiar SOLO esta plantilla, sobrescribe variables aquí. */
+
+@import url("../../shared/slide-deck.css");
+@import url("../../shared/components.css");
+
+:root {
+  /* Acentos específicos de la plantilla (opcional) */
+  /* --brand: oklch(0.28 0.05 255); */
+}

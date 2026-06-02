@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Post Mortem — Pérdida de conexión BD</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-graphite">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header">
+        <span class="brand-mark">Tecnología · DBAs</span>
+        <span>Post Mortem · 01 / 10</span>
+      </header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background: var(--red);"></div>
+          <div>
+            <p class="cover__eyebrow" style="color: var(--red);">Ejemplo · INC-2026-201 · BD</p>
+            <h1 class="cover__title">Pérdida de Conexión<br/>BD Productiva · INC-2026-201</h1>
+            <p class="cover__subtitle">Pérdida total de conexión a BD crítica durante 4h08.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>Plataforma Operativa · BD Central</dd></div>
+            <div><dt>Fecha del incidente</dt><dd>08/05/2026</dd></div>
+            <div><dt>Severidad</dt><dd><span class="chip chip--red">Crítica</span></dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--green">Resuelto</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Confidencial · Comité de crisis</span>
+        <span>Pack de plantillas ejecutivas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — RESUMEN EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="02 Resumen ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-201 · BD Central · Plataforma Operativa · BD Central</span>
+        <span>02 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">02 · Resumen ejecutivo</p>
+          <h2 class="title">Resumen del incidente</h2>
+        </div>
+
+        <div class="grid grid-3" style="flex:1; align-items: stretch;">
+          <div class="callout callout--red" style="grid-column: span 2;">
+            <span class="callout__label">Qué ocurrió</span>
+            <p class="callout__title">Pérdida total de conexión a BD central por failover de storage. Toda la operativa caída por 4h08.</p>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Causa preliminar: Failover de storage con corrupción de réplica</p>
+          </div>
+          <div class="callout callout--brand">
+            <span class="callout__label">Estado actual</span>
+            <p class="callout__title">Resuelto · seguimiento abierto</p>
+            <p style="font-size:var(--t-small);margin:0;color:oklch(0.99 0.005 250 / 0.8)">Acción principal: Promoción de réplica de DR + restore de últimos 12 min</p>
+          </div>
+
+          <div class="kpi">
+            <span class="kpi__label">Cuándo ocurrió</span>
+            <span class="kpi__value" style="font-size:22px;">08/05 02:25</span>
+            <span class="kpi__meta">Hora aprox. de inicio</span>
+          </div>
+          <div class="kpi kpi--amber">
+            <span class="kpi__label">Duración</span>
+            <span class="kpi__value" style="font-size:22px;">02:17</span>
+            <span class="kpi__meta">Hasta normalización</span>
+          </div>
+          <div class="kpi kpi--red">
+            <span class="kpi__label">Impacto</span>
+            <span class="kpi__value" style="font-size:18px;line-height:1.3;font-weight:500">Operativa caída a nivel nacional · estimación S/ 1.2M en impacto · auditoría regulatoria abierta</span>
+            <span class="kpi__meta">— usuarios afectados</span>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>BD Central · Producción · 20/05/2026</span>
+        <span>02 — Resumen ejecutivo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — LÍNEA DE TIEMPO ===== -->
+    <section class="slide" data-screen-label="03 Línea de tiempo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-201 · BD Central · Plataforma Operativa · BD Central</span>
+        <span>03 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">03 · Línea de tiempo</p>
+          <h2 class="title">Cronología del incidente</h2>
+        </div>
+
+        <div class="timeline timeline--h">
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">02:25</span>
+            <p class="timeline__title">Inicio de afectación</p>
+            <span class="timeline__desc">Pérdida total BD productiva · 4h08</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">03:02</span>
+            <p class="timeline__title">Primer reporte / alerta</p>
+            <span class="timeline__desc">Monitor 24/7</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">04:55</span>
+            <p class="timeline__title">Escalamiento</p>
+            <span class="timeline__desc">Equipo DBA + Storage</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">06:25</span>
+            <p class="timeline__title">Acción de mitigación</p>
+            <span class="timeline__desc">Promoción de DR + restore de WAL</span>
+          </div>
+          <div class="timeline__step is-active">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">12:00</span>
+            <p class="timeline__title">Servicio estabilizado</p>
+            <span class="timeline__desc">Validado por Monitor 24/7</span>
+          </div>
+        </div>
+
+        <table class="exec-table" style="margin-top:8px;">
+          <thead><tr><th class="col-w-sm">Hora</th><th class="col-w-md">Evento</th><th>Detalle</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Detección</td><td>Pérdida de heartbeat de BD primaria</td><td class="is-meta">DBA Senior</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Diagnóstico</td><td>Confirmación de corrupción en réplica</td><td class="is-meta">Storage Team</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Comunicación</td><td>Decisión de promover DR</td><td class="is-meta">CTO + DBA</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Mitigación</td><td>Validación de integridad de DR</td><td class="is-meta">Compliance</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Cierre</td><td>Servicios restablecidos por capas</td><td class="is-meta">DBA Senior</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>BD Central · Producción · 08/05/2026</span>
+        <span>03 — Línea de tiempo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — IMPACTO OPERATIVO ===== -->
+    <section class="slide" data-screen-label="04 Impacto operativo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-201 · BD Central · Plataforma Operativa · BD Central</span>
+        <span>04 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">04 · Impacto operativo</p>
+          <h2 class="title">Alcance e impacto</h2>
+        </div>
+
+        <div class="kpi-grid kpi-grid--5">
+          <div class="kpi kpi--red"><span class="kpi__label">Usuarios afectados</span><span class="kpi__value">—</span><span class="kpi__meta">Toda la operación · ~280k usuarios</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Procesos afectados</span><span class="kpi__value">—</span><span class="kpi__meta">Operativa transaccional · integración</span></div>
+          <div class="kpi"><span class="kpi__label">Duración</span><span class="kpi__value">12:00</span><span class="kpi__meta">Tiempo estimado</span></div>
+          <div class="kpi"><span class="kpi__label">Alcance</span><span class="kpi__value" style="font-size:20px;">Nacional · todos los canales</span><span class="kpi__meta">Nacional</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Impacto negocio</span><span class="kpi__value" style="font-size:20px;">Operativa caída a nivel país</span><span class="kpi__meta">S/ 1.2M · multa potencial</span></div>
+        </div>
+
+        <div class="grid grid-2" style="flex:1;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Procesos afectados</h3><span class="muted mono">durante 12:00</span></div>
+            <ul style="margin:0;padding:0;list-style:none;">
+              <li class="checklist__item"><div class="check-box is-blocked"></div><div class="checklist__label"><strong>Operativa transaccional</strong><small>Caída total</small></div></li>
+              <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Reporting interno</strong><small>Caída total</small></div></li>
+              <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Integración con socios</strong><small>Caída total</small></div></li>
+              <li class="checklist__item" style="border:0"><div class="check-box is-checked"></div><div class="checklist__label"><strong>Procesos batch nocturnos</strong><small>Sin afectación reportada</small></div></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Resumen de afectación</h3></div>
+            <div class="fact-list" style="grid-template-columns: 1fr;">
+              <div class="fact"><span class="fact__k">Canal afectado</span><span class="fact__v">Todos los canales</span></div>
+              <div class="fact"><span class="fact__k">Tipo de error</span><span class="fact__v">Caída total</span></div>
+              <div class="fact"><span class="fact__k">Ventana</span><span class="fact__v">12:00 — 12:00</span></div>
+              <div class="fact"><span class="fact__k">SLA</span><span class="fact__v">No cumplido (RTO 1h)</span></div>
+              <div class="fact"><span class="fact__k">Reposición</span><span class="fact__v">Restore de transacciones desde logs binarios</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>BD Central · Producción · 15/06/2026</span>
+        <span>04 — Impacto operativo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — CAUSA RAÍZ ===== -->
+    <section class="slide" data-screen-label="05 Causa raíz">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-201 · BD Central · Plataforma Operativa · BD Central</span>
+        <span>05 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">05 · Causa raíz</p>
+          <h2 class="title">Análisis de causa raíz</h2>
+        </div>
+
+        <div class="grid grid-4" style="flex:1;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Técnica</h3><span class="chip chip--red">Causa principal</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Failover automático de storage SAN con corrupción de bloques en réplica primaria. Inconsistencia de WAL.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Componente</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">oracle-prod-01 · SAN-A</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Operativa</h3><span class="chip chip--amber">Contribuyente</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">DR no se ejecutaba en simulacro real desde hace 14 meses. Procedimiento desactualizado.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Equipo</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">Equipo DBA + Storage</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Proceso</h3><span class="chip">Brecha</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Política de DRP exigía simulacro semestral. No se cumplió.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Control</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">Simulacro DR semestral</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Monitoreo</h3><span class="chip chip--amber">Brecha</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Alerta de salud de réplica desactivada hace 8 meses por ruido.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Alerta</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">Lag de réplica > 30s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout--brand">
+          <span class="callout__label">Causa raíz final</span>
+          <p class="callout__title">Falla de storage + DR sin probar + alerta de réplica desactivada = recuperación más lenta de lo esperado.</p>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>BD Central · Producción · 30/06/2026</span>
+        <span>05 — Causa raíz</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — ACCIONES EJECUTADAS ===== -->
+    <section class="slide" data-screen-label="06 Acciones ejecutadas">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-201 · BD Central · Plataforma Operativa · BD Central</span>
+        <span>06 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">06 · Acciones ejecutadas</p>
+          <h2 class="title">Acciones ejecutadas</h2>
+        </div>
+
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha / hora</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">Confirmar caída y abrir war room nivel 1</span></td><td class="is-meta">Storage Team</td><td class="is-num">08/05 02:50</td><td>OK</td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">Diagnosticar storage y descartar réplica primaria</span></td><td class="is-meta">DBA</td><td class="is-num">08/05 03:30</td><td>OK</td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">Iniciar procedimiento DR — promoción de DR</span></td><td class="is-meta">Auditoría</td><td class="is-num">08/05 05:15</td><td>OK</td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">Validar consistencia y restore de WAL</span></td><td class="is-meta">SRE</td><td class="is-num">08/05 06:25</td><td>OK</td></tr>
+            <tr><td><span class="step-no">5</span><span class="is-emph">Restablecer servicios por capas</span></td><td class="is-meta">DBA</td><td class="is-num">08/05 06:25</td><td>OK</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>BD Central · Producción · 20/06/2026</span>
+        <span>06 — Acciones ejecutadas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — ACCIONES CORRECTIVAS Y PREVENTIVAS ===== -->
+    <section class="slide" data-screen-label="07 Correctivas y preventivas">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-201 · BD Central · Plataforma Operativa · BD Central</span>
+        <span>07 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">07 · Acciones correctivas y preventivas</p>
+          <h2 class="title">Acciones correctivas y preventivas</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción</th>
+              <th class="col-w-sm">Tipo</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha compromiso</th>
+              <th>Evidencia esperada</th>
+              <th class="col-w-sm">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="is-emph">Confirmar caída y abrir war room nivel 1</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">Compliance</td><td class="is-num">15/07/2026</td><td>Acta + simulacro firmado</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td class="is-emph">Diagnosticar storage y descartar réplica primaria</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">SRE</td><td class="is-num">15/06/2026</td><td>Acta + simulacro firmado</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Iniciar procedimiento DR — promoción de DR</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">Monitor 24/7</td><td class="is-num">30/06/2026</td><td>Acta + simulacro firmado</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Validar consistencia y restore de WAL</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">DBA Senior</td><td class="is-num">15/07/2026</td><td>Acta + simulacro firmado</td><td><span class="chip">Pendiente</span></td></tr>
+            <tr><td class="is-emph">Restablecer servicios por capas</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">Storage Team</td><td class="is-num">08/05/2026</td><td>Acta + simulacro firmado</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>BD Central · Producción · 20/06/2026</span>
+        <span>07 — Correctivas y preventivas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — LECCIONES APRENDIDAS ===== -->
+    <section class="slide" data-screen-label="08 Lecciones aprendidas">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-201 · BD Central · Plataforma Operativa · BD Central</span>
+        <span>08 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">08 · Lecciones aprendidas</p>
+          <h2 class="title">Lecciones aprendidas</h2>
+        </div>
+
+        <div class="grid grid-5" style="flex:1;">
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Monitoreo</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Alerta de réplica desactivada — sin governance sobre alertas mute.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Despliegue</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Sin gate de validación de DR antes de upgrade de storage.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Soporte</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Runbook de DR sin probar desde 14 meses. Ejecución improvisada en 30%.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Comunicación</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Comunicación a regulador demoró 1h45 — fuera de objetivo SBS.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Validación</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">No hay testing periódico de RTO/RPO reales.</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>BD Central · Producción · 30/06/2026</span>
+        <span>08 — Lecciones aprendidas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — PLAN DE SEGUIMIENTO ===== -->
+    <section class="slide" data-screen-label="09 Plan de seguimiento">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-201 · BD Central · Plataforma Operativa · BD Central</span>
+        <span>09 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">09 · Plan de seguimiento</p>
+          <h2 class="title">Plan de seguimiento</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción pendiente</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha</th>
+              <th>Evidencia esperada</th>
+              <th class="col-w-sm">Revisión</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="is-emph">Simulacro DR ejecutado y firmado</td><td class="is-meta">CTO+DBA</td><td class="is-num">30/06/2026</td><td>Acta + simulacro firmado</td><td class="is-num">30/06</td></tr>
+            <tr><td class="is-emph">Governance de alertas (revisión de mute)</td><td class="is-meta">Compliance</td><td class="is-num">30/06/2026</td><td>Acta + simulacro firmado</td><td class="is-num">30/06</td></tr>
+            <tr><td class="is-emph">Auditoría SBS pendiente de cierre</td><td class="is-meta">DBA Senior</td><td class="is-num">30/06/2026</td><td>Acta + simulacro firmado</td><td class="is-num">30/06</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--brand">
+          <span class="callout__label">Próxima revisión</span>
+          <p class="callout__title">30/06/2026 — Comité de Crisis</p>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>BD Central · Producción · 30/06/2026</span>
+        <span>09 — Plan de seguimiento</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — CIERRE EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="10 Cierre ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-201 · BD Central · Plataforma Operativa · BD Central</span>
+        <span>10 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">10 · Cierre ejecutivo</p>
+          <h2 class="title">Cierre ejecutivo</h2>
+        </div>
+
+        <blockquote class="exec-message">
+          El incidente se encuentra <span class="ph">Resuelto, seguimiento abierto</span>. Se identificaron brechas en
+          <span class="ph">governance de alertas</span>, <span class="ph">cumplimiento DRP</span> y
+          <span class="ph">comunicación al regulador</span>. Las acciones correctivas y preventivas quedan asignadas con
+          responsable, fecha compromiso y evidencia esperada.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="callout callout--red"><span class="callout__label">Riesgo residual</span><p class="callout__title">Otras réplicas con alertas en mute</p></div>
+          <div class="callout callout--green"><span class="callout__label">Cerrado</span><p class="callout__title">— de — acciones</p></div>
+          <div class="callout callout--brand"><span class="callout__label">Siguiente revisión</span><p class="callout__title">30/06/2026</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>BD Central · Producción · 30/06/2026</span>
+        <span>Fin de la versión completa</span>
+      </footer>
+    </section>
+
+    <!-- ===== EXPRESS · 1/3 ===== -->
+    <section class="slide" data-screen-label="11 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">INC-2026-201 · BD Central · BD Central · Producción</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background:var(--red)"></div>
+          <div>
+            <p class="cover__eyebrow" style="color:var(--red)">Versión express · 3 slides</p>
+            <h1 class="cover__title">Pérdida de Conexión<br/>BD Productiva · INC-2026-201</h1>
+            <p class="cover__subtitle">Pérdida total de conexión a BD crítica durante 4h08.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>BD Central · Producción</dd></div>
+            <div><dt>Fecha</dt><dd>30/06/2026</dd></div>
+            <div><dt>Severidad</dt><dd><span class="chip chip--red">Crítica</span></dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--green">Resuelto</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>BD Central · Producción</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS · 2/3 ===== -->
+    <section class="slide" data-screen-label="12 Express · Resumen">
+      <header class="slide__header"><span class="brand-mark">INC-2026-201 · BD Central · BD Central · Producción</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Qué pasó, en una vista</h2>
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi kpi--red"><span class="kpi__label">Usuarios</span><span class="kpi__value">—</span><span class="kpi__meta">afectados</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Duración</span><span class="kpi__value">12:00</span><span class="kpi__meta">hasta normalizar</span></div>
+          <div class="kpi"><span class="kpi__label">Causa raíz</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Failover + DR no probado</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Estado</span><span class="kpi__value" style="font-size:22px;">Resuelto</span></div>
+        </div>
+        <div class="timeline timeline--h" style="margin-top:8px;">
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Inicio</p></div>
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Detección</p></div>
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Mitigación</p></div>
+          <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Cierre</p></div>
+        </div>
+        <div class="callout callout--brand">
+          <span class="callout__label">Causa raíz</span>
+          <p class="callout__title">Falla de storage + DR sin simulacro real + alertas desactivadas.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>BD Central · Producción</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS · 3/3 ===== -->
+    <section class="slide" data-screen-label="13 Express · Próximos pasos">
+      <header class="slide__header"><span class="brand-mark">INC-2026-201 · BD Central · BD Central · Producción</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Acciones correctivas y próximos pasos</h2>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Acción</th><th class="col-w-sm">Tipo</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Fecha</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Confirmar caída y abrir war room nivel 1</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">Storage Team</td><td class="is-num">30/06</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td class="is-emph">Diagnosticar storage y descartar réplica primaria</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">DBA</td><td class="is-num">30/06</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Iniciar procedimiento DR — promoción de DR</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">Auditoría</td><td class="is-num">30/06</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>BD Central · Producción</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Arquitectura — Motor de Recomendaciones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-graphite">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header"><span class="brand-mark">Tecnología · Data y ML</span><span>Arquitectura · 01 / 11</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Ejemplo · Reco-engine · Comité técnico</p>
+            <h1 class="cover__title">Motor de<br/>Recomendaciones</h1>
+            <p class="cover__subtitle">Arquitectura propuesta para recomendaciones personalizadas en e-commerce.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>reco-engine · E-commerce</dd></div>
+            <div><dt>Versión</dt><dd>v0.3</dd></div>
+            <div><dt>Fecha</dt><dd>10/07/2026</dd></div>
+            <div><dt>Autor</dt><dd>Equipo ML · Arquitectura</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Confidencial · Comité técnico</span><span>Pack de plantillas ejecutivas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — CONTEXTO ===== -->
+    <section class="slide" data-screen-label="02 Contexto">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>02 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">02 · Contexto</p><h2 class="title">Contexto de la solución</h2></div>
+
+        <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+          <div class="fact"><span class="fact__k">Necesidad</span><span class="fact__v">Personalización del catálogo para aumentar conversión</span></div>
+          <div class="fact"><span class="fact__k">Situación actual</span><span class="fact__v">Recomendaciones estáticas por reglas en frontend (top 10 ventas).</span></div>
+          <div class="fact"><span class="fact__k">Problema técnico</span><span class="fact__v">Sin personalización por usuario · sin uso de comportamiento histórico.</span></div>
+          <div class="fact"><span class="fact__k">Objetivo</span><span class="fact__v">Servir recomendaciones personalizadas a 100% del tráfico con latencia < 200ms.</span></div>
+          <div class="fact"><span class="fact__k">Restricciones</span><span class="fact__v">Cumplir GDPR/PDP · costo cloud < $0.02 por sesión</span></div>
+          <div class="fact"><span class="fact__k">Audiencia</span><span class="fact__v">Comité técnico + Datos</span></div>
+        </div>
+
+        <div class="callout callout--accent" style="margin-top:auto;">
+          <span class="callout__label">Hipótesis de arquitectura</span>
+          <p class="callout__title">Separar motor de recomendaciones del monolito mediante feature store + servicio de inferencia + cache CDN.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 15/07/2026</span><span>02 — Contexto</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — ARQUITECTURA ACTUAL ===== -->
+    <section class="slide" data-screen-label="03 Arquitectura actual">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>03 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">03 · Arquitectura actual</p><h2 class="title">Arquitectura actual</h2></div>
+
+        <div class="grid grid-2" style="flex:1; grid-template-columns: 1fr 1fr; gap: 32px; align-items:stretch;">
+          <div class="arch arch--compact" >
+          <div class="arch__layer">
+            <span class="arch__layer-label">Canal</span>
+            <div class="arch-node">
+              <span class="arch-node__label">L1</span>
+              <span class="arch-node__name">Cliente web / app</span>
+              <span class="arch-node__meta">Web + App + APIs</span>
+            </div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer">
+            <span class="arch__layer-label">Aplicación</span>
+            <div class="arch-node">
+              <span class="arch-node__label">L2</span>
+              <span class="arch-node__name">Monolito Java (Spring)</span>
+              <span class="arch-node__meta">Java 11 · Spring Boot</span>
+            </div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer">
+            <span class="arch__layer-label">Servicios</span>
+            <div class="arch-node">
+              <span class="arch-node__label">L3</span>
+              <span class="arch-node__name">Servicio de catálogo</span>
+              <span class="arch-node__meta">REST · JSON</span>
+            </div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer">
+            <span class="arch__layer-label">Datos</span>
+            <div class="arch-node">
+              <span class="arch-node__label">L4</span>
+              <span class="arch-node__name">PostgreSQL central</span>
+              <span class="arch-node__meta">PostgreSQL 13</span>
+            </div>
+          </div>
+        </div>
+
+          <table class="exec-table" style="align-self:start;">
+          <thead><tr><th class="col-w-md">Componente</th><th>Función</th><th>Observación</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Frontend SSR</td><td>Render de productos</td><td>Recomendaciones hardcoded</td></tr>
+            <tr><td class="is-emph">Servicio catálogo</td><td>Render de productos</td><td>Recomendaciones hardcoded</td></tr>
+            <tr><td class="is-emph">BD PostgreSQL</td><td>Render de productos</td><td>Recomendaciones hardcoded</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 01/08/2026</span><span>03 — Arquitectura actual</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — LIMITACIONES ===== -->
+    <section class="slide" data-screen-label="04 Limitaciones">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>04 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">04 · Limitaciones</p><h2 class="title">Limitaciones de la arquitectura actual</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Limitación</th><th>Impacto</th><th class="col-w-sm">Dimensión</th><th class="col-w-sm">Criticidad</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Reglas estáticas sin ML</td><td>Degradación UX</td><td>Performance</td><td><span class="chip chip--red">Alta</span></td></tr>
+            <tr><td class="is-emph">Sin uso de eventos de comportamiento</td><td>Degradación UX</td><td>Escalabilidad</td><td><span class="chip chip--amber">Media</span></td></tr>
+            <tr><td class="is-emph">Latencia variable (>500ms)</td><td>Degradación UX</td><td>Operación</td><td><span class="chip chip--amber">Media</span></td></tr>
+            <tr><td class="is-emph">Sin pruebas A/B fáciles</td><td>Degradación UX</td><td>Seguridad</td><td><span class="chip chip--red">Alta</span></td></tr>
+            <tr><td class="is-emph">Acoplado al monolito</td><td>Degradación UX</td><td>Mantenibilidad</td><td><span class="chip chip--green">Baja</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 15/08/2026</span><span>04 — Limitaciones</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — ARQUITECTURA PROPUESTA ===== -->
+    <section class="slide" data-screen-label="05 Arquitectura propuesta">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>05 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">05 · Arquitectura propuesta</p><h2 class="title">Arquitectura propuesta</h2></div>
+
+        <div class="arch arch--compact" style="flex:1;">
+          <div class="arch__layer">
+            <span class="arch__layer-label">Canal</span>
+            <div class="arch-node"><span class="arch-node__label">L1</span><span class="arch-node__name">Cliente web / app</span><span class="arch-node__meta">Frontend + Apps + Partners</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr;">
+            <span class="arch__layer-label">Frontend</span>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">Frontend React</span><span class="arch-node__meta">React 18 · Next.js</span></div>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">Kong Gateway</span><span class="arch-node__meta">OAuth · rate limit</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr 1fr;">
+            <span class="arch__layer-label">Servicios</span>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3 · core</span><span class="arch-node__name">reco-engine</span><span class="arch-node__meta">ML serving</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3 · core</span><span class="arch-node__name">feature-store</span><span class="arch-node__meta">ML serving</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3 · core</span><span class="arch-node__name">experiment-mgr</span><span class="arch-node__meta">ML serving</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr 1fr;">
+            <span class="arch__layer-label">Datos</span>
+            <div class="arch-node"><span class="arch-node__label">L4</span><span class="arch-node__name">Redis + S3</span><span class="arch-node__meta">Redis 7 · S3</span></div>
+            <div class="arch-node"><span class="arch-node__label">L4</span><span class="arch-node__name">Kafka topics</span><span class="arch-node__meta">Kafka</span></div>
+            <div class="arch-node arch-node--ghost"><span class="arch-node__label">L4 · ext</span><span class="arch-node__name">BI + Catálogo</span><span class="arch-node__meta">DWH · Catálogo</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer">
+            <span class="arch__layer-label">Observabilidad</span>
+            <div class="arch-node arch-node--ghost"><span class="arch-node__label">L5</span><span class="arch-node__name">Datadog + ELK</span><span class="arch-node__meta">Datadog · ELK · Sentry</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 30/09/2026</span><span>05 — Arquitectura propuesta</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — COMPONENTES ===== -->
+    <section class="slide" data-screen-label="06 Componentes">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>06 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">06 · Componentes de la solución</p><h2 class="title">Componentes de la solución</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Componente</th><th>Rol</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Tipo</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Kong Gateway</td><td>Punto de entrada · auth · throttling</td><td class="is-meta">Equipo Plataforma</td><td><span class="chip">Reusable</span></td><td><span class="chip chip--green">Disponible</span></td></tr>
+            <tr><td class="is-emph">reco-engine</td><td>Lógica de recomendaciones</td><td class="is-meta">Equipo ML</td><td><span class="chip">Nuevo</span></td><td><span class="chip chip--amber">En diseño</span></td></tr>
+            <tr><td class="is-emph">feature-store</td><td>Almacén de features</td><td class="is-meta">Equipo ML</td><td><span class="chip">Nuevo</span></td><td><span class="chip chip--amber">En diseño</span></td></tr>
+            <tr><td class="is-emph">Eventos Kafka</td><td>Comunicación asíncrona</td><td class="is-meta">Equipo Plataforma</td><td><span class="chip">Reusable</span></td><td><span class="chip chip--green">Disponible</span></td></tr>
+            <tr><td class="is-emph">Redis + S3</td><td>Persistencia caliente</td><td class="is-meta">Equipo ML</td><td><span class="chip">Nuevo</span></td><td><span class="chip chip--amber">A provisionar</span></td></tr>
+            <tr><td class="is-emph">Monitoreo y trazas</td><td>Logs · métricas · alertas</td><td class="is-meta">Equipo SRE</td><td><span class="chip">Reusable</span></td><td><span class="chip chip--green">Disponible</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 30/06/2026</span><span>06 — Componentes</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — FLUJOS PRINCIPALES ===== -->
+    <section class="slide" data-screen-label="07 Flujos principales">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>07 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">07 · Flujos principales</p><h2 class="title">Flujos principales</h2></div>
+
+        <div class="grid grid-3" style="flex:1;">
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Recomendación en home</h3><span class="chip">síncrono</span></div>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Cliente accede a home · Gateway enruta a reco-engine · servidor consulta features y devuelve top-N.</p>
+            <div class="timeline timeline--v" style="margin-top:8px;">
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">1</span><p class="timeline__title">Cliente</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">2</span><p class="timeline__title">Kong Gateway</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">3</span><p class="timeline__title">reco-engine</p></div>
+              <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">4</span><p class="timeline__title">Redis + S3</p></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Actualización de modelo</h3><span class="chip">asíncrono</span></div>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Cliente accede a home · Gateway enruta a reco-engine · servidor consulta features y devuelve top-N.</p>
+            <div class="timeline timeline--v" style="margin-top:8px;">
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">1</span><p class="timeline__title">Pageview</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">2</span><p class="timeline__title">Kafka</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">3</span><p class="timeline__title">feature-store</p></div>
+              <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">4</span><p class="timeline__title">DWH</p></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Reporte A/B test</h3><span class="chip">batch</span></div>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Cliente accede a home · Gateway enruta a reco-engine · servidor consulta features y devuelve top-N.</p>
+            <div class="timeline timeline--v" style="margin-top:8px;">
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">1</span><p class="timeline__title">Cron 02:00</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">2</span><p class="timeline__title">experiment-mgr</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">3</span><p class="timeline__title">S3 · resultados</p></div>
+              <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">4</span><p class="timeline__title">Email a stakeholders</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 30/06/2026</span><span>07 — Flujos principales</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — SEGURIDAD Y CONTROL ===== -->
+    <section class="slide" data-screen-label="08 Seguridad y control">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>08 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">08 · Seguridad y control</p><h2 class="title">Seguridad y control</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Aspecto</th><th>Consideración</th><th class="col-w-sm">Estado</th><th class="col-w-md">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Autenticación</td><td>OAuth2 · token corto</td><td><span class="chip chip--green">Definido</span></td><td class="is-meta">Equipo Seguridad</td></tr>
+            <tr><td class="is-emph">Autorización</td><td>RBAC interno</td><td><span class="chip chip--green">Definido</span></td><td class="is-meta">Equipo Seguridad</td></tr>
+            <tr><td class="is-emph">Auditoría</td><td>Logs en ELK · retención 90 días</td><td><span class="chip chip--amber">En diseño</span></td><td class="is-meta">Equipo Datos</td></tr>
+            <tr><td class="is-emph">Datos sensibles</td><td>TLS + PII enmascarada</td><td><span class="chip chip--green">Definido</span></td><td class="is-meta">Equipo Datos</td></tr>
+            <tr><td class="is-emph">Accesos</td><td>JIT vía IDP</td><td><span class="chip chip--amber">En diseño</span></td><td class="is-meta">Equipo Seguridad</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 30/06/2026</span><span>08 — Seguridad y control</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — OBSERVABILIDAD ===== -->
+    <section class="slide" data-screen-label="09 Observabilidad">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>09 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">09 · Observabilidad</p><h2 class="title">Observabilidad</h2></div>
+
+        <div class="kpi-grid kpi-grid--5">
+          <div class="kpi"><span class="kpi__label">Logs</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Datadog</span><span class="kpi__meta">30 días</span></div>
+          <div class="kpi"><span class="kpi__label">Métricas</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Datadog</span><span class="kpi__meta">1 min</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Alertas</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Datadog</span><span class="kpi__meta">Slack · PagerDuty</span></div>
+          <div class="kpi"><span class="kpi__label">Trazabilidad</span><span class="kpi__value" style="font-size:18px;line-height:1.3">X-Request-ID</span><span class="kpi__meta">OpenTelemetry</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Dashboards</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Dashboard team-ml</span><span class="kpi__meta">Equipo ML + SRE</span></div>
+        </div>
+
+        <table class="exec-table" style="flex:1;">
+          <thead><tr><th class="col-w-md">Métrica</th><th>Definición</th><th class="col-w-sm">Umbral</th><th class="col-w-sm">Alerta</th><th class="col-w-md">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Latencia p95</td><td>p95 sobre 1 min</td><td class="is-num">&lt; — ms</td><td><span class="chip chip--amber">Warn</span></td><td class="is-meta">Equipo ML</td></tr>
+            <tr><td class="is-emph">Error rate</td><td>p95 sobre 1 min</td><td class="is-num">&lt; 0.5 %</td><td><span class="chip chip--red">Crit</span></td><td class="is-meta">Equipo ML</td></tr>
+            <tr><td class="is-emph">Disponibilidad</td><td>p95 sobre 1 min</td><td class="is-num">≥ 99.5 %</td><td><span class="chip chip--red">Crit</span></td><td class="is-meta">Equipo ML</td></tr>
+            <tr><td class="is-emph">Saturación CPU</td><td>p95 sobre 1 min</td><td class="is-num">&lt; — %</td><td><span class="chip chip--amber">Warn</span></td><td class="is-meta">Equipo ML</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 30/06/2026</span><span>09 — Observabilidad</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — RIESGOS TÉCNICOS ===== -->
+    <section class="slide" data-screen-label="10 Riesgos técnicos">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>10 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">10 · Riesgos técnicos</p><h2 class="title">Riesgos técnicos</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo técnico</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Severidad</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Latencia > 200ms si crece tráfico 5×</td><td>Degradación UX</td><td>Cache CDN + autoscale</td><td><span class="chip chip--red">Alta</span></td><td class="is-meta">Equipo ML</td></tr>
+            <tr><td class="is-emph">Drift del modelo sin detección</td><td>Degradación UX</td><td>Cache CDN + autoscale</td><td><span class="chip chip--amber">Media</span></td><td class="is-meta">Equipo ML</td></tr>
+            <tr><td class="is-emph">Costo inferencia con LLM</td><td>Degradación UX</td><td>Cache CDN + autoscale</td><td><span class="chip chip--amber">Media</span></td><td class="is-meta">Equipo ML</td></tr>
+            <tr><td class="is-emph">Inconsistencia entre training y serving</td><td>Degradación UX</td><td>Cache CDN + autoscale</td><td><span class="chip chip--green">Baja</span></td><td class="is-meta">Equipo ML</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 30/06/2026</span><span>10 — Riesgos técnicos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 11 — RECOMENDACIÓN ===== -->
+    <section class="slide" data-screen-label="11 Recomendación">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span>11 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">11 · Recomendación técnica</p><h2 class="title">Recomendación técnica</h2></div>
+
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Adoptar la arquitectura propuesta</h3>
+            <p class="decision__context">Permite iterar el modelo sin tocar monolito, A/B testing nativo y latencia controlada.</p>
+            <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+              <div class="fact"><span class="fact__k">Recomendación</span><span class="fact__v">Servicios desacoplados + feature store</span></div>
+              <div class="fact"><span class="fact__k">Beneficio técnico</span><span class="fact__v">Personalización a escala con bajo costo</span></div>
+              <div class="fact"><span class="fact__k">Dependencias</span><span class="fact__v">Plataforma K8s · Kafka · Redis</span></div>
+              <div class="fact"><span class="fact__k">Siguiente paso</span><span class="fact__v">POC con 5% del tráfico</span></div>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div>
+              <span class="label">Aprobación requerida</span>
+              <p class="reco">Comité técnico + Seguridad</p>
+              <p style="font-size:var(--t-small);margin-top:8px;color:oklch(0.99 0.005 250 / 0.8)">Fecha objetivo: 30/06/2026</p>
+            </div>
+            <span class="chip chip--solid">Decisión técnica</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>reco-engine v0.3 · 30/06/2026</span><span>Fin de la versión completa</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS ===== -->
+    <section class="slide" data-screen-label="12 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Versión express · 3 slides</p>
+            <h1 class="cover__title">Motor de<br/>Recomendaciones</h1>
+            <p class="cover__subtitle">Arquitectura propuesta para recomendaciones personalizadas en e-commerce.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>reco-engine</dd></div>
+            <div><dt>Versión</dt><dd>v0.3</dd></div>
+            <div><dt>Autor</dt><dd>Equipo ML</dd></div>
+            <div><dt>Audiencia</dt><dd>Comité técnico + Datos</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>reco-engine</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="13 Express · Diseño">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Diseño objetivo</h2>
+        <div class="arch arch--compact" style="flex:1;">
+          <div class="arch__layer">
+            <span class="arch__layer-label">Canal</span>
+            <div class="arch-node"><span class="arch-node__label">L1</span><span class="arch-node__name">Cliente web / app</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr;">
+            <span class="arch__layer-label">App</span>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">Frontend React</span></div>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">Kong Gateway</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr 1fr;">
+            <span class="arch__layer-label">Core</span>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">reco-engine</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">feature-store</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">experiment-mgr</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr;">
+            <span class="arch__layer-label">Datos</span>
+            <div class="arch-node"><span class="arch-node__label">L4</span><span class="arch-node__name">Redis + S3</span></div>
+            <div class="arch-node arch-node--ghost"><span class="arch-node__label">L4</span><span class="arch-node__name">BI + Catálogo</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>reco-engine</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="14 Express · Recomendación">
+      <header class="slide__header"><span class="brand-mark">Reco-engine v0.3 · reco-engine</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Recomendación técnica</h2>
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Adoptar la arquitectura propuesta</h3>
+            <p class="decision__context">Arquitectura desacoplada habilita iteración rápida y A/B testing.</p>
+            <div class="decision__options">
+              <span class="decision__option">A · Adoptar</span>
+              <span class="decision__option">B · Iterar diseño</span>
+              <span class="decision__option">C · Mantener actual</span>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div><span class="label">Recomendación</span><p class="reco">Opción A — Adoptar</p></div>
+            <span class="chip chip--solid">Comité técnico</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>reco-engine</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

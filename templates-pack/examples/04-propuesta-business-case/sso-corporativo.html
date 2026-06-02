@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Business Case — SSO Corporativo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-navy">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header"><span class="brand-mark">Tecnología · Seguridad</span><span>Propuesta · 01 / 10</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Ejemplo · SSO · Comité directivo</p>
+            <h1 class="cover__title">Implementación de<br/>SSO Corporativo</h1>
+            <p class="cover__subtitle">Reducir riesgo de credenciales, mejorar UX y cumplir auditoría.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Iniciativa</dt><dd>SSO Corporativo (Azure AD)</dd></div>
+            <div><dt>Responsable</dt><dd>Tecnología · Seguridad de Identidad</dd></div>
+            <div><dt>Fecha</dt><dd>10/06/2026</dd></div>
+            <div><dt>Sponsor</dt><dd>CISO</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Confidencial · Comité directivo</span><span>Pack de plantillas ejecutivas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — PROBLEMA ACTUAL ===== -->
+    <section class="slide" data-screen-label="02 Problema actual">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span>02 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">02 · Problema actual</p><h2 class="title">Problema actual</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Problema</th><th>Evidencia</th><th>Impacto</th><th class="col-w-sm">Frecuencia</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Múltiples credenciales por usuario (8 sistemas)</td><td>Usuarios pierden ~14 min/semana solo en login</td><td>Pérdida de productividad y riesgo de incumplimiento</td><td><span class="chip chip--red">Alta</span></td></tr>
+            <tr><td class="is-emph">Provisión y baja manual de accesos</td><td>Usuarios pierden ~14 min/semana solo en login</td><td>Riesgo de error en altas y bajas de accesos</td><td><span class="chip chip--amber">Media</span></td></tr>
+            <tr><td class="is-emph">Hallazgos de auditoría 2025 sobre accesos</td><td>Usuarios pierden ~14 min/semana solo en login</td><td>Hallazgo abierto en próxima auditoría</td><td><span class="chip chip--amber">Media</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--red">
+          <span class="callout__label">Síntesis del problema</span>
+          <p class="callout__title">8 sistemas con credenciales aisladas exponen a la organización a hallazgos de auditoría y consumen 14 min/usuario/semana. Un SSO corporativo elimina ambos problemas en una sola inversión.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>SSO Corporativo · 01/07/2026</span><span>02 — Problema actual</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — IMPACTO EN NEGOCIO ===== -->
+    <section class="slide" data-screen-label="03 Impacto en negocio">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span>03 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">03 · Impacto en negocio</p><h2 class="title">Impacto en el negocio</h2></div>
+
+        <div class="kpi-grid kpi-grid--3">
+          <div class="kpi kpi--red"><span class="kpi__label">Operación</span><span class="kpi__value" style="font-size:18px;line-height:1.3">12.000 hrs/año en gestión manual de accesos</span><span class="kpi__meta">Reporte mensual TI</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Usuario</span><span class="kpi__value" style="font-size:18px;line-height:1.3">NPS interno bajo · usuarios reportan friction</span><span class="kpi__meta">Reporte mensual TI</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Soporte</span><span class="kpi__value" style="font-size:18px;line-height:1.3">~30% de tickets de mesa de ayuda son sobre claves</span><span class="kpi__meta">Reporte mensual TI</span></div>
+          <div class="kpi"><span class="kpi__label">Tecnología</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Sin federación · imposible aplicar políticas centrales</span><span class="kpi__meta">Reporte mensual TI</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Riesgo</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Sin trazabilidad consolidada de accesos</span><span class="kpi__meta">Reporte mensual TI</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Costo / esfuerzo</span><span class="kpi__value" style="font-size:18px;line-height:1.3">S/ 380.000 / año</span><span class="kpi__meta">por periodo</span></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout__label">Lectura</span>
+          <p class="callout__title">El impacto se concentra en <span class="ph">Operación</span> y <span class="ph">Soporte</span>, con un costo recurrente estimado de <span class="ph">S/ 380k/año</span>.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>SSO Corporativo · 15/07/2026</span><span>03 — Impacto en negocio</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — OBJETIVO ===== -->
+    <section class="slide" data-screen-label="04 Objetivo de la propuesta">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span>04 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">04 · Objetivo de la propuesta</p><h2 class="title">Objetivo de la propuesta</h2></div>
+
+        <blockquote class="exec-message">
+          Implementar <span class="ph">SSO corporativo basado en Azure AD</span> para resolver <span class="ph">fragmentación de identidades y accesos</span>,
+          reduciendo <span class="ph">la carga operativa y el riesgo regulatorio</span> y habilitando <span class="ph">una experiencia federada y trazable</span>.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Objetivo específico 1</h3><span class="chip">SMART</span></div>
+            <p class="muted" style="font-size:var(--t-body);margin:0">Federar 12 sistemas críticos antes de fin de Q3 2026.</p>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Objetivo específico 2</h3><span class="chip">SMART</span></div>
+            <p class="muted" style="font-size:var(--t-body);margin:0">Reducir tickets de claves en 70% en 90 días post-pase.</p>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Objetivo específico 3</h3><span class="chip">SMART</span></div>
+            <p class="muted" style="font-size:var(--t-body);margin:0">Cumplir hallazgo de auditoría #A-2025-021 antes de 30/09.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>SSO Corporativo · 15/07/2026</span><span>04 — Objetivo</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — SOLUCIÓN PROPUESTA ===== -->
+    <section class="slide" data-screen-label="05 Solución propuesta">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span>05 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">05 · Solución propuesta</p><h2 class="title">Solución propuesta</h2></div>
+
+        <div class="fact-list" style="grid-template-columns:1fr 1fr;">
+          <div class="fact"><span class="fact__k">Qué se propone</span><span class="fact__v">Azure AD como IDP central · SAML 2.0 / OIDC para 12 sistemas críticos.</span></div>
+          <div class="fact"><span class="fact__k">Alcance inicial</span><span class="fact__v">Piloto con 4 sistemas y 200 usuarios (TI + Finanzas)</span></div>
+          <div class="fact"><span class="fact__k">Fuera de alcance</span><span class="fact__v">Sistemas legacy sin soporte SAML · IAM clientes externos</span></div>
+          <div class="fact"><span class="fact__k">Áreas involucradas</span><span class="fact__v">Seguridad, Plataforma, Soporte N2</span></div>
+          <div class="fact"><span class="fact__k">Dependencias</span><span class="fact__v">Licencias Azure · contrato con partner integrador</span></div>
+          <div class="fact"><span class="fact__k">Horizonte</span><span class="fact__v">—</span></div>
+        </div>
+
+        <div class="callout callout--accent" style="margin-top:auto;">
+          <span class="callout__label">Pieza central</span>
+          <p class="callout__title">Azure AD + Connect agent en directorio interno + plantillas SAML por sistema.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>SSO Corporativo · 30/09/2026</span><span>05 — Solución propuesta</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — OPCIONES EVALUADAS ===== -->
+    <section class="slide" data-screen-label="06 Opciones evaluadas">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span>06 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">06 · Opciones evaluadas</p><h2 class="title">Comparativa de alternativas</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Opción</th>
+              <th>Ventaja</th>
+              <th>Desventaja</th>
+              <th class="col-w-sm">Costo</th>
+              <th class="col-w-sm">Tiempo</th>
+              <th class="col-w-sm">Recomendación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-emph">A · Mantener situación actual</td>
+              <td>Sin inversión</td>
+              <td>Riesgo creciente</td>
+              <td class="is-num">0</td>
+              <td class="is-num">—</td>
+              <td><span class="chip chip--red">No recomendado</span></td>
+            </tr>
+            <tr>
+              <td class="is-emph">B · Solución parcial</td>
+              <td>Reduce 40% tickets</td>
+              <td>No resuelve auditoría</td>
+              <td class="is-num">US$ 60k</td>
+              <td class="is-num">4 meses</td>
+              <td><span class="chip chip--amber">Evaluar</span></td>
+            </tr>
+            <tr style="background:var(--accent-soft);">
+              <td class="is-emph">C · Solución propuesta</td>
+              <td>Cumple auditoría + UX +</td>
+              <td>Inversión inicial alta</td>
+              <td class="is-num">US$ 180k</td>
+              <td class="is-num">6 meses</td>
+              <td><span class="chip chip--green">Recomendado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>SSO Corporativo · 01/07/2026</span><span>06 — Opciones evaluadas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — BENEFICIOS ESPERADOS ===== -->
+    <section class="slide" data-screen-label="07 Beneficios esperados">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span>07 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">07 · Beneficios esperados</p><h2 class="title">Beneficios esperados</h2></div>
+
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 1</span><span class="kpi__value" style="font-size:24px;">Tickets/mes</span><span class="kpi__meta">−70% en 90 días</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 2</span><span class="kpi__value" style="font-size:24px;">Tickets/mes</span><span class="kpi__meta">< 2 min</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 3</span><span class="kpi__value" style="font-size:24px;">Tickets/mes</span><span class="kpi__meta">12/12</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 4</span><span class="kpi__value" style="font-size:24px;">Tickets/mes</span><span class="kpi__meta">3/3</span></div>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Beneficio</th><th>Indicador</th><th>Meta esperada</th><th class="col-w-sm">Horizonte</th><th>Cómo se mide</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">−70% tickets claves</td><td>Tickets/mes</td><td>−70%</td><td class="is-num">14 meses</td><td>Reporte mesa ayuda</td></tr>
+            <tr><td class="is-emph">MTTR provisión</td><td>Tickets/mes</td><td>−70%</td><td class="is-num">6 meses</td><td>Reporte mesa ayuda</td></tr>
+            <tr><td class="is-emph">Hallazgos cerrados</td><td>Tickets/mes</td><td>−70%</td><td class="is-num">— meses</td><td>Reporte mesa ayuda</td></tr>
+            <tr><td class="is-emph">Trazabilidad SSO</td><td>Tickets/mes</td><td>−70%</td><td class="is-num">— meses</td><td>Reporte mesa ayuda</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>SSO Corporativo · 15/07/2026</span><span>07 — Beneficios esperados</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — PLAN DE IMPLEMENTACIÓN ===== -->
+    <section class="slide" data-screen-label="08 Plan de implementación">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span>08 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">08 · Plan de implementación</p><h2 class="title">Plan de implementación</h2></div>
+
+        <div class="timeline timeline--h">
+          <div class="timeline__step is-active">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 1</span>
+            <p class="timeline__title">Diseño técnico</p>
+            <span class="timeline__desc">3 sem · Arquitectura</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 2</span>
+            <p class="timeline__title">Azure AD setup</p>
+            <span class="timeline__desc">4 sem · Plataforma</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 3</span>
+            <p class="timeline__title">Piloto 4 sistemas</p>
+            <span class="timeline__desc">4 sem · Plataforma</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 4</span>
+            <p class="timeline__title">Rollout 8 sistemas</p>
+            <span class="timeline__desc">6 sem · Plataforma + N2</span>
+          </div>
+        </div>
+
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead><tr><th>Fase</th><th>Actividades clave</th><th class="col-w-sm">Duración</th><th class="col-w-md">Responsable</th><th>Entregable</th></tr></thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">Análisis / diseño</span></td><td>Diseño técnico, dimensionamiento, plan</td><td class="is-num">3 sem</td><td class="is-meta">Seguridad</td><td>Diseño aprobado</td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">Construcción</span></td><td>Configurar Azure AD + Connect</td><td class="is-num">4 sem</td><td class="is-meta">Plataforma</td><td>Azure AD listo</td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">Piloto</span></td><td>Piloto en 4 sistemas</td><td class="is-num">4 sem</td><td class="is-meta">Plataforma</td><td>Reporte piloto</td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">Despliegue</span></td><td>Rollout a 8 sistemas restantes</td><td class="is-num">6 sem</td><td class="is-meta">Plataforma</td><td>Federación completa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>SSO Corporativo · 30/06/2026</span><span>08 — Plan de implementación</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — RIESGOS DE LA PROPUESTA ===== -->
+    <section class="slide" data-screen-label="09 Riesgos de la propuesta">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span>09 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">09 · Riesgos</p><h2 class="title">Riesgos de la propuesta</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Resistencia al cambio de usuarios</td><td><span class="chip chip--amber">Media</span></td><td>Adopción lenta del 60%</td><td>Campaña de change management</td><td class="is-meta">Arquitectura</td></tr>
+            <tr><td class="is-emph">Integración con legacy SAP</td><td><span class="chip chip--red">Alta</span></td><td>Adopción lenta del 60%</td><td>Campaña de change management</td><td class="is-meta">Plataforma</td></tr>
+            <tr><td class="is-emph">Indisponibilidad del IDP</td><td><span class="chip chip--green">Baja</span></td><td>Adopción lenta del 60%</td><td>Campaña de change management</td><td class="is-meta">Plataforma</td></tr>
+            <tr><td class="is-emph">Sobrecosto en licencias</td><td><span class="chip chip--amber">Media</span></td><td>Adopción lenta del 60%</td><td>Campaña de change management</td><td class="is-meta">Plataforma+N2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>SSO Corporativo · 30/06/2026</span><span>09 — Riesgos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — DECISIÓN REQUERIDA ===== -->
+    <section class="slide" data-screen-label="10 Decisión requerida">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span>10 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">10 · Decisión requerida</p><h2 class="title">Decisión requerida</h2></div>
+
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Aprobar la iniciativa SSO Corporativo (Azure AD)</h3>
+            <p class="decision__context">Se solicita aprobación para iniciar la propuesta descrita, con el alcance, plan y riesgos presentados.</p>
+            <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+              <div class="fact"><span class="fact__k">Prioridad</span><span class="fact__v">Alta · vinculada a auditoría</span></div>
+              <div class="fact"><span class="fact__k">Recursos</span><span class="fact__v">6 personas · 1 partner integrador</span></div>
+              <div class="fact"><span class="fact__k">Fecha de inicio</span><span class="fact__v">30/06/2026</span></div>
+              <div class="fact"><span class="fact__k">Sponsor</span><span class="fact__v">CISO</span></div>
+              <div class="fact"><span class="fact__k">Inversión</span><span class="fact__v">S/ 850k (CAPEX) + S/ 240k/año</span></div>
+              <div class="fact"><span class="fact__k">Retorno</span><span class="fact__v">Payback 14 meses</span></div>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div>
+              <span class="label">Recomendación</span>
+              <p class="reco">Aprobar Opción C — SSO corporativo basado en Azure AD</p>
+              <p style="font-size:var(--t-small);margin-top:8px;color:oklch(0.99 0.005 250 / 0.8)">Siguiente paso: Firmar adquisición de licencias</p>
+            </div>
+            <span class="chip chip--solid">Requiere aprobación</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>SSO Corporativo · 30/06/2026</span><span>Fin de la versión completa</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS ===== -->
+    <section class="slide" data-screen-label="11 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Versión express · 3 slides</p>
+            <h1 class="cover__title">Implementación de<br/>SSO Corporativo</h1>
+            <p class="cover__subtitle">Reducir riesgo de credenciales, mejorar UX y cumplir auditoría.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Iniciativa</dt><dd>SSO Corporativo</dd></div>
+            <div><dt>Responsable</dt><dd>Seguridad de Identidad</dd></div>
+            <div><dt>Sponsor</dt><dd>CISO</dd></div>
+            <div><dt>Inversión</dt><dd>S/ 850k (CAPEX) + S/ 240k/año</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>SSO Corporativo</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="12 Express · Problema y solución">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Problema, solución y beneficios</h2>
+        <div class="grid grid-3" style="flex:1;">
+          <div class="callout callout--red">
+            <span class="callout__label">Problema</span>
+            <p class="callout__title">Fragmentación de identidades · 8 sistemas, credenciales separadas</p>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Impacto: S/ 380k/año en carga operativa</p>
+          </div>
+          <div class="callout callout--accent">
+            <span class="callout__label">Solución</span>
+            <p class="callout__title">Azure AD federando 12 sistemas críticos</p>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Horizonte: — meses</p>
+          </div>
+          <div class="callout callout--green">
+            <span class="callout__label">Beneficios</span>
+            <p class="callout__title">−70% tickets · cumplimiento auditoría</p>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Hallazgos cerrados</p>
+          </div>
+        </div>
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi"><span class="kpi__label">Beneficio 1</span><span class="kpi__value" style="font-size:22px">−70%</span></div>
+          <div class="kpi"><span class="kpi__label">Beneficio 2</span><span class="kpi__value" style="font-size:22px">−70%</span></div>
+          <div class="kpi"><span class="kpi__label">Beneficio 3</span><span class="kpi__value" style="font-size:22px">−70%</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Inversión</span><span class="kpi__value" style="font-size:22px">S/ 380k/año</span></div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>SSO Corporativo</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="13 Express · Decisión">
+      <header class="slide__header"><span class="brand-mark">SSO Corporativo · SSO Corporativo</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Decisión requerida</h2>
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Aprobar SSO Corporativo</h3>
+            <p class="decision__context">Inicio el 30/06/2026 · Sponsor CISO · Recursos Plataforma + Seguridad.</p>
+            <div class="decision__options">
+              <span class="decision__option">A · Aprobar</span>
+              <span class="decision__option">B · Aprobar piloto</span>
+              <span class="decision__option">C · Postergar</span>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div><span class="label">Recomendación</span><p class="reco">Opción A — Aprobar</p></div>
+            <span class="chip chip--solid">Comité hoy</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>SSO Corporativo</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Plantilla 06 — Riesgos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="[Tema | theme-navy]">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header"><span class="brand-mark">[Área / Jefatura]</span><span>Riesgos · 01 / 10</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background:var(--amber);"></div>
+          <div>
+            <p class="cover__eyebrow" style="color:var(--amber);">Plantilla 06 · Mapa de Riesgos</p>
+            <h1 class="cover__title">[Título de la<br/>presentación]</h1>
+            <p class="cover__subtitle">[Subtítulo descriptivo de la presentación]</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Ámbito</dt><dd>[Sistema / iniciativa / área]</dd></div>
+            <div><dt>Periodo</dt><dd>[Periodo evaluado]</dd></div>
+            <div><dt>Responsable</dt><dd>[Área / Jefatura]</dd></div>
+            <div><dt>Riesgos abiertos</dt><dd>[##]</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Clasificación del documento]</span><span>Pack de plantillas ejecutivas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — RESUMEN EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="02 Resumen ejecutivo">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span>02 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 2 | 02 · Resumen ejecutivo]</p><h2 class="title">[Título Slide 2 | Resumen ejecutivo]</h2></div>
+
+        <div class="kpi-grid kpi-grid--5">
+          <div class="kpi kpi--red"><span class="kpi__label">Críticos</span><span class="kpi__value">[##]</span><span class="kpi__meta">acción inmediata</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Altos</span><span class="kpi__value">[##]</span><span class="kpi__meta">mitigación activa</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Medios</span><span class="kpi__value">[##]</span><span class="kpi__meta">monitoreo</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Bajos</span><span class="kpi__value">[##]</span><span class="kpi__meta">tolerados</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Mitigados</span><span class="kpi__value">[##]</span><span class="kpi__meta">en el periodo</span></div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="callout"><span class="callout__label">Mensaje 1</span><p class="callout__title">[Lectura del periodo: tendencia general]</p></div>
+          <div class="callout"><span class="callout__label">Mensaje 2</span><p class="callout__title">[Categoría con mayor concentración de riesgos]</p></div>
+          <div class="callout callout--brand"><span class="callout__label">Foco</span><p class="callout__title">[Riesgo prioritario del siguiente periodo]</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Ámbito] · [Periodo]</span><span>02 — Resumen ejecutivo</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — MATRIZ DE RIESGOS ===== -->
+    <section class="slide" data-screen-label="03 Matriz de riesgos">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span>03 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 3 | 03 · Matriz de riesgos]</p><h2 class="title">[Título Slide 3 | Matriz de riesgos]</h2></div>
+
+        <div class="grid grid-2" style="flex:1; grid-template-columns: 2fr 1fr; align-items:stretch;">
+          <div style="display:grid; grid-template-rows: 1fr 24px; gap:8px;">
+            <div class="risk-matrix">
+              <div class="risk-matrix__corner">Prob ↓ / Imp →</div>
+              <div class="risk-matrix__axis-x">Bajo</div>
+              <div class="risk-matrix__axis-x">Medio</div>
+              <div class="risk-matrix__axis-x">Alto</div>
+
+              <div class="risk-matrix__axis-y">Alta</div>
+              <div class="risk-cell risk-cell--med">
+                <span class="risk-cell__label">Medio · Alta P</span>
+                <span class="risk-pin">[Riesgo A]</span>
+              </div>
+              <div class="risk-cell risk-cell--high">
+                <span class="risk-cell__label">Alto · Alta P</span>
+                <span class="risk-pin">[Riesgo B]</span>
+                <span class="risk-pin">[Riesgo C]</span>
+              </div>
+              <div class="risk-cell risk-cell--high">
+                <span class="risk-cell__label">Crítico · Alta P</span>
+                <span class="risk-pin">[Riesgo D]</span>
+              </div>
+
+              <div class="risk-matrix__axis-y">Media</div>
+              <div class="risk-cell risk-cell--low">
+                <span class="risk-cell__label">Bajo · Media P</span>
+                <span class="risk-pin">[Riesgo E]</span>
+              </div>
+              <div class="risk-cell risk-cell--med">
+                <span class="risk-cell__label">Medio · Media P</span>
+                <span class="risk-pin">[Riesgo F]</span>
+                <span class="risk-pin">[Riesgo G]</span>
+              </div>
+              <div class="risk-cell risk-cell--high">
+                <span class="risk-cell__label">Alto · Media P</span>
+                <span class="risk-pin">[Riesgo H]</span>
+              </div>
+
+              <div class="risk-matrix__axis-y">Baja</div>
+              <div class="risk-cell risk-cell--low">
+                <span class="risk-cell__label">Bajo · Baja P</span>
+                <span class="risk-pin">[Riesgo I]</span>
+              </div>
+              <div class="risk-cell risk-cell--low">
+                <span class="risk-cell__label">Bajo · Baja P</span>
+              </div>
+              <div class="risk-cell risk-cell--med">
+                <span class="risk-cell__label">Medio · Baja P</span>
+                <span class="risk-pin">[Riesgo J]</span>
+              </div>
+            </div>
+            <div class="muted mono" style="text-align:center;font-size:var(--t-micro);letter-spacing:var(--tracking-meta);text-transform:uppercase;">Impacto →</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Top 5 riesgos</h3><span class="muted mono">priorizados</span></div>
+            <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;">
+              <li><strong>[Riesgo D]</strong><br/><span class="muted" style="font-size:var(--t-small)">Crítico · [Responsable]</span></li>
+              <li><strong>[Riesgo B]</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto · [Responsable]</span></li>
+              <li><strong>[Riesgo C]</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto · [Responsable]</span></li>
+              <li><strong>[Riesgo H]</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto · [Responsable]</span></li>
+              <li><strong>[Riesgo A]</strong><br/><span class="muted" style="font-size:var(--t-small)">Medio · [Responsable]</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Ámbito] · [Periodo]</span><span>03 — Matriz de riesgos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — RIESGOS CRÍTICOS ===== -->
+    <section class="slide" data-screen-label="04 Riesgos críticos">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span>04 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 4 | 04 · Riesgos críticos]</p><h2 class="title">[Título Slide 4 | Riesgos críticos]</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo</th><th>Causa</th><th>Impacto negocio</th><th class="col-w-md">Responsable</th><th>Acción</th><th class="col-w-sm">Fecha</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">[Riesgo crítico 1]</td><td>[Causa]</td><td>[Impacto]</td><td class="is-meta">[Responsable]</td><td>[Acción]</td><td class="is-num">[DD/MM]</td></tr>
+            <tr><td class="is-emph">[Riesgo crítico 2]</td><td>[Causa]</td><td>[Impacto]</td><td class="is-meta">[Responsable]</td><td>[Acción]</td><td class="is-num">[DD/MM]</td></tr>
+            <tr><td class="is-emph">[Riesgo crítico 3]</td><td>[Causa]</td><td>[Impacto]</td><td class="is-meta">[Responsable]</td><td>[Acción]</td><td class="is-num">[DD/MM]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Ámbito] · [Periodo]</span><span>04 — Riesgos críticos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — RIESGOS OPERATIVOS ===== -->
+    <section class="slide" data-screen-label="05 Riesgos operativos">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span>05 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 5 | 05 · Riesgos operativos]</p><h2 class="title">[Título Slide 5 | Riesgos operativos]</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo operativo</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Estado</th><th class="col-w-sm">Tendencia</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">[Riesgo operativo 1]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--amber">En curso</span></td><td class="is-num">→ estable</td></tr>
+            <tr><td class="is-emph">[Riesgo operativo 2]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--green">Mitigado</span></td><td class="is-num">↑ mejora</td></tr>
+            <tr><td class="is-emph">[Riesgo operativo 3]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--red">Abierto</span></td><td class="is-num">↓ deteriora</td></tr>
+            <tr><td class="is-emph">[Riesgo operativo 4]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--amber">En curso</span></td><td class="is-num">→ estable</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Ámbito] · [Periodo]</span><span>05 — Riesgos operativos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — RIESGOS TÉCNICOS ===== -->
+    <section class="slide" data-screen-label="06 Riesgos técnicos">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span>06 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 6 | 06 · Riesgos técnicos]</p><h2 class="title">[Título Slide 6 | Riesgos técnicos]</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo técnico</th><th>Componente</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">[Riesgo técnico 1]</td><td class="mono is-meta">[Componente]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--red">Abierto</span></td></tr>
+            <tr><td class="is-emph">[Riesgo técnico 2]</td><td class="mono is-meta">[Componente]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">[Riesgo técnico 3]</td><td class="mono is-meta">[Componente]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--green">Mitigado</span></td></tr>
+            <tr><td class="is-emph">[Riesgo técnico 4]</td><td class="mono is-meta">[Componente]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--amber">En curso</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Ámbito] · [Periodo]</span><span>06 — Riesgos técnicos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — RIESGOS DE PROCESO / GOBIERNO ===== -->
+    <section class="slide" data-screen-label="07 Riesgos de proceso">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span>07 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 7 | 07 · Riesgos de proceso / gobierno]</p><h2 class="title">[Título Slide 7 | Riesgos de proceso / gobierno]</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo</th><th>Control faltante</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Sponsor</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">[Riesgo de proceso 1]</td><td>[Control faltante]</td><td>[Impacto]</td><td>[Mitigación]</td><td class="is-meta">[Sponsor]</td></tr>
+            <tr><td class="is-emph">[Riesgo de proceso 2]</td><td>[Control faltante]</td><td>[Impacto]</td><td>[Mitigación]</td><td class="is-meta">[Sponsor]</td></tr>
+            <tr><td class="is-emph">[Riesgo de proceso 3]</td><td>[Control faltante]</td><td>[Impacto]</td><td>[Mitigación]</td><td class="is-meta">[Sponsor]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Ámbito] · [Periodo]</span><span>07 — Riesgos de proceso</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — PLAN DE MITIGACIÓN ===== -->
+    <section class="slide" data-screen-label="08 Plan de mitigación">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span>08 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 8 | 08 · Plan de mitigación]</p><h2 class="title">[Título Slide 8 | Plan de mitigación]</h2></div>
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo</th><th>Acción de mitigación</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Fecha</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">[Riesgo 1]</span></td><td>[Acción]</td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">[Riesgo 2]</span></td><td>[Acción]</td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">[Riesgo 3]</span></td><td>[Acción]</td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">[Riesgo 4]</span></td><td>[Acción]</td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td><span class="chip">Pendiente</span></td></tr>
+            <tr><td><span class="step-no">5</span><span class="is-emph">[Riesgo 5]</span></td><td>[Acción]</td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Ámbito] · [Periodo]</span><span>08 — Plan de mitigación</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — DECISIONES O ESCALAMIENTOS ===== -->
+    <section class="slide" data-screen-label="09 Decisiones y escalamientos">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span>09 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 9 | 09 · Decisiones o escalamientos]</p><h2 class="title">[Título Slide 9 | Decisiones o escalamientos]</h2></div>
+
+        <div class="grid grid-2" style="flex:1;">
+          <article class="decision decision--card">
+            <div class="decision__body">
+              <h3 class="decision__title">[Tema 1]</h3>
+              <p class="decision__context">[Contexto breve.] <br/><strong>Impacto de no decidir:</strong> [Impacto].</p>
+              <div class="decision__options">
+                <span class="decision__option">A · [Opción]</span>
+                <span class="decision__option">B · [Opción]</span>
+              </div>
+            </div>
+            <div class="decision__side">
+              <div><span class="label">Recomendación</span><p class="reco">[Opción recomendada]</p></div>
+              <span class="chip chip--solid">Escalar al comité</span>
+            </div>
+          </article>
+          <article class="decision decision--card">
+            <div class="decision__body">
+              <h3 class="decision__title">[Tema 2]</h3>
+              <p class="decision__context">[Contexto breve.] <br/><strong>Impacto de no decidir:</strong> [Impacto].</p>
+              <div class="decision__options">
+                <span class="decision__option">A · [Opción]</span>
+                <span class="decision__option">B · [Opción]</span>
+                <span class="decision__option">C · [Opción]</span>
+              </div>
+            </div>
+            <div class="decision__side">
+              <div><span class="label">Recomendación</span><p class="reco">[Opción recomendada]</p></div>
+              <span class="chip chip--solid">Decidir hoy</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Ámbito] · [Periodo]</span><span>09 — Decisiones</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — CIERRE ===== -->
+    <section class="slide" data-screen-label="10 Cierre">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span>10 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 10 | 10 · Cierre]</p><h2 class="title">[Título Slide 10 | Cierre]</h2></div>
+
+        <blockquote class="exec-message">
+          Los principales riesgos se concentran en <span class="ph">[Categoría de riesgo]</span>. Se recomienda priorizar
+          las acciones sobre <span class="ph">[Riesgo principal]</span>, debido a su impacto potencial en
+          <span class="ph">[Impacto esperado]</span>.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="callout callout--red"><span class="callout__label">Top riesgo</span><p class="callout__title">[Riesgo prioritario]</p></div>
+          <div class="callout callout--amber"><span class="callout__label">Concentración</span><p class="callout__title">[Categoría con mayor exposición]</p></div>
+          <div class="callout callout--brand"><span class="callout__label">Siguiente revisión</span><p class="callout__title">[DD/MM/AAAA]</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Ámbito] · [Periodo]</span><span>Fin de la versión completa</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS ===== -->
+    <section class="slide" data-screen-label="11 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background:var(--amber)"></div>
+          <div>
+            <p class="cover__eyebrow" style="color:var(--amber)">Versión express · 3 slides</p>
+            <h1 class="cover__title">[Título de la<br/>presentación]</h1>
+            <p class="cover__subtitle">[Subtítulo descriptivo de la presentación]</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Ámbito</dt><dd>[Ámbito]</dd></div>
+            <div><dt>Críticos</dt><dd>[##]</dd></div>
+            <div><dt>Altos</dt><dd>[##]</dd></div>
+            <div><dt>Periodo</dt><dd>[Periodo]</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>[Ámbito]</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="12 Express · Matriz">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">[Título Slide 12 | Mapa de riesgos]</h2>
+        <div class="grid grid-2" style="flex:1; grid-template-columns: 2fr 1fr; align-items:stretch;">
+          <div class="risk-matrix">
+            <div class="risk-matrix__corner">P / I</div>
+            <div class="risk-matrix__axis-x">Bajo</div>
+            <div class="risk-matrix__axis-x">Medio</div>
+            <div class="risk-matrix__axis-x">Alto</div>
+            <div class="risk-matrix__axis-y">Alta</div>
+            <div class="risk-cell risk-cell--med"><span class="risk-pin">[A]</span></div>
+            <div class="risk-cell risk-cell--high"><span class="risk-pin">[B]</span><span class="risk-pin">[C]</span></div>
+            <div class="risk-cell risk-cell--high"><span class="risk-pin">[D]</span></div>
+            <div class="risk-matrix__axis-y">Media</div>
+            <div class="risk-cell risk-cell--low"><span class="risk-pin">[E]</span></div>
+            <div class="risk-cell risk-cell--med"><span class="risk-pin">[F]</span></div>
+            <div class="risk-cell risk-cell--high"><span class="risk-pin">[H]</span></div>
+            <div class="risk-matrix__axis-y">Baja</div>
+            <div class="risk-cell risk-cell--low"></div>
+            <div class="risk-cell risk-cell--low"></div>
+            <div class="risk-cell risk-cell--med"><span class="risk-pin">[J]</span></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Top 3</h3></div>
+            <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;">
+              <li><strong>[Riesgo D]</strong><br/><span class="muted" style="font-size:var(--t-small)">Crítico</span></li>
+              <li><strong>[Riesgo B]</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto</span></li>
+              <li><strong>[Riesgo H]</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>[Ámbito]</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="13 Express · Decisiones">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Ámbito]</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">[Título Slide 13 | Decisiones requeridas]</h2>
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">[Decisión principal]</h3>
+            <p class="decision__context">[Contexto breve.] Impacto de no decidir: [Impacto].</p>
+            <div class="decision__options">
+              <span class="decision__option">A · Mitigar</span>
+              <span class="decision__option">B · Transferir</span>
+              <span class="decision__option">C · Aceptar</span>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div><span class="label">Recomendación</span><p class="reco">[Opción recomendada]</p></div>
+            <span class="chip chip--solid">Escalar</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>[Ámbito]</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

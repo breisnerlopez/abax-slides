@@ -1,0 +1,198 @@
+/* =========================================================
+   Slide deck — layout, navegación, impresión
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("./tokens.css");
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: oklch(0.93 0.005 250);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-size: var(--t-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Deck container ---------- */
+.deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 0 96px;
+}
+
+/* ---------- Slide canvas ---------- */
+.slide {
+  position: relative;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.slide__header,
+.slide__footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--slide-pad-x);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.slide__header { border-bottom: 1px solid var(--line); }
+.slide__footer { border-top: 1px solid var(--line); }
+
+.slide__header .brand-mark {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--ink);
+}
+.slide__header .brand-mark::before {
+  content: "";
+  width: 14px; height: 14px;
+  background: var(--brand);
+  display: inline-block;
+}
+
+.slide__body {
+  flex: 1 1 auto;
+  padding: 36px var(--slide-pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+}
+
+/* Body sin gaps cuando un componente full-bleed lo necesite */
+.slide__body--flush { padding: 0; gap: 0; }
+
+/* ---------- Slide titulares ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 8px;
+}
+.title {
+  font-size: var(--t-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+  margin: 0;
+}
+.subtitle {
+  font-size: var(--t-h3);
+  line-height: var(--lh-snug);
+  color: var(--ink-2);
+  font-weight: 400;
+  margin: 4px 0 0;
+}
+.section-title {
+  display: flex; align-items: baseline; gap: 14px;
+  margin: 0;
+}
+.section-title .section-title__num {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  letter-spacing: var(--tracking-meta);
+}
+.section-title .section-title__text {
+  font-size: var(--t-h2);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+.section-title .section-title__rule {
+  flex: 1; height: 1px; background: var(--line);
+}
+
+/* ---------- Deck navigator (oculto al imprimir) ---------- */
+.deck-nav {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-2);
+  z-index: 50;
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+}
+.deck-nav button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border-radius: 999px;
+}
+.deck-nav button:hover { background: oklch(1 0 0 / 0.1); }
+.deck-nav .deck-nav__count { padding: 0 8px; min-width: 60px; text-align: center; }
+.deck-nav .deck-nav__sep { width: 1px; height: 16px; background: oklch(1 0 0 / 0.2); }
+.deck-nav .deck-nav__mode {
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  padding: 0 10px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  height: 28px;
+}
+
+/* ---------- Modo "presentación" (un slide a la vez) ---------- */
+body.deck-mode-present {
+  background: oklch(0.12 0.005 250);
+  overflow: hidden;
+}
+body.deck-mode-present .deck { padding: 0; }
+body.deck-mode-present .slide { display: none; }
+body.deck-mode-present .slide.is-active {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  /* escalar para encajar en viewport */
+  transform-origin: center center;
+}
+
+/* ---------- Impresión / PDF ---------- */
+@page {
+  size: 13.333in 7.5in;
+  margin: 0;
+}
+@media print {
+  body { background: white; }
+  .deck { padding: 0; gap: 0; }
+  .deck-nav { display: none !important; }
+  .slide {
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+    width: 13.333in;
+    height: 7.5in;
+    transform: none !important;
+  }
+  .slide:last-child { page-break-after: auto; }
+}

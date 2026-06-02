@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Post Mortem — Lentitud en cajas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-navy">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header">
+        <span class="brand-mark">Tecnología · POS</span>
+        <span>Post Mortem · 01 / 10</span>
+      </header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background: var(--red);"></div>
+          <div>
+            <p class="cover__eyebrow" style="color: var(--red);">Ejemplo · INC-2026-094 · POS</p>
+            <h1 class="cover__title">Lentitud Sistema<br/>de Cajas · INC-2026-094</h1>
+            <p class="cover__subtitle">Lentitud generalizada del POS en 142 sucursales — 3h12.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>POS · Sistema de Punto de Venta</dd></div>
+            <div><dt>Fecha del incidente</dt><dd>28/04/2026</dd></div>
+            <div><dt>Severidad</dt><dd><span class="chip chip--amber">Media</span></dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--green">Resuelto</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Confidencial · Operaciones</span>
+        <span>Pack de plantillas ejecutivas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — RESUMEN EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="02 Resumen ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-094 · POS · POS · Sistema de Punto de Venta</span>
+        <span>02 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">02 · Resumen ejecutivo</p>
+          <h2 class="title">Resumen del incidente</h2>
+        </div>
+
+        <div class="grid grid-3" style="flex:1; align-items: stretch;">
+          <div class="callout callout--red" style="grid-column: span 2;">
+            <span class="callout__label">Qué ocurrió</span>
+            <p class="callout__title">Lentitud generalizada del POS en 142 sucursales: transacciones de 2s a 18s. Sin caída total.</p>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Causa preliminar: Tabla de logs sin índice en BD central</p>
+          </div>
+          <div class="callout callout--brand">
+            <span class="callout__label">Estado actual</span>
+            <p class="callout__title">Resuelto</p>
+            <p style="font-size:var(--t-small);margin:0;color:oklch(0.99 0.005 250 / 0.8)">Acción principal: Creación de índice + purga de logs antiguos</p>
+          </div>
+
+          <div class="kpi">
+            <span class="kpi__label">Cuándo ocurrió</span>
+            <span class="kpi__value" style="font-size:22px;">28/04 10:35</span>
+            <span class="kpi__meta">Hora aprox. de inicio</span>
+          </div>
+          <div class="kpi kpi--amber">
+            <span class="kpi__label">Duración</span>
+            <span class="kpi__value" style="font-size:22px;">09:48</span>
+            <span class="kpi__meta">Hasta normalización</span>
+          </div>
+          <div class="kpi kpi--red">
+            <span class="kpi__label">Impacto</span>
+            <span class="kpi__value" style="font-size:18px;line-height:1.3;font-weight:500">Filas en sucursales · NPS -12 puntos en el día · sin pérdida directa</span>
+            <span class="kpi__meta">— usuarios afectados</span>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>POS · Sucursales · 02/05/2026</span>
+        <span>02 — Resumen ejecutivo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — LÍNEA DE TIEMPO ===== -->
+    <section class="slide" data-screen-label="03 Línea de tiempo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-094 · POS · POS · Sistema de Punto de Venta</span>
+        <span>03 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">03 · Línea de tiempo</p>
+          <h2 class="title">Cronología del incidente</h2>
+        </div>
+
+        <div class="timeline timeline--h">
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">10:12</span>
+            <p class="timeline__title">Inicio de afectación</p>
+            <span class="timeline__desc">Lentitud POS 142 sucursales · 3h12</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">10:35</span>
+            <p class="timeline__title">Primer reporte / alerta</p>
+            <span class="timeline__desc">Reporte desde sucursales</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">11:50</span>
+            <p class="timeline__title">Escalamiento</p>
+            <span class="timeline__desc">Equipo POS</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">13:00</span>
+            <p class="timeline__title">Acción de mitigación</p>
+            <span class="timeline__desc">Crear índice + purga de logs</span>
+          </div>
+          <div class="timeline__step is-active">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">12:00</span>
+            <p class="timeline__title">Servicio estabilizado</p>
+            <span class="timeline__desc">Validado por Operaciones POS</span>
+          </div>
+        </div>
+
+        <table class="exec-table" style="margin-top:8px;">
+          <thead><tr><th class="col-w-sm">Hora</th><th class="col-w-md">Evento</th><th>Detalle</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Detección</td><td>Reportes desde sucursales</td><td class="is-meta">Equipo POS</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Diagnóstico</td><td>Análisis de pg_stat_statements</td><td class="is-meta">DBA</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Comunicación</td><td>Alerta a operaciones nacional</td><td class="is-meta">Equipo POS</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Mitigación</td><td>Índice creado en background</td><td class="is-meta">Producto POS</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Cierre</td><td>Latencia restablecida a 2s</td><td class="is-meta">DBA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>POS · Sucursales · 28/04/2026</span>
+        <span>03 — Línea de tiempo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — IMPACTO OPERATIVO ===== -->
+    <section class="slide" data-screen-label="04 Impacto operativo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-094 · POS · POS · Sistema de Punto de Venta</span>
+        <span>04 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">04 · Impacto operativo</p>
+          <h2 class="title">Alcance e impacto</h2>
+        </div>
+
+        <div class="kpi-grid kpi-grid--5">
+          <div class="kpi kpi--red"><span class="kpi__label">Usuarios afectados</span><span class="kpi__value">—</span><span class="kpi__meta">142 sucursales · ~80k tx lentas</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Procesos afectados</span><span class="kpi__value">—</span><span class="kpi__meta">Cobranza · validación medios</span></div>
+          <div class="kpi"><span class="kpi__label">Duración</span><span class="kpi__value">12:00</span><span class="kpi__meta">Tiempo estimado</span></div>
+          <div class="kpi"><span class="kpi__label">Alcance</span><span class="kpi__value" style="font-size:20px;">Nacional · sucursales</span><span class="kpi__meta">Nivel nacional</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Impacto negocio</span><span class="kpi__value" style="font-size:20px;">NPS −12 puntos del día</span><span class="kpi__meta">Sin pérdida directa</span></div>
+        </div>
+
+        <div class="grid grid-2" style="flex:1;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Procesos afectados</h3><span class="muted mono">durante 12:00</span></div>
+            <ul style="margin:0;padding:0;list-style:none;">
+              <li class="checklist__item"><div class="check-box is-blocked"></div><div class="checklist__label"><strong>Cobranza POS</strong><small>Latencia de 2s a 18s</small></div></li>
+              <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Validación medios de pago</strong><small>Latencia de 2s a 18s</small></div></li>
+              <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Sincronización inventario</strong><small>Latencia de 2s a 18s</small></div></li>
+              <li class="checklist__item" style="border:0"><div class="check-box is-checked"></div><div class="checklist__label"><strong>Cierres de caja</strong><small>Sin afectación reportada</small></div></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Resumen de afectación</h3></div>
+            <div class="fact-list" style="grid-template-columns: 1fr;">
+              <div class="fact"><span class="fact__k">Canal afectado</span><span class="fact__v">POS físico + API</span></div>
+              <div class="fact"><span class="fact__k">Tipo de error</span><span class="fact__v">Lentitud</span></div>
+              <div class="fact"><span class="fact__k">Ventana</span><span class="fact__v">12:00 — 12:00</span></div>
+              <div class="fact"><span class="fact__k">SLA</span><span class="fact__v">No cumplido (SLA latencia)</span></div>
+              <div class="fact"><span class="fact__k">Reposición</span><span class="fact__v">N/A — transacciones se completaron</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>POS · Sucursales · 15/05/2026</span>
+        <span>04 — Impacto operativo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — CAUSA RAÍZ ===== -->
+    <section class="slide" data-screen-label="05 Causa raíz">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-094 · POS · POS · Sistema de Punto de Venta</span>
+        <span>05 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">05 · Causa raíz</p>
+          <h2 class="title">Análisis de causa raíz</h2>
+        </div>
+
+        <div class="grid grid-4" style="flex:1;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Técnica</h3><span class="chip chip--red">Causa principal</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Tabla de logs (50M registros) sin índice en query crítica de POS. Locks de tabla en cada transacción.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Componente</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">pos-transactions · BD postgres</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Operativa</h3><span class="chip chip--amber">Contribuyente</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Sin proceso de mantenimiento periódico de tablas operativas. Sin política de retención.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Equipo</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">Equipo POS</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Proceso</h3><span class="chip">Brecha</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Cambios en schema sin revisión de DBA. Política de purga no aplicada.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Control</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">Política de retención de datos</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Monitoreo</h3><span class="chip chip--amber">Brecha</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Latencia de POS sin alerta. Solo se monitoreaba disponibilidad.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Alerta</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">Latencia POS p95 > 5s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout--brand">
+          <span class="callout__label">Causa raíz final</span>
+          <p class="callout__title">Crecimiento descontrolado de tabla de logs + ausencia de índice = degradación de performance del POS.</p>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>POS · Sucursales · 30/05/2026</span>
+        <span>05 — Causa raíz</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — ACCIONES EJECUTADAS ===== -->
+    <section class="slide" data-screen-label="06 Acciones ejecutadas">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-094 · POS · POS · Sistema de Punto de Venta</span>
+        <span>06 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">06 · Acciones ejecutadas</p>
+          <h2 class="title">Acciones ejecutadas</h2>
+        </div>
+
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha / hora</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">Identificar sucursales afectadas</span></td><td class="is-meta">Equipo POS</td><td class="is-num">28/04 10:50</td><td>OK</td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">Analizar logs y queries lentas</span></td><td class="is-meta">Equipo POS</td><td class="is-num">28/04 11:15</td><td>OK</td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">Crear índice en tabla de logs (online)</span></td><td class="is-meta">QA</td><td class="is-num">28/04 12:00</td><td>OK</td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">Purgar logs > 90 días</span></td><td class="is-meta">Plataforma</td><td class="is-num">28/04 13:00</td><td>OK</td></tr>
+            <tr><td><span class="step-no">5</span><span class="is-emph">Validar latencia restablecida</span></td><td class="is-meta">DBA</td><td class="is-num">28/04 13:00</td><td>OK</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>POS · Sucursales · 15/05/2026</span>
+        <span>06 — Acciones ejecutadas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — ACCIONES CORRECTIVAS Y PREVENTIVAS ===== -->
+    <section class="slide" data-screen-label="07 Correctivas y preventivas">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-094 · POS · POS · Sistema de Punto de Venta</span>
+        <span>07 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">07 · Acciones correctivas y preventivas</p>
+          <h2 class="title">Acciones correctivas y preventivas</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción</th>
+              <th class="col-w-sm">Tipo</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha compromiso</th>
+              <th>Evidencia esperada</th>
+              <th class="col-w-sm">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="is-emph">Identificar sucursales afectadas</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">Equipo POS</td><td class="is-num">15/06/2026</td><td>Plan de mantenimiento + ticket</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td class="is-emph">Analizar logs y queries lentas</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">Equipo SRE</td><td class="is-num">15/05/2026</td><td>Plan de mantenimiento + ticket</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Crear índice en tabla de logs (online)</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">Operaciones POS</td><td class="is-num">30/05/2026</td><td>Plan de mantenimiento + ticket</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Purgar logs > 90 días</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">Equipo POS</td><td class="is-num">15/06/2026</td><td>Plan de mantenimiento + ticket</td><td><span class="chip">Pendiente</span></td></tr>
+            <tr><td class="is-emph">Validar latencia restablecida</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">DBA</td><td class="is-num">28/04/2026</td><td>Plan de mantenimiento + ticket</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>POS · Sucursales · 15/05/2026</span>
+        <span>07 — Correctivas y preventivas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — LECCIONES APRENDIDAS ===== -->
+    <section class="slide" data-screen-label="08 Lecciones aprendidas">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-094 · POS · POS · Sistema de Punto de Venta</span>
+        <span>08 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">08 · Lecciones aprendidas</p>
+          <h2 class="title">Lecciones aprendidas</h2>
+        </div>
+
+        <div class="grid grid-5" style="flex:1;">
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Monitoreo</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Latencia POS sin alerta — solo se monitoreaba disponibilidad.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Despliegue</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Cambios de schema sin revisión obligatoria de DBA.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Soporte</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Sucursales reportaron por chat, no por ticket. Atención fragmentada.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Comunicación</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Operaciones se enteró 40 min después que TI.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Validación</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Sin pruebas con volumen real de logs históricos.</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>POS · Sucursales · 30/06/2026</span>
+        <span>08 — Lecciones aprendidas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — PLAN DE SEGUIMIENTO ===== -->
+    <section class="slide" data-screen-label="09 Plan de seguimiento">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-094 · POS · POS · Sistema de Punto de Venta</span>
+        <span>09 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">09 · Plan de seguimiento</p>
+          <h2 class="title">Plan de seguimiento</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción pendiente</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha</th>
+              <th>Evidencia esperada</th>
+              <th class="col-w-sm">Revisión</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="is-emph">Política de retención global</td><td class="is-meta">Equipo POS</td><td class="is-num">30/06/2026</td><td>Plan de mantenimiento + ticket</td><td class="is-num">30/06</td></tr>
+            <tr><td class="is-emph">Revisión DBA obligatoria</td><td class="is-meta">Producto POS</td><td class="is-num">30/06/2026</td><td>Plan de mantenimiento + ticket</td><td class="is-num">30/06</td></tr>
+            <tr><td class="is-emph">Alertas de latencia por servicio</td><td class="is-meta">DBA</td><td class="is-num">30/06/2026</td><td>Plan de mantenimiento + ticket</td><td class="is-num">30/06</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--brand">
+          <span class="callout__label">Próxima revisión</span>
+          <p class="callout__title">30/06/2026 — Comité de operación retail</p>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>POS · Sucursales · 30/06/2026</span>
+        <span>09 — Plan de seguimiento</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — CIERRE EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="10 Cierre ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-094 · POS · POS · Sistema de Punto de Venta</span>
+        <span>10 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">10 · Cierre ejecutivo</p>
+          <h2 class="title">Cierre ejecutivo</h2>
+        </div>
+
+        <blockquote class="exec-message">
+          El incidente se encuentra <span class="ph">Resuelto</span>. Se identificaron brechas en
+          <span class="ph">monitoreo de latencia</span>, <span class="ph">política de retención</span> y
+          <span class="ph">comunicación con operación</span>. Las acciones correctivas y preventivas quedan asignadas con
+          responsable, fecha compromiso y evidencia esperada.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="callout callout--red"><span class="callout__label">Riesgo residual</span><p class="callout__title">Otras tablas críticas sin política</p></div>
+          <div class="callout callout--green"><span class="callout__label">Cerrado</span><p class="callout__title">— de — acciones</p></div>
+          <div class="callout callout--brand"><span class="callout__label">Siguiente revisión</span><p class="callout__title">30/06/2026</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>POS · Sucursales · 30/06/2026</span>
+        <span>Fin de la versión completa</span>
+      </footer>
+    </section>
+
+    <!-- ===== EXPRESS · 1/3 ===== -->
+    <section class="slide" data-screen-label="11 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">INC-2026-094 · POS · POS · Sucursales</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background:var(--red)"></div>
+          <div>
+            <p class="cover__eyebrow" style="color:var(--red)">Versión express · 3 slides</p>
+            <h1 class="cover__title">Lentitud Sistema<br/>de Cajas · INC-2026-094</h1>
+            <p class="cover__subtitle">Lentitud generalizada del POS en 142 sucursales — 3h12.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>POS · Sucursales</dd></div>
+            <div><dt>Fecha</dt><dd>30/06/2026</dd></div>
+            <div><dt>Severidad</dt><dd><span class="chip chip--amber">Media</span></dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--green">Resuelto</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>POS · Sucursales</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS · 2/3 ===== -->
+    <section class="slide" data-screen-label="12 Express · Resumen">
+      <header class="slide__header"><span class="brand-mark">INC-2026-094 · POS · POS · Sucursales</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Qué pasó, en una vista</h2>
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi kpi--red"><span class="kpi__label">Usuarios</span><span class="kpi__value">—</span><span class="kpi__meta">afectados</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Duración</span><span class="kpi__value">12:00</span><span class="kpi__meta">hasta normalizar</span></div>
+          <div class="kpi"><span class="kpi__label">Causa raíz</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Tabla sin índice + sin purga</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Estado</span><span class="kpi__value" style="font-size:22px;">Resuelto</span></div>
+        </div>
+        <div class="timeline timeline--h" style="margin-top:8px;">
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Inicio</p></div>
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Detección</p></div>
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Mitigación</p></div>
+          <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Cierre</p></div>
+        </div>
+        <div class="callout callout--brand">
+          <span class="callout__label">Causa raíz</span>
+          <p class="callout__title">Tabla de logs crecida sin política y sin índice en query crítica.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>POS · Sucursales</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS · 3/3 ===== -->
+    <section class="slide" data-screen-label="13 Express · Próximos pasos">
+      <header class="slide__header"><span class="brand-mark">INC-2026-094 · POS · POS · Sucursales</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Acciones correctivas y próximos pasos</h2>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Acción</th><th class="col-w-sm">Tipo</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Fecha</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Identificar sucursales afectadas</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">Equipo POS</td><td class="is-num">30/06</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td class="is-emph">Analizar logs y queries lentas</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">Equipo POS</td><td class="is-num">30/06</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Crear índice en tabla de logs (online)</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">QA</td><td class="is-num">30/06</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>POS · Sucursales</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+// Tool: presentation
+// Genera, lista, obtiene y compara presentaciones ejecutivas.
+// Solo este archivo contiene el default export `tool(...)`; las helpers
+// viven en presentation-helpers.ts para que OpenCode no las registre
+// como tools individuales.
+
+import { tool } from "@opencode-ai/plugin";
+import * as fs from "fs";
+import * as path from "path";
+import {
+  ensureHistoryFile,
+  loadHistory,
+  saveHistory,
+  getProjectHistory,
+  determineNextVersion,
+  createProjectDir,
+  generateHTML,
+  validateHTML,
+  type PresentationData,
+  type VersionData,
+} from "../lib/presentation-helpers";
+
+const z = tool.schema;
+
+ensureHistoryFile();
+
+export default tool({
+  description:
+    "Genera, lista, obtiene y compara presentaciones ejecutivas. " +
+    "action=generate requiere projectName, templatePath y data (JSON string).",
+  args: {
+    action: z
+      .enum(["generate", "list", "get", "diff"])
+      .describe("Acción a realizar"),
+    projectName: z
+      .string()
+      .optional()
+      .describe("Nombre del proyecto (requerido para generate, get, diff)"),
+    templatePath: z
+      .string()
+      .optional()
+      .describe("Ruta absoluta a la plantilla HTML (requerido para generate)"),
+    data: z
+      .string()
+      .optional()
+      .describe("JSON string con los datos para reemplazar placeholders (requerido para generate)"),
+    version: z
+      .number()
+      .optional()
+      .describe("Número de versión (opcional para get, requerido para diff con versiones específicas)"),
+  },
+  async execute(args) {
+    const { action, projectName, templatePath, data, version } = args;
+    switch (action) {
+      case "generate":
+        return handleGenerate({ projectName, templatePath, data });
+      case "list":
+        return handleList();
+      case "get":
+        return handleGet({ projectName, version });
+      case "diff":
+        return handleDiff({ projectName, version });
+    }
+  },
+});
+
+function toResult(payload: unknown) {
+  const text = typeof payload === "string" ? payload : JSON.stringify(payload, null, 2);
+  return { output: text, metadata: typeof payload === "object" && payload !== null ? (payload as any) : undefined };
+}
+
+function handleGenerate(params: { projectName?: string; templatePath?: string; data?: string }) {
+  try {
+    if (!params.projectName || !params.templatePath || !params.data) {
+      return toResult({ error: "Faltan parámetros requeridos: projectName, templatePath, data" });
+    }
+    if (!fs.existsSync(params.templatePath)) {
+      return toResult({ error: `Plantilla no encontrada: ${params.templatePath}` });
+    }
+
+    let parsedData: PresentationData;
+    try {
+      parsedData = JSON.parse(params.data);
+    } catch {
+      return toResult({ error: "Datos no son un JSON válido" });
+    }
+
+    const history = loadHistory();
+    const projectHistory = getProjectHistory(history, params.projectName);
+    const versionNumber = determineNextVersion(projectHistory.versions);
+    const projectDir = createProjectDir(params.projectName, versionNumber);
+
+    const templateDir = path.dirname(params.templatePath);
+    const assetsDir = path.join(templateDir, "assets");
+    if (fs.existsSync(assetsDir)) {
+      fs.cpSync(assetsDir, path.join(projectDir, "assets"), { recursive: true });
+    }
+
+    const html = generateHTML(params.templatePath, parsedData);
+    if (!validateHTML(html)) return toResult({ error: "HTML generado no es válido" });
+
+    const htmlPath = path.join(projectDir, "presentation.html");
+    const dataPath = path.join(projectDir, "data.json");
+    const changelogPath = path.join(projectDir, ".changelog.md");
+
+    fs.writeFileSync(htmlPath, html, "utf8");
+    fs.writeFileSync(dataPath, params.data, "utf8");
+    fs.writeFileSync(
+      changelogPath,
+      `# Historial de Cambios\n\n## v${versionNumber} - ${new Date().toLocaleDateString()}\n- Presentación inicial generada\n`,
+      "utf8"
+    );
+
+    projectHistory.versions.push({
+      version: versionNumber,
+      timestamp: new Date().toISOString(),
+      data: parsedData,
+      templatePath: params.templatePath,
+      htmlPath,
+    });
+    saveHistory(history);
+
+    return toResult({
+      success: true,
+      message: "Presentación generada exitosamente",
+      projectName: params.projectName,
+      version: versionNumber,
+      path: htmlPath,
+      dataPath,
+      changelogPath,
+    });
+  } catch (error) {
+    return toResult({ error: `Error al generar presentación: ${(error as Error).message}` });
+  }
+}
+
+function handleList() {
+  try {
+    const history = loadHistory();
+    const projects = Object.keys(history.projects).map((key) => {
+      const project = history.projects[key];
+      const latest = project.versions[project.versions.length - 1];
+      return {
+        name: project.name,
+        versions: project.versions.length,
+        latestVersion: latest ? latest.version : 0,
+        lastUpdated: latest ? latest.timestamp : null,
+      };
+    });
+    return toResult({ success: true, projects, total: projects.length });
+  } catch (error) {
+    return toResult({ error: `Error al listar presentaciones: ${(error as Error).message}` });
+  }
+}
+
+function handleGet(params: { projectName?: string; version?: number }) {
+  try {
+    if (!params.projectName) return toResult({ error: "Se requiere projectName" });
+    const history = loadHistory();
+    const project = history.projects[params.projectName];
+    if (!project) return toResult({ error: `Proyecto no encontrado: ${params.projectName}` });
+
+    const versionData =
+      params.version !== undefined
+        ? project.versions.find((v) => v.version === params.version)
+        : project.versions[project.versions.length - 1];
+
+    if (!versionData)
+      return toResult({ error: `No hay versiones disponibles para el proyecto ${params.projectName}` });
+
+    let htmlContent = "";
+    let dataContent = "";
+    let changelogContent = "";
+    try { htmlContent = fs.readFileSync(versionData.htmlPath, "utf8"); } catch { /* ignore */ }
+    try { dataContent = fs.readFileSync(path.join(path.dirname(versionData.htmlPath), "data.json"), "utf8"); } catch { /* ignore */ }
+    try { changelogContent = fs.readFileSync(path.join(path.dirname(versionData.htmlPath), ".changelog.md"), "utf8"); } catch { /* ignore */ }
+
+    return toResult({
+      success: true,
+      project: {
+        name: project.name,
+        version: versionData.version,
+        timestamp: versionData.timestamp,
+        templatePath: versionData.templatePath,
+        data: versionData.data,
+        htmlPath: versionData.htmlPath,
+        htmlContent,
+        dataContent,
+        changelogContent,
+      },
+    });
+  } catch (error) {
+    return toResult({ error: `Error al obtener presentación: ${(error as Error).message}` });
+  }
+}
+
+function handleDiff(params: { projectName?: string; version?: number }) {
+  try {
+    if (!params.projectName) return toResult({ error: "Se requiere projectName" });
+    const history = loadHistory();
+    const project = history.projects[params.projectName];
+    if (!project) return toResult({ error: `Proyecto no encontrado: ${params.projectName}` });
+    if (project.versions.length < 2)
+      return toResult({ error: "Se necesitan al menos 2 versiones para hacer diff" });
+
+    let v1: VersionData;
+    let v2: VersionData;
+    if (params.version !== undefined) {
+      v1 = project.versions.find((v) => v.version === params.version) as VersionData;
+      if (!v1) return toResult({ error: `Versión ${params.version} no encontrada` });
+      const index = project.versions.findIndex((v) => v.version === params.version);
+      if (index === 0) return toResult({ error: "No hay versión anterior para comparar" });
+      v2 = project.versions[index - 1];
+    } else {
+      v1 = project.versions[project.versions.length - 1];
+      v2 = project.versions[project.versions.length - 2];
+    }
+
+    const changes = {
+      added: {} as Record<string, any>,
+      removed: {} as Record<string, any>,
+      changed: {} as Record<string, { old: any; new: any }>,
+    };
+    for (const [key, value] of Object.entries(v1.data)) {
+      if (!(key in v2.data)) changes.added[key] = value;
+      else if (JSON.stringify((v2.data as any)[key]) !== JSON.stringify(value))
+        changes.changed[key] = { old: (v2.data as any)[key], new: value };
+    }
+    for (const [key, value] of Object.entries(v2.data)) {
+      if (!(key in v1.data)) changes.removed[key] = value;
+    }
+
+    return toResult({
+      success: true,
+      projectName: project.name,
+      version1: { number: v1.version, timestamp: v1.timestamp },
+      version2: { number: v2.version, timestamp: v2.timestamp },
+      changes,
+      summary: {
+        added: Object.keys(changes.added).length,
+        removed: Object.keys(changes.removed).length,
+        changed: Object.keys(changes.changed).length,
+      },
+    });
+  } catch (error) {
+    return toResult({ error: `Error al hacer diff: ${(error as Error).message}` });
+  }
+}

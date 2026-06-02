@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Rollout — Migración BD Productiva</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-navy">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header"><span class="brand-mark">Tecnología · DBAs</span><span>Rollout · 01 / 11</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Ejemplo · Migración BD · Comité crisis</p>
+            <h1 class="cover__title">Migración BD<br/>Productiva</h1>
+            <p class="cover__subtitle">Migración Oracle → PostgreSQL en ventana controlada de 6 horas.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Iniciativa</dt><dd>BD Core · Oracle → PostgreSQL</dd></div>
+            <div><dt>Fecha objetivo</dt><dd>12/09/2026</dd></div>
+            <div><dt>Responsable</dt><dd>Tecnología · DBAs + Plataforma</dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--amber">Pre-despliegue</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Confidencial · Comité de crisis</span><span>Pack de plantillas ejecutivas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — RESUMEN ===== -->
+    <section class="slide" data-screen-label="02 Resumen">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>02 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">02 · Resumen del despliegue</p><h2 class="title">Resumen del despliegue</h2></div>
+
+        <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+          <div class="fact"><span class="fact__k">Qué se desplegará</span><span class="fact__v">Migración del motor BD productivo</span></div>
+          <div class="fact"><span class="fact__k">Alcance</span><span class="fact__v">Todos los sistemas core · ventana 6h</span></div>
+          <div class="fact"><span class="fact__k">Fecha piloto</span><span class="fact__v">20/09/2026</span></div>
+          <div class="fact"><span class="fact__k">Fecha expansión</span><span class="fact__v">01/10/2026</span></div>
+          <div class="fact"><span class="fact__k">Responsable</span><span class="fact__v">DBAs + Plataforma + SRE</span></div>
+          <div class="fact"><span class="fact__k">Estado actual</span><span class="fact__v"><span class="chip chip--amber">Pre-despliegue</span></span></div>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="kpi kpi--primary"><span class="kpi__label">Usuarios alcance</span><span class="kpi__value">8 BDs</span><span class="kpi__meta">Todos los sistemas core</span></div>
+          <div class="kpi"><span class="kpi__label">Locales / sistemas</span><span class="kpi__value">14</span><span class="kpi__meta">en alcance</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Criterios entrada</span><span class="kpi__value">14 / 14</span><span class="kpi__meta">cumplidos</span></div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 20/09/2026</span><span>02 — Resumen</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — ALCANCE ===== -->
+    <section class="slide" data-screen-label="03 Alcance">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>03 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">03 · Alcance</p><h2 class="title">Alcance del rollout</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Dimensión</th><th>Incluye</th><th>No incluye</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Usuarios</td><td>Sistemas core productivos</td><td class="muted">BDs de reportería (Fase 2)</td></tr>
+            <tr><td class="is-emph">Sistemas</td><td>8 BDs core (Oracle 12c)</td><td class="muted">Data lake · DWH</td></tr>
+            <tr><td class="is-emph">Procesos</td><td>OLTP transaccional</td><td class="muted">Procesos batch nocturnos (Fase 2)</td></tr>
+            <tr><td class="is-emph">Ubicaciones</td><td>Datacenter principal · DR-1</td><td class="muted">Sandbox y QA</td></tr>
+            <tr><td class="is-emph">Integraciones</td><td>CDC · réplicas · integraciones core</td><td class="muted">Conectores BI</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 01/10/2026</span><span>03 — Alcance</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — CRITERIOS DE ENTRADA ===== -->
+    <section class="slide" data-screen-label="04 Criterios de entrada">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>04 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">04 · Criterios de entrada</p><h2 class="title">Criterios de entrada</h2></div>
+
+        <ul class="checklist" style="flex:1;list-style:none;padding:0;margin:0;">
+          <li class="checklist__item"><div class="check-box is-checked"></div><div class="checklist__label"><strong>QA aprobado</strong><small>TEST-MIG-091 firmado</small></div><span class="checklist__evidence">TEST-MIG-091</span></li>
+          <li class="checklist__item"><div class="check-box is-checked"></div><div class="checklist__label"><strong>Validación funcional</strong><small>UAT-MIG-022 aprobado</small></div><span class="checklist__evidence">UAT-MIG-022</span></li>
+          <li class="checklist__item"><div class="check-box is-checked"></div><div class="checklist__label"><strong>Validación técnica</strong><small>Sec-Review aprobado</small></div><span class="checklist__evidence">CR-MIG-415</span></li>
+          <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Plan de rollback</strong><small>PLAN-MIG-017 ensayado</small></div><span class="checklist__evidence">PLAN-MIG-017</span></li>
+          <li class="checklist__item"><div class="check-box is-checked"></div><div class="checklist__label"><strong>Monitoreo definido</strong><small>OBS-MIG-028 activos</small></div><span class="checklist__evidence">OBS-MIG-028</span></li>
+          <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Comunicación enviada</strong><small>Comité y áreas notificadas</small></div><span class="checklist__evidence">CAB-2026-MIG</span></li>
+          <li class="checklist__item"><div class="check-box is-blocked"></div><div class="checklist__label"><strong>Soporte informado</strong><small>RNB-MIG-2026 entregado</small></div><span class="checklist__evidence">RNB-MIG-2026</span></li>
+          <li class="checklist__item"><div class="check-box"></div><div class="checklist__label"><strong>Ventana de pase confirmada</strong><small>CR-MIG-415 aprobado</small></div><span class="checklist__evidence">CR-MIG-415</span></li>
+        </ul>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 20/09/2026</span><span>04 — Criterios de entrada</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — ESTRATEGIA DE DESPLIEGUE ===== -->
+    <section class="slide" data-screen-label="05 Estrategia de despliegue">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>05 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">05 · Estrategia de despliegue</p><h2 class="title">Estrategia por fases</h2></div>
+
+        <div class="timeline timeline--h">
+          <div class="timeline__step is-active">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 1</span>
+            <p class="timeline__title">Piloto controlado</p>
+            <span class="timeline__desc">01/10/2026 · 8 BDs core</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 2</span>
+            <p class="timeline__title">Ampliación parcial</p>
+            <span class="timeline__desc">15/10/2026 · 0% del alcance</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 3</span>
+            <p class="timeline__title">Despliegue general</p>
+            <span class="timeline__desc">12/09/2026 · 100%</span>
+          </div>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-sm">Fase</th><th>Alcance</th><th class="col-w-sm">Fecha</th><th>Criterio para avanzar</th><th class="col-w-md">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Fase 1 · Piloto</td><td>BD-aux01 (menor riesgo)</td><td class="is-num">20/09/2026</td><td>Validación funcional + lag de réplica < 5s</td><td class="is-meta">DBA Senior</td></tr>
+            <tr><td class="is-emph">Fase 2 · Ampliación</td><td>BD-trx02, BD-acc03, BD-cards04</td><td class="is-num">30/06/2026</td><td>Sin incidentes críticos en 48h</td><td class="is-meta">Patricia Loayza</td></tr>
+            <tr><td class="is-emph">Fase 3 · Despliegue</td><td>BD-core01..04 (más críticas)</td><td class="is-num">30/06/2026</td><td>Estabilidad 7 días · sign-off de áreas</td><td class="is-meta">José Aliaga</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 30/06/2026</span><span>05 — Estrategia de despliegue</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — PLAN DE SOPORTE ===== -->
+    <section class="slide" data-screen-label="06 Plan de soporte">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>06 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">06 · Plan de soporte</p><h2 class="title">Plan de soporte</h2></div>
+        <div class="grid grid-4" style="flex:1;">
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Nivel 1</h3><span class="chip">Frontline</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Mesa de Crisis (war room)</p>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">Función</span><span class="fact__v" style="font-size:var(--t-small)">War room en sitio</span></div>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">SLA</span><span class="fact__v mono" style="font-size:var(--t-small)">5 min</span></div>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">Canal</span><span class="fact__v" style="font-size:var(--t-small)">War room presencial</span></div>
+          </article>
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Nivel 2</h3><span class="chip">Aplicaciones</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Equipos de aplicación</p>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">Función</span><span class="fact__v" style="font-size:var(--t-small)">Análisis y query-tuning</span></div>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">SLA</span><span class="fact__v mono" style="font-size:var(--t-small)">6 h</span></div>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">Canal</span><span class="fact__v" style="font-size:var(--t-small)">War room presencial</span></div>
+          </article>
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Nivel 3</h3><span class="chip">Desarrollo</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">DBAs + Proveedor Oracle/PG</p>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">Función</span><span class="fact__v" style="font-size:var(--t-small)">Reparación / replay</span></div>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">SLA</span><span class="fact__v mono" style="font-size:var(--t-small)">3 h</span></div>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">Canal</span><span class="fact__v" style="font-size:var(--t-small)">War room presencial</span></div>
+          </article>
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Negocio</h3><span class="chip">Funcional</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Líderes de negocio</p>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">Función</span><span class="fact__v" style="font-size:var(--t-small)">Validación funcional por área</span></div>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">Horario</span><span class="fact__v mono" style="font-size:var(--t-small)">00:00-06:00</span></div>
+            <div class="fact" style="grid-template-columns:90px 1fr;border:0;padding:6px 0;"><span class="fact__k">Canal</span><span class="fact__v" style="font-size:var(--t-small)">War room presencial</span></div>
+          </article>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 30/06/2026</span><span>06 — Plan de soporte</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — MONITOREO ===== -->
+    <section class="slide" data-screen-label="07 Monitoreo">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>07 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">07 · Monitoreo durante el despliegue</p><h2 class="title">Monitoreo durante el despliegue</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Indicador</th><th>Herramienta / fuente</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Umbral</th><th class="col-w-sm">Frecuencia</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Disponibilidad BD</td><td class="mono is-meta">pg_stat + Datadog</td><td class="is-meta">Equipos App</td><td class="is-num">≥ 99.95 %</td><td class="is-num">1 min</td></tr>
+            <tr><td class="is-emph">Latencia OLTP</td><td class="mono is-meta">pg_stat + Datadog</td><td class="is-meta">Sandra León</td><td class="is-num">&lt; — ms</td><td class="is-num">1 min</td></tr>
+            <tr><td class="is-emph">Errores aplicación</td><td class="mono is-meta">pg_stat + Datadog</td><td class="is-meta">SRE</td><td class="is-num">&lt; 0.05 %</td><td class="is-num">1 min</td></tr>
+            <tr><td class="is-emph">Tickets/aplicación</td><td class="mono is-meta">pg_stat + Datadog</td><td class="is-meta">Plataforma</td><td class="is-num">&lt; < 2 / h</td><td class="is-num">1 h</td></tr>
+            <tr><td class="is-emph">Lag de réplica</td><td class="mono is-meta">pg_stat + Datadog</td><td class="is-meta">CTO + Riesgo</td><td class="is-num">≥ 100 %</td><td class="is-num">1 día</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 30/06/2026</span><span>07 — Monitoreo</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — PLAN DE ROLLBACK ===== -->
+    <section class="slide" data-screen-label="08 Plan de rollback">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>08 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">08 · Plan de rollback</p><h2 class="title">Plan de rollback</h2></div>
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Escenario</th><th>Acción de reversa</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Tiempo estimado</th><th>Validación</th></tr></thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">BD no levanta tras migración</span></td><td>Revertir a Oracle desde snapshot</td><td class="is-meta">DBAs</td><td class="is-num">< 30s</td><td>Smoke tests por área</td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">Inconsistencia en una BD</span></td><td>Revertir a Oracle desde snapshot</td><td class="is-meta">DBA Senior</td><td class="is-num">< 50ms</td><td>Smoke tests por área</td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">Latencia > 200ms p95</span></td><td>Revertir a Oracle desde snapshot</td><td class="is-meta">Patricia Loayza</td><td class="is-num">< 30</td><td>Smoke tests por área</td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">Datos corruptos detectados</span></td><td>Revertir a Oracle desde snapshot</td><td class="is-meta">José Aliaga</td><td class="is-num">— min</td><td>Smoke tests por área</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--red">
+          <span class="callout__label">Trigger general de rollback</span>
+          <p class="callout__title">Inconsistencia detectada en validación + sin posibilidad de fix-forward en 90 min.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 30/06/2026</span><span>08 — Plan de rollback</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — PLAN DE COMUNICACIÓN ===== -->
+    <section class="slide" data-screen-label="09 Plan de comunicación">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>09 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">09 · Plan de comunicación</p><h2 class="title">Plan de comunicación</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Audiencia</th><th>Mensaje</th><th class="col-w-sm">Canal</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Fecha</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Líderes de negocio</td><td>Ventana de servicio y plan</td><td class="mono">Email + intranet</td><td class="is-meta">Equipos App</td><td class="is-num">10/09</td></tr>
+            <tr><td class="is-emph">Líderes de área</td><td>Ventana de servicio y plan</td><td class="mono">Comité</td><td class="is-meta">Sandra León</td><td class="is-num">15/09</td></tr>
+            <tr><td class="is-emph">War room</td><td>Ventana de servicio y plan</td><td class="mono">Runbook + ensayo</td><td class="is-meta">DBAs</td><td class="is-num">20/09</td></tr>
+            <tr><td class="is-emph">CAB</td><td>Ventana de servicio y plan</td><td class="mono">CAB</td><td class="is-meta">DBAs</td><td class="is-num">01/10</td></tr>
+            <tr><td class="is-emph">Oracle + EnterpriseDB</td><td>Ventana de servicio y plan</td><td class="mono">Email</td><td class="is-meta">DBAs</td><td class="is-num">15/10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 30/06/2026</span><span>09 — Plan de comunicación</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — CRITERIOS DE ÉXITO ===== -->
+    <section class="slide" data-screen-label="10 Criterios de éxito">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>10 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">10 · Criterios de éxito</p><h2 class="title">Criterios de éxito</h2></div>
+        <div class="kpi-grid kpi-grid--3">
+          <div class="kpi kpi--green"><span class="kpi__label">Incidentes críticos</span><span class="kpi__value">0</span><span class="kpi__meta">en ventana de pase</span></div>
+          <div class="kpi"><span class="kpi__label">Estabilidad</span><span class="kpi__value">99.95%</span><span class="kpi__meta">disponibilidad</span></div>
+          <div class="kpi"><span class="kpi__label">Validación funcional</span><span class="kpi__value">100%</span><span class="kpi__meta">aprobada por negocio</span></div>
+          <div class="kpi"><span class="kpi__label">Performance</span><span class="kpi__value">≤ — ms</span><span class="kpi__meta">latencia p95</span></div>
+          <div class="kpi"><span class="kpi__label">Operación</span><span class="kpi__value">< 30s lag</span><span class="kpi__meta">Latencia p95</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Soporte</span><span class="kpi__value">&lt; —</span><span class="kpi__meta">tickets / día</span></div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 30/06/2026</span><span>10 — Criterios de éxito</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 11 — CIERRE DEL DESPLIEGUE ===== -->
+    <section class="slide" data-screen-label="11 Cierre del despliegue">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span>11 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">11 · Cierre del despliegue</p><h2 class="title">Cierre del despliegue</h2></div>
+
+        <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+          <div class="fact"><span class="fact__k">Estado final</span><span class="fact__v"><span class="chip chip--green">Exitoso</span> T-7 · simulacro OK</span></div>
+          <div class="fact"><span class="fact__k">Incidentes registrados</span><span class="fact__v">0 · simulacro sin incidentes</span></div>
+          <div class="fact"><span class="fact__k">Acciones pendientes</span><span class="fact__v">3 pendientes · script de rollback final</span></div>
+          <div class="fact"><span class="fact__k">Siguiente paso</span><span class="fact__v">Ejecutar ensayo final el 12/09</span></div>
+          <div class="fact"><span class="fact__k">Validación negocio</span><span class="fact__v">CTO + Riesgo Tecnológico</span></div>
+          <div class="fact"><span class="fact__k">Retrospectiva</span><span class="fact__v">30/06/2026</span></div>
+        </div>
+
+        <blockquote class="exec-message">
+          El despliegue de <span class="ph">BD Migration v1.0</span> se cerró el <span class="ph">30/06/2026</span> con estado
+          <span class="ph">T-7 · simulacro OK</span>. Quedan <span class="ph">—</span> acciones pendientes con responsable
+          y fecha. La retrospectiva del rollout se realizará el <span class="ph">30/06/2026</span>.
+        </blockquote>
+      </div>
+      <footer class="slide__footer"><span>BD Migration v1.0 · 30/06/2026</span><span>Fin de la versión completa</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS ===== -->
+    <section class="slide" data-screen-label="12 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Versión express · 3 slides</p>
+            <h1 class="cover__title">Migración BD<br/>Productiva</h1>
+            <p class="cover__subtitle">Migración Oracle → PostgreSQL en ventana controlada de 6 horas.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Iniciativa</dt><dd>BD Migration v1.0</dd></div>
+            <div><dt>Fecha</dt><dd>30/06/2026</dd></div>
+            <div><dt>Alcance</dt><dd>8 BDs core</dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--amber">Pre-despliegue</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>BD Migration v1.0</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="13 Express · Plan">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Estrategia y criterios</h2>
+        <div class="timeline timeline--h">
+          <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">Fase 1</span><p class="timeline__title">Piloto</p><span class="timeline__desc">30/06</span></div>
+          <div class="timeline__step"><div class="timeline__node"></div><span class="timeline__date">Fase 2</span><p class="timeline__title">Ampliación</p><span class="timeline__desc">30/06</span></div>
+          <div class="timeline__step"><div class="timeline__node"></div><span class="timeline__date">Fase 3</span><p class="timeline__title">General</p><span class="timeline__desc">30/06</span></div>
+        </div>
+        <ul class="checklist" style="flex:1;list-style:none;padding:0;margin:0;">
+          <li class="checklist__item"><div class="check-box is-checked"></div><div class="checklist__label"><strong>QA aprobado</strong></div><span class="checklist__evidence">TEST-MIG-091</span></li>
+          <li class="checklist__item"><div class="check-box is-checked"></div><div class="checklist__label"><strong>Validación funcional</strong></div><span class="checklist__evidence">UAT-MIG-022</span></li>
+          <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Plan de rollback probado</strong></div><span class="checklist__evidence">CR-MIG-415</span></li>
+          <li class="checklist__item" style="border:0"><div class="check-box"></div><div class="checklist__label"><strong>Ventana confirmada</strong></div><span class="checklist__evidence">PLAN-MIG-017</span></li>
+        </ul>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>BD Migration v1.0</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="14 Express · Criterios">
+      <header class="slide__header"><span class="brand-mark">BD Migration v1.0 · BD Migration v1.0</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Criterios de éxito y rollback</h2>
+        <div class="kpi-grid kpi-grid--3">
+          <div class="kpi kpi--green"><span class="kpi__label">Incidentes críticos</span><span class="kpi__value">0</span></div>
+          <div class="kpi"><span class="kpi__label">Disponibilidad</span><span class="kpi__value">95%</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Tickets/día</span><span class="kpi__value">&lt; —</span></div>
+        </div>
+        <div class="callout callout--red" style="margin-top:auto;">
+          <span class="callout__label">Trigger de rollback</span>
+          <p class="callout__title">Inconsistencia detectada · sin fix-forward en 90 min</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>BD Migration v1.0</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

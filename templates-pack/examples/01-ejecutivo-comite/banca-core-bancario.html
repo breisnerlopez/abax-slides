@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Banca — Estado del Core Bancario</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-navy">
+  <main class="deck">
+
+    <!-- ============================================================
+         SLIDE 1 — PORTADA
+         ============================================================ -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header">
+        <span class="brand-mark">Tecnología · Banca Personas</span>
+        <span>Comité ejecutivo · 01 / 08</span>
+      </header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Ejemplo · Banca · Comité ejecutivo</p>
+            <h1 class="cover__title">Estado del<br/>Core Bancario</h1>
+            <p class="cover__subtitle">Continuidad operativa, modernización y riesgos del trimestre.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Periodo</dt><dd>Q2 2026 · abr–jun</dd></div>
+            <div><dt>Responsable</dt><dd>Tecnología · Banca Personas</dd></div>
+            <div><dt>Fecha</dt><dd>15/05/2026</dd></div>
+            <div><dt>Estado general</dt><dd><span class="chip chip--amber">Ámbar</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Confidencial · Solo comité ejecutivo</span>
+        <span>Pack de plantillas ejecutivas</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 2 — RESUMEN EJECUTIVO
+         ============================================================ -->
+    <section class="slide" data-screen-label="02 Resumen ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span>02 / 08</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">02 · Resumen ejecutivo</p>
+          <h2 class="title">Resumen del periodo</h2>
+        </div>
+
+        <div class="grid grid-4" style="grid-template-columns: 1.4fr 1fr 1fr 1fr; flex: 1; align-items: stretch;">
+          <div class="kpi kpi--primary">
+            <span class="kpi__label">Estado general</span>
+            <span class="kpi__value">Ámbar</span>
+            <span class="kpi__meta">Operación estable; HSM y motor de pagos requieren foco</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Principales avances</span>
+            <span class="kpi__value" style="font-size:18px;line-height:1.3;font-weight:500">Pase a producción de Transferencias Inmediatas (CCE) sin incidentes</span>
+            <span class="kpi__meta"><span class="dot dot--green"></span>Avance del plan</span>
+          </div>
+          <div class="kpi kpi--amber">
+            <span class="kpi__label">Riesgos principales</span>
+            <span class="kpi__value" style="font-size:18px;line-height:1.3;font-weight:500">Capacidad del motor transaccional al 85% en hora pico</span>
+            <span class="kpi__meta"><span class="dot dot--amber"></span>2 riesgos abiertos</span>
+          </div>
+          <div class="kpi kpi--red">
+            <span class="kpi__label">Bloqueos</span>
+            <span class="kpi__value" style="font-size:18px;line-height:1.3;font-weight:500">Renovación de HSM con proveedor fuera de SLA</span>
+            <span class="kpi__meta"><span class="dot dot--red"></span>2 bloqueos activos</span>
+          </div>
+
+          <div class="kpi" style="grid-column: span 2;">
+            <span class="kpi__label">Decisiones requeridas</span>
+            <span class="kpi__value" style="font-size:18px;line-height:1.4;font-weight:500">Aprobar contrato CSP de capacidad y renovación de HSM</span>
+            <span class="kpi__meta mono">2 pendientes · 1 escalada</span>
+          </div>
+          <div class="kpi" style="grid-column: span 2;">
+            <span class="kpi__label">Próximo foco</span>
+            <span class="kpi__value" style="font-size:18px;line-height:1.4;font-weight:500">Pruebas de carga del nuevo core (Mambu) y plan de continuidad</span>
+            <span class="kpi__meta mono">Inicia 10/07/2026</span>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Tecnología · Banca Personas · 30/06/2026</span>
+        <span>02 — Resumen ejecutivo</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 3 — ESTADO POR FRENTE
+         ============================================================ -->
+    <section class="slide" data-screen-label="03 Estado por frente">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span>03 / 08</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">03 · Estado por frente</p>
+          <h2 class="title">Estado por frente</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Frente</th>
+              <th class="col-w-sm">Estado</th>
+              <th>Comentario ejecutivo</th>
+              <th class="col-w-sm">Responsable</th>
+              <th class="col-w-sm">Tendencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-emph">Core transaccional</td>
+              <td><span class="chip chip--green">Verde</span></td>
+              <td>Saturación intermitente del motor en hora pico. Plan de capacidad en revisión.</td>
+              <td class="is-meta">Andrea Vega</td>
+              <td class="is-num">↑ estable</td>
+            </tr>
+            <tr>
+              <td class="is-emph">Canales digitales</td>
+              <td><span class="chip chip--amber">Ámbar</span></td>
+              <td>Apps con disponibilidad 99.95%. Sin incidentes mayores en el periodo.</td>
+              <td class="is-meta">Luis Mora</td>
+              <td class="is-num">→ sin cambios</td>
+            </tr>
+            <tr>
+              <td class="is-emph">Integraciones CCE · SBS</td>
+              <td><span class="chip chip--green">Verde</span></td>
+              <td>CCE y SBS sin incidentes. Latencia dentro de rangos contractuales.</td>
+              <td class="is-meta">Carla Núñez</td>
+              <td class="is-num">↑ mejora</td>
+            </tr>
+            <tr>
+              <td class="is-emph">Ciberseguridad · HSM</td>
+              <td><span class="chip chip--red">Rojo</span></td>
+              <td>Bloqueo en renovación de HSM. Escalado al proveedor sin respuesta.</td>
+              <td class="is-meta">Pedro Silva</td>
+              <td class="is-num">↓ deteriora</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>Tecnología · Banca Personas · 15/06/2026</span>
+        <span>03 — Estado por frente</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 4 — PRINCIPALES AVANCES
+         ============================================================ -->
+    <section class="slide" data-screen-label="04 Principales avances">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span>04 / 08</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">04 · Principales avances</p>
+          <h2 class="title">Principales avances</h2>
+        </div>
+
+        <div class="grid grid-3" style="flex:1; align-items: stretch;">
+          <article class="panel">
+            <div class="panel__head">
+              <h3 class="panel__title">Transferencias Inmediatas (CCE)</h3>
+              <span class="chip chip--green">Avance</span>
+            </div>
+            <p class="muted" style="font-size:var(--t-small)">Pase a producción exitoso del módulo de Transferencias Inmediatas. Sin incidentes en las primeras 48h.</p>
+            <div class="progress-row">
+              <div class="progress progress--green"><div class="progress__fill" style="--p:72%"></div></div>
+              <span class="progress-row__val">72%</span>
+            </div>
+            <div class="fact">
+              <span class="fact__k">Impacto</span>
+              <span class="fact__v">Reducción del 30% en tickets de soporte por transferencias</span>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__head">
+              <h3 class="panel__title">Modernización canal web</h3>
+              <span class="chip chip--green">Avance</span>
+            </div>
+            <p class="muted" style="font-size:var(--t-small)">Lanzamiento del rediseño en 4 países piloto. Adopción del 40% en 2 semanas.</p>
+            <div class="progress-row">
+              <div class="progress progress--green"><div class="progress__fill" style="--p:55%"></div></div>
+              <span class="progress-row__val">55%</span>
+            </div>
+            <div class="fact">
+              <span class="fact__k">Impacto</span>
+              <span class="fact__v">Mejora del NPS digital +8 puntos</span>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__head">
+              <h3 class="panel__title">App empresas v2.0</h3>
+              <span class="chip chip--amber">Atención</span>
+            </div>
+            <p class="muted" style="font-size:var(--t-small)">Entrega de v2.0 con dos features pendientes — replanificadas para julio.</p>
+            <div class="progress-row">
+              <div class="progress progress--amber"><div class="progress__fill" style="--p:38%"></div></div>
+              <span class="progress-row__val">38%</span>
+            </div>
+            <div class="fact">
+              <span class="fact__k">Impacto</span>
+              <span class="fact__v">Cobertura de funcionalidad empresarial al 85%</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Tecnología · Banca Personas · 15/07/2026</span>
+        <span>04 — Principales avances</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 5 — RIESGOS Y BLOQUEOS
+         ============================================================ -->
+    <section class="slide" data-screen-label="05 Riesgos y bloqueos">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span>05 / 08</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">05 · Riesgos y bloqueos</p>
+          <h2 class="title">Riesgos y bloqueos abiertos</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Riesgo / bloqueo</th>
+              <th class="col-w-sm">Tipo</th>
+              <th>Impacto</th>
+              <th class="col-w-sm">Responsable</th>
+              <th class="col-w-md">Acción requerida</th>
+              <th class="col-w-sm">Fecha objetivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-emph">Capacidad motor de pagos</td>
+              <td><span class="chip chip--amber">Riesgo</span></td>
+              <td>Saturación en hora pico afecta transferencias y pagos a 1.2M usuarios.</td>
+              <td class="is-meta">Equipo Core</td>
+              <td>Aprobar capacidad adicional</td>
+              <td class="is-num">15/06/2026</td>
+            </tr>
+            <tr>
+              <td class="is-emph">Renovación HSM</td>
+              <td><span class="chip chip--red">Bloqueo</span></td>
+              <td>Saturación en hora pico afecta transferencias y pagos a 1.2M usuarios.</td>
+              <td class="is-meta">Equipo Seguridad</td>
+              <td>Aprobar capacidad adicional</td>
+              <td class="is-num">30/06/2026</td>
+            </tr>
+            <tr>
+              <td class="is-emph">Obsolescencia core legacy</td>
+              <td><span class="chip chip--amber">Riesgo</span></td>
+              <td>Saturación en hora pico afecta transferencias y pagos a 1.2M usuarios.</td>
+              <td class="is-meta">Equipo Core</td>
+              <td>Aprobar capacidad adicional</td>
+              <td class="is-num">15/07/2026</td>
+            </tr>
+            <tr>
+              <td class="is-emph">Firma contrato CSP</td>
+              <td><span class="chip chip--red">Bloqueo</span></td>
+              <td>Saturación en hora pico afecta transferencias y pagos a 1.2M usuarios.</td>
+              <td class="is-meta">Equipo Compras</td>
+              <td>Aprobar capacidad adicional</td>
+              <td class="is-num">30/07/2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>Tecnología · Banca Personas · 15/06/2026</span>
+        <span>05 — Riesgos y bloqueos</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 6 — DECISIONES REQUERIDAS
+         ============================================================ -->
+    <section class="slide" data-screen-label="06 Decisiones requeridas">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span>06 / 08</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">06 · Decisiones requeridas</p>
+          <h2 class="title">Decisiones para este comité</h2>
+        </div>
+
+        <div class="grid grid-2" style="flex:1; align-items: stretch;">
+          <article class="decision decision--card">
+            <div class="decision__body">
+              <h3 class="decision__title">Contrato de capacidad adicional con CSP</h3>
+              <p class="decision__context">El motor transaccional opera al 85% en hora pico. Sin capacidad adicional, riesgo de saturación en Q3.</p>
+              <div class="decision__options">
+                <span class="decision__option">A · Mantener proveedor actual</span>
+                <span class="decision__option">B · Negociar con CSP regional</span>
+                <span class="decision__option">C · Postergar 6 meses</span>
+              </div>
+            </div>
+            <div class="decision__side">
+              <div>
+                <span class="label">Recomendación</span>
+                <p class="reco">O</p>
+              </div>
+              <span class="chip chip--solid">Requiere aprobación</span>
+            </div>
+          </article>
+
+          <article class="decision decision--card">
+            <div class="decision__body">
+              <h3 class="decision__title">Renovación HSM (3 años) o cambio de proveedor</h3>
+              <p class="decision__context">Riesgo de no decidir: incumplimiento de SBS en auditoría S2 2026. Fecha límite sugerida: 15/06/2026.</p>
+              <div class="decision__options">
+                <span class="decision__option">A · Renovar HSM</span>
+                <span class="decision__option">B · Cambiar proveedor</span>
+              </div>
+            </div>
+            <div class="decision__side">
+              <div>
+                <span class="label">Recomendación</span>
+                <p class="reco">O</p>
+              </div>
+              <span class="chip chip--solid">Escalada</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Tecnología · Banca Personas · 30/07/2026</span>
+        <span>06 — Decisiones requeridas</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 7 — PRÓXIMOS HITOS
+         ============================================================ -->
+    <section class="slide" data-screen-label="07 Próximos hitos">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span>07 / 08</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">07 · Próximos hitos</p>
+          <h2 class="title">Próximos hitos</h2>
+        </div>
+
+        <div class="timeline timeline--h" style="flex:0 0 auto;">
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">12/05</span>
+            <p class="timeline__title">Pase TI (CCE) completado</p>
+            <span class="timeline__desc">Andrea Vega · Cerrado</span>
+          </div>
+          <div class="timeline__step is-active">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">22/05</span>
+            <p class="timeline__title">Pruebas de carga core</p>
+            <span class="timeline__desc">José Aliaga · En curso</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">05/06</span>
+            <p class="timeline__title">Renovación HSM</p>
+            <span class="timeline__desc">Pedro Silva · Planificado</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">20/06</span>
+            <p class="timeline__title">Piloto Mambu (1 sucursal)</p>
+            <span class="timeline__desc">Luis Mora · Planificado</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">01/07</span>
+            <p class="timeline__title">Auditoría SBS S1 2026</p>
+            <span class="timeline__desc">Andrea Vega · Planificado</span>
+          </div>
+        </div>
+
+        <table class="exec-table" style="margin-top:8px;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Hito</th>
+              <th class="col-w-sm">Fecha objetivo</th>
+              <th class="col-w-md">Responsable</th>
+              <th>Criterio de éxito</th>
+              <th class="col-w-sm">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-emph">Pase TI (CCE) completado</td>
+              <td class="is-num">30/06/2026</td>
+              <td class="is-meta">Luis Mora</td>
+              <td>Validado por operaciones</td>
+              <td><span class="chip chip--green">Cerrado</span></td>
+            </tr>
+            <tr>
+              <td class="is-emph">Pruebas de carga core</td>
+              <td class="is-num">30/06/2026</td>
+              <td class="is-meta">Carla Núñez</td>
+              <td>Validado por operaciones</td>
+              <td><span class="chip chip--amber">En curso</span></td>
+            </tr>
+            <tr>
+              <td class="is-emph">Renovación HSM</td>
+              <td class="is-num">30/06/2026</td>
+              <td class="is-meta">Pedro Silva</td>
+              <td>Validado por operaciones</td>
+              <td><span class="chip">Planificado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>Tecnología · Banca Personas · 30/06/2026</span>
+        <span>07 — Próximos hitos</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 8 — CIERRE EJECUTIVO
+         ============================================================ -->
+    <section class="slide" data-screen-label="08 Cierre ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span>08 / 08</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">08 · Cierre ejecutivo</p>
+          <h2 class="title">Cierre ejecutivo</h2>
+        </div>
+
+        <blockquote class="exec-message">
+          Durante el periodo <span class="ph">Q2 2026 · abr–jun</span>, el estado general se mantiene en
+          <span class="ph">Ámbar</span>. Los principales focos para el siguiente periodo serán
+          <span class="ph">capacidad del motor de pagos</span>, <span class="ph">renovación HSM</span> y
+          <span class="ph">pruebas de carga del nuevo core</span>. Se requiere definición sobre
+          <span class="ph">el contrato CSP de capacidad</span> para asegurar continuidad y cumplimiento de los objetivos.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="callout">
+            <span class="callout__label">Foco 1</span>
+            <p class="callout__title">Capacidad y resiliencia del motor de pagos</p>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Implica iniciar pruebas de carga del nuevo core y validar el plan de capacidad.</p>
+          </div>
+          <div class="callout">
+            <span class="callout__label">Foco 2</span>
+            <p class="callout__title">Renovación HSM y cumplimiento SBS</p>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Implica iniciar pruebas de carga del nuevo core y validar el plan de capacidad.</p>
+          </div>
+          <div class="callout callout--brand">
+            <span class="callout__label">Decisión clave</span>
+            <p class="callout__title">Aprobación contrato CSP de capacidad</p>
+            <p style="font-size:var(--t-small);margin:0;color:oklch(0.99 0.005 250 / 0.8)">Fecha límite sugerida: 30/06/2026</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Tecnología · Banca Personas · 30/06/2026</span>
+        <span>Fin de la versión completa</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         VERSIÓN EXPRESS — 3 slides
+         ============================================================ -->
+    <section class="slide" data-screen-label="09 Express · Portada">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span class="tag">Express</span>
+      </header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Versión express · 3 slides</p>
+            <h1 class="cover__title">Estado del<br/>Core Bancario</h1>
+            <p class="cover__subtitle">Continuidad operativa, modernización y riesgos del trimestre.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Periodo</dt><dd>Q2 2026 · abr–jun</dd></div>
+            <div><dt>Responsable</dt><dd>Tecnología · Banca Personas</dd></div>
+            <div><dt>Fecha</dt><dd>30/06/2026</dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--amber">Ámbar</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Versión express · 1 / 3</span>
+        <span>Pack de plantillas ejecutivas</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-screen-label="10 Express · Resumen">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span class="tag">Express</span>
+      </header>
+      <div class="slide__body">
+        <h2 class="title">Resumen del periodo</h2>
+
+        <div class="grid grid-4" style="grid-template-columns: 1.5fr 1fr 1fr 1fr;">
+          <div class="kpi kpi--primary">
+            <span class="kpi__label">Estado general</span>
+            <span class="kpi__value">Ámbar</span>
+            <span class="kpi__meta">Operación estable; HSM y motor de pagos en foco</span>
+          </div>
+          <div class="kpi"><span class="kpi__label">Avances</span><span class="kpi__value" style="font-size:18px;line-height:1.3">CCE en producción</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Riesgos</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Capacidad motor 85%</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Bloqueos</span><span class="kpi__value" style="font-size:18px;line-height:1.3">HSM proveedor</span></div>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Frente</th><th class="col-w-sm">Estado</th><th>Comentario</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Core transaccional</td><td><span class="chip chip--green">Verde</span></td><td>Saturación intermitente en hora pico</td></tr>
+            <tr><td class="is-emph">Canales digitales</td><td><span class="chip chip--amber">Ámbar</span></td><td>Disponibilidad 99.95%</td></tr>
+            <tr><td class="is-emph">Integraciones</td><td><span class="chip chip--green">Verde</span></td><td>CCE/SBS estables</td></tr>
+            <tr><td class="is-emph">Ciberseguridad</td><td><span class="chip chip--red">Rojo</span></td><td>HSM bloqueado por proveedor</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>Versión express · 2 / 3</span>
+        <span>Tecnología · Banca Personas · 30/06/2026</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-screen-label="11 Express · Decisiones">
+      <header class="slide__header">
+        <span class="brand-mark">Estado Core Bancario · Q2 2026 · abr–jun</span>
+        <span class="tag">Express</span>
+      </header>
+      <div class="slide__body">
+        <h2 class="title">Decisiones y próximos pasos</h2>
+
+        <div class="grid grid-2" style="flex:1;">
+          <article class="decision decision--card">
+            <div class="decision__body">
+              <h3 class="decision__title">Contrato de capacidad adicional con CSP</h3>
+              <p class="decision__context">Contexto pendiente de detallar por el responsable.</p>
+              <div class="decision__options">
+                <span class="decision__option">A · Renovar</span>
+                <span class="decision__option">B · Cambiar</span>
+              </div>
+            </div>
+            <div class="decision__side">
+              <div>
+                <span class="label">Recomendación</span>
+                <p class="reco">Opción B — Negociar con CSP regional</p>
+              </div>
+              <span class="chip chip--solid">Aprobar hoy</span>
+            </div>
+          </article>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h3 class="panel__title">Próximos hitos</h3>
+              <span class="muted mono">Q3 2026</span>
+            </div>
+            <div class="timeline timeline--v">
+              <div class="timeline__step is-done">
+                <div class="timeline__node"></div>
+                <span class="timeline__date">30/06/2026</span>
+                <p class="timeline__title">Pase CCE</p>
+                <span class="timeline__desc muted">José Aliaga</span>
+              </div>
+              <div class="timeline__step is-active">
+                <div class="timeline__node"></div>
+                <span class="timeline__date">30/06/2026</span>
+                <p class="timeline__title">Pruebas de carga</p>
+                <span class="timeline__desc muted">Andrea Vega</span>
+              </div>
+              <div class="timeline__step">
+                <div class="timeline__node"></div>
+                <span class="timeline__date">30/06/2026</span>
+                <p class="timeline__title">Auditoría SBS</p>
+                <span class="timeline__desc muted">Luis Mora</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Versión express · 3 / 3</span>
+        <span>Tecnología · Banca Personas · 30/06/2026</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

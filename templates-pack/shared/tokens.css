@@ -1,0 +1,102 @@
+/* =========================================================
+   Design tokens — Pack de plantillas ejecutivas
+   Editar aquí para cambiar la apariencia de TODAS las plantillas
+   ========================================================= */
+
+:root {
+  /* ---------- Tipografía ---------- */
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: "IBM Plex Mono", "Menlo", "Courier New", monospace;
+
+  /* ---------- Lienzo del slide (16:9) ---------- */
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --slide-pad-x: 64px;
+  --slide-pad-y: 48px;
+
+  /* ---------- Color: tinta y superficies ---------- */
+  --ink:        oklch(0.18 0.015 250);   /* texto principal */
+  --ink-2:      oklch(0.32 0.015 250);   /* texto secundario */
+  --ink-3:      oklch(0.50 0.010 250);   /* etiquetas / meta */
+  --ink-4:      oklch(0.68 0.008 250);   /* texto deshabilitado */
+  --line:       oklch(0.91 0.005 250);   /* divisiones suaves */
+  --line-2:     oklch(0.84 0.008 250);   /* bordes fuertes */
+  --surface:    oklch(0.995 0.002 250);  /* fondo del slide */
+  --surface-2:  oklch(0.975 0.004 250);  /* fondo de tarjetas */
+  --surface-3:  oklch(0.945 0.006 250);  /* fondo de filas / chips */
+
+  /* ---------- Color: marca + acento ---------- */
+  --brand:      oklch(0.28 0.05 255);    /* navy ejecutivo */
+  --brand-ink:  oklch(0.99 0.002 250);   /* tinta sobre brand */
+  --accent:     oklch(0.55 0.13 250);    /* azul acción */
+  --accent-soft:oklch(0.95 0.03 250);
+
+  /* ---------- Semáforos ---------- */
+  --green:        oklch(0.60 0.14 150);
+  --green-soft:   oklch(0.95 0.04 150);
+  --amber:        oklch(0.74 0.16 75);
+  --amber-soft:   oklch(0.96 0.05 75);
+  --red:          oklch(0.56 0.20 25);
+  --red-soft:     oklch(0.95 0.04 25);
+  --grey:         oklch(0.65 0.008 250);
+  --grey-soft:    oklch(0.94 0.005 250);
+
+  /* ---------- Radios y sombras ---------- */
+  --r-1: 3px;
+  --r-2: 6px;
+  --r-3: 10px;
+  --shadow-1: 0 1px 2px oklch(0.18 0.015 250 / 0.06),
+              0 2px 6px oklch(0.18 0.015 250 / 0.04);
+  --shadow-2: 0 2px 6px oklch(0.18 0.015 250 / 0.08),
+              0 8px 24px oklch(0.18 0.015 250 / 0.06);
+
+  /* ---------- Escala tipográfica ---------- */
+  --t-display: 60px;
+  --t-h1:      36px;
+  --t-h2:      24px;
+  --t-h3:      18px;
+  --t-body:    14px;
+  --t-small:   12px;
+  --t-micro:   10.5px;
+
+  --lh-tight:  1.15;
+  --lh-snug:   1.3;
+  --lh-normal: 1.5;
+
+  /* ---------- Letter-spacing ---------- */
+  --tracking-tight: -0.015em;
+  --tracking-meta:  0.12em;
+}
+
+/* =========================================================
+   Temas de color — 3 variantes para alternar entre presentaciones
+   Aplicar añadiendo la clase al <body> (o a <main class="deck">):
+     <body class="theme-navy">       ← default (no hace falta)
+     <body class="theme-graphite">
+     <body class="theme-bronze">
+   Cada plantilla cae al tema "navy" si no se indica nada.
+   ========================================================= */
+
+/* Tema A · Navy (default) — ya está definido en :root, no hace falta override */
+.theme-navy {
+  --brand:       oklch(0.28 0.05 255);
+  --brand-ink:   oklch(0.99 0.002 250);
+  --accent:      oklch(0.55 0.13 250);
+  --accent-soft: oklch(0.95 0.03 250);
+}
+
+/* Tema B · Graphite — carbón neutro + acento teal */
+.theme-graphite {
+  --brand:       oklch(0.26 0.012 240);
+  --brand-ink:   oklch(0.99 0.002 240);
+  --accent:      oklch(0.52 0.085 200);
+  --accent-soft: oklch(0.95 0.025 200);
+}
+
+/* Tema C · Bronze — marrón cálido + acento ámbar tostado */
+.theme-bronze {
+  --brand:       oklch(0.32 0.045 55);
+  --brand-ink:   oklch(0.99 0.002 60);
+  --accent:      oklch(0.56 0.13 55);
+  --accent-soft: oklch(0.95 0.035 65);
+}

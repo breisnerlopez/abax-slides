@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Arquitectura — API Gateway Fintech</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-bronze">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header"><span class="brand-mark">Tecnología · Plataforma</span><span>Arquitectura · 01 / 11</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Ejemplo · API Gateway · Comité técnico</p>
+            <h1 class="cover__title">API Gateway<br/>para Fintech</h1>
+            <p class="cover__subtitle">Arquitectura para exponer APIs a socios y cumplir Open Finance.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>open-api · Plataforma Pagos</dd></div>
+            <div><dt>Versión</dt><dd>v1.0</dd></div>
+            <div><dt>Fecha</dt><dd>15/07/2026</dd></div>
+            <div><dt>Autor</dt><dd>Equipo Plataforma · Arquitectura</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Confidencial · Comité técnico + seguridad</span><span>Pack de plantillas ejecutivas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — CONTEXTO ===== -->
+    <section class="slide" data-screen-label="02 Contexto">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>02 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">02 · Contexto</p><h2 class="title">Contexto de la solución</h2></div>
+
+        <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+          <div class="fact"><span class="fact__k">Necesidad</span><span class="fact__v">Exposición de APIs a socios y cumplimiento Open Finance</span></div>
+          <div class="fact"><span class="fact__k">Situación actual</span><span class="fact__v">APIs internas expuestas directamente al perímetro sin gateway.</span></div>
+          <div class="fact"><span class="fact__k">Problema técnico</span><span class="fact__v">Sin gestión central de auth, rate limiting ni catálogo de APIs.</span></div>
+          <div class="fact"><span class="fact__k">Objetivo</span><span class="fact__v">Exponer 25 APIs públicas con auth OAuth2/OIDC y SLA 99.95%.</span></div>
+          <div class="fact"><span class="fact__k">Restricciones</span><span class="fact__v">Cumplir Open Finance BCRP · cifrado en tránsito · PCI-DSS</span></div>
+          <div class="fact"><span class="fact__k">Audiencia</span><span class="fact__v">Comité técnico + Seguridad</span></div>
+        </div>
+
+        <div class="callout callout--accent" style="margin-top:auto;">
+          <span class="callout__label">Hipótesis de arquitectura</span>
+          <p class="callout__title">Introducir un API Gateway central que centralice auth, throttling, catálogo y observabilidad.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 01/08/2026</span><span>02 — Contexto</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — ARQUITECTURA ACTUAL ===== -->
+    <section class="slide" data-screen-label="03 Arquitectura actual">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>03 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">03 · Arquitectura actual</p><h2 class="title">Arquitectura actual</h2></div>
+
+        <div class="grid grid-2" style="flex:1; grid-template-columns: 1fr 1fr; gap: 32px; align-items:stretch;">
+          <div class="arch arch--compact" >
+          <div class="arch__layer">
+            <span class="arch__layer-label">Canal</span>
+            <div class="arch-node">
+              <span class="arch-node__label">L1</span>
+              <span class="arch-node__name">Aplicaciones internas</span>
+              <span class="arch-node__meta">Sistemas internos</span>
+            </div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer">
+            <span class="arch__layer-label">Aplicación</span>
+            <div class="arch-node">
+              <span class="arch-node__label">L2</span>
+              <span class="arch-node__name">Apps con auth ad-hoc</span>
+              <span class="arch-node__meta">Java, Node, .NET</span>
+            </div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer">
+            <span class="arch__layer-label">Servicios</span>
+            <div class="arch-node">
+              <span class="arch-node__label">L3</span>
+              <span class="arch-node__name">Load Balancer simple</span>
+              <span class="arch-node__meta">HTTPS · keys propias</span>
+            </div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer">
+            <span class="arch__layer-label">Datos</span>
+            <div class="arch-node">
+              <span class="arch-node__label">L4</span>
+              <span class="arch-node__name">Sistemas core</span>
+              <span class="arch-node__meta">Oracle · MSSQL</span>
+            </div>
+          </div>
+        </div>
+
+          <table class="exec-table" style="align-self:start;">
+          <thead><tr><th class="col-w-md">Componente</th><th>Función</th><th>Observación</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Load Balancer F5</td><td>Routing simple</td><td>Sin auth centralizada</td></tr>
+            <tr><td class="is-emph">Microservicios ad-hoc</td><td>Routing simple</td><td>Sin auth centralizada</td></tr>
+            <tr><td class="is-emph">IDP interno</td><td>Routing simple</td><td>Sin auth centralizada</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 15/08/2026</span><span>03 — Arquitectura actual</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — LIMITACIONES ===== -->
+    <section class="slide" data-screen-label="04 Limitaciones">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>04 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">04 · Limitaciones</p><h2 class="title">Limitaciones de la arquitectura actual</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Limitación</th><th>Impacto</th><th class="col-w-sm">Dimensión</th><th class="col-w-sm">Criticidad</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Cada API gestiona su propia auth</td><td>Caída de APIs públicas</td><td>Performance</td><td><span class="chip chip--red">Alta</span></td></tr>
+            <tr><td class="is-emph">Sin rate limiting global</td><td>Caída de APIs públicas</td><td>Escalabilidad</td><td><span class="chip chip--amber">Media</span></td></tr>
+            <tr><td class="is-emph">Sin catálogo de APIs (developer portal)</td><td>Caída de APIs públicas</td><td>Operación</td><td><span class="chip chip--amber">Media</span></td></tr>
+            <tr><td class="is-emph">Logs fragmentados por servicio</td><td>Caída de APIs públicas</td><td>Seguridad</td><td><span class="chip chip--red">Alta</span></td></tr>
+            <tr><td class="is-emph">Cumplimiento Open Finance no garantizado</td><td>Caída de APIs públicas</td><td>Mantenibilidad</td><td><span class="chip chip--green">Baja</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 01/09/2026</span><span>04 — Limitaciones</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — ARQUITECTURA PROPUESTA ===== -->
+    <section class="slide" data-screen-label="05 Arquitectura propuesta">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>05 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">05 · Arquitectura propuesta</p><h2 class="title">Arquitectura propuesta</h2></div>
+
+        <div class="arch arch--compact" style="flex:1;">
+          <div class="arch__layer">
+            <span class="arch__layer-label">Canal</span>
+            <div class="arch-node"><span class="arch-node__label">L1</span><span class="arch-node__name">Socios + apps internas</span><span class="arch-node__meta">Partners · Apps internas · 3rd parties</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr;">
+            <span class="arch__layer-label">Frontend</span>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">Developer Portal</span><span class="arch-node__meta">Kong Developer Portal</span></div>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">Kong Gateway</span><span class="arch-node__meta">OAuth2 · OIDC · rate limit</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr 1fr;">
+            <span class="arch__layer-label">Servicios</span>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3 · core</span><span class="arch-node__name">payments-api</span><span class="arch-node__meta">Open Finance</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3 · core</span><span class="arch-node__name">accounts-api</span><span class="arch-node__meta">Open Finance</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3 · core</span><span class="arch-node__name">cards-api</span><span class="arch-node__meta">Open Finance</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr 1fr;">
+            <span class="arch__layer-label">Datos</span>
+            <div class="arch-node"><span class="arch-node__label">L4</span><span class="arch-node__name">Postgres + Redis</span><span class="arch-node__meta">PostgreSQL · Redis</span></div>
+            <div class="arch-node"><span class="arch-node__label">L4</span><span class="arch-node__name">Kafka eventos</span><span class="arch-node__meta">Confluent Kafka</span></div>
+            <div class="arch-node arch-node--ghost"><span class="arch-node__label">L4 · ext</span><span class="arch-node__name">Core legacy + DWH</span><span class="arch-node__meta">Core · DWH · Compliance</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer">
+            <span class="arch__layer-label">Observabilidad</span>
+            <div class="arch-node arch-node--ghost"><span class="arch-node__label">L5</span><span class="arch-node__name">Datadog · Splunk</span><span class="arch-node__meta">Datadog · Splunk · PagerDuty</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 15/09/2026</span><span>05 — Arquitectura propuesta</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — COMPONENTES ===== -->
+    <section class="slide" data-screen-label="06 Componentes">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>06 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">06 · Componentes de la solución</p><h2 class="title">Componentes de la solución</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Componente</th><th>Rol</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Tipo</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Kong Gateway</td><td>Routing · OAuth2 · throttling</td><td class="is-meta">Plataforma</td><td><span class="chip">Reusable</span></td><td><span class="chip chip--green">Disponible</span></td></tr>
+            <tr><td class="is-emph">payments-api</td><td>Servicio de pagos</td><td class="is-meta">Pagos</td><td><span class="chip">Nuevo</span></td><td><span class="chip chip--amber">En diseño</span></td></tr>
+            <tr><td class="is-emph">accounts-api</td><td>Servicio de cuentas</td><td class="is-meta">Cuentas</td><td><span class="chip">Nuevo</span></td><td><span class="chip chip--amber">En diseño</span></td></tr>
+            <tr><td class="is-emph">Bus Kafka</td><td>Webhooks asíncronos</td><td class="is-meta">Plataforma</td><td><span class="chip">Reusable</span></td><td><span class="chip chip--green">Disponible</span></td></tr>
+            <tr><td class="is-emph">Postgres + Redis</td><td>Persistencia partner</td><td class="is-meta">Plataforma</td><td><span class="chip">Nuevo</span></td><td><span class="chip chip--amber">A provisionar</span></td></tr>
+            <tr><td class="is-emph">Trazas + métricas</td><td>Splunk · Datadog · alertas</td><td class="is-meta">SRE</td><td><span class="chip">Reusable</span></td><td><span class="chip chip--green">Disponible</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 30/06/2026</span><span>06 — Componentes</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — FLUJOS PRINCIPALES ===== -->
+    <section class="slide" data-screen-label="07 Flujos principales">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>07 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">07 · Flujos principales</p><h2 class="title">Flujos principales</h2></div>
+
+        <div class="grid grid-3" style="flex:1;">
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Llamada autenticada socio</h3><span class="chip">síncrono</span></div>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Partner consume API · Gateway valida OAuth2 · enruta al servicio backend · responde con SLA.</p>
+            <div class="timeline timeline--v" style="margin-top:8px;">
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">1</span><p class="timeline__title">Partner</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">2</span><p class="timeline__title">Kong Gateway</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">3</span><p class="timeline__title">payments-api</p></div>
+              <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">4</span><p class="timeline__title">Postgres + Redis</p></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Webhook eventos</h3><span class="chip">asíncrono</span></div>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Partner consume API · Gateway valida OAuth2 · enruta al servicio backend · responde con SLA.</p>
+            <div class="timeline timeline--v" style="margin-top:8px;">
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">1</span><p class="timeline__title">Cambio en core</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">2</span><p class="timeline__title">Kafka</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">3</span><p class="timeline__title">accounts-api</p></div>
+              <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">4</span><p class="timeline__title">Webhook partner</p></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">Onboarding partner</h3><span class="chip">batch</span></div>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Partner consume API · Gateway valida OAuth2 · enruta al servicio backend · responde con SLA.</p>
+            <div class="timeline timeline--v" style="margin-top:8px;">
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">1</span><p class="timeline__title">Onboarding form</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">2</span><p class="timeline__title">partner-mgr</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">3</span><p class="timeline__title">PostgreSQL</p></div>
+              <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">4</span><p class="timeline__title">Email + dashboard</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 30/06/2026</span><span>07 — Flujos principales</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — SEGURIDAD Y CONTROL ===== -->
+    <section class="slide" data-screen-label="08 Seguridad y control">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>08 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">08 · Seguridad y control</p><h2 class="title">Seguridad y control</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Aspecto</th><th>Consideración</th><th class="col-w-sm">Estado</th><th class="col-w-md">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Autenticación</td><td>OAuth2 · OIDC · mTLS</td><td><span class="chip chip--green">Definido</span></td><td class="is-meta">Equipo Seguridad</td></tr>
+            <tr><td class="is-emph">Autorización</td><td>Scopes por partner</td><td><span class="chip chip--green">Definido</span></td><td class="is-meta">Equipo Seguridad</td></tr>
+            <tr><td class="is-emph">Auditoría</td><td>Audit logs · retención 1 año</td><td><span class="chip chip--amber">En diseño</span></td><td class="is-meta">Equipo Compliance</td></tr>
+            <tr><td class="is-emph">Datos sensibles</td><td>TLS 1.3 + tokenización</td><td><span class="chip chip--green">Definido</span></td><td class="is-meta">Equipo Datos</td></tr>
+            <tr><td class="is-emph">Accesos</td><td>JIT vía IDP corporativo</td><td><span class="chip chip--amber">En diseño</span></td><td class="is-meta">Equipo Seguridad</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 30/06/2026</span><span>08 — Seguridad y control</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — OBSERVABILIDAD ===== -->
+    <section class="slide" data-screen-label="09 Observabilidad">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>09 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">09 · Observabilidad</p><h2 class="title">Observabilidad</h2></div>
+
+        <div class="kpi-grid kpi-grid--5">
+          <div class="kpi"><span class="kpi__label">Logs</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Datadog</span><span class="kpi__meta">1 año</span></div>
+          <div class="kpi"><span class="kpi__label">Métricas</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Datadog</span><span class="kpi__meta">1 min</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Alertas</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Datadog</span><span class="kpi__meta">PagerDuty · email</span></div>
+          <div class="kpi"><span class="kpi__label">Trazabilidad</span><span class="kpi__value" style="font-size:18px;line-height:1.3">X-Request-ID + X-Partner-ID</span><span class="kpi__meta">OpenTelemetry · Jaeger</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Dashboards</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Dashboard partner ops</span><span class="kpi__meta">SRE + Compliance</span></div>
+        </div>
+
+        <table class="exec-table" style="flex:1;">
+          <thead><tr><th class="col-w-md">Métrica</th><th>Definición</th><th class="col-w-sm">Umbral</th><th class="col-w-sm">Alerta</th><th class="col-w-md">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Latencia p95</td><td>p95 por endpoint · 1 min</td><td class="is-num">&lt; — ms</td><td><span class="chip chip--amber">Warn</span></td><td class="is-meta">Plataforma</td></tr>
+            <tr><td class="is-emph">Error rate</td><td>p95 por endpoint · 1 min</td><td class="is-num">&lt; 0.1 %</td><td><span class="chip chip--red">Crit</span></td><td class="is-meta">Plataforma</td></tr>
+            <tr><td class="is-emph">Disponibilidad</td><td>p95 por endpoint · 1 min</td><td class="is-num">≥ 99.95 %</td><td><span class="chip chip--red">Crit</span></td><td class="is-meta">Plataforma</td></tr>
+            <tr><td class="is-emph">Saturación gateway</td><td>p95 por endpoint · 1 min</td><td class="is-num">&lt; — %</td><td><span class="chip chip--amber">Warn</span></td><td class="is-meta">Plataforma</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 30/06/2026</span><span>09 — Observabilidad</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — RIESGOS TÉCNICOS ===== -->
+    <section class="slide" data-screen-label="10 Riesgos técnicos">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>10 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">10 · Riesgos técnicos</p><h2 class="title">Riesgos técnicos</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo técnico</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Severidad</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Indisponibilidad del Gateway (SPOF)</td><td>Caída de APIs públicas</td><td>Multi-zona · circuit breaker</td><td><span class="chip chip--red">Alta</span></td><td class="is-meta">Plataforma</td></tr>
+            <tr><td class="is-emph">Mala configuración de scopes</td><td>Caída de APIs públicas</td><td>Multi-zona · circuit breaker</td><td><span class="chip chip--amber">Media</span></td><td class="is-meta">Plataforma</td></tr>
+            <tr><td class="is-emph">Latencia añadida del Gateway</td><td>Caída de APIs públicas</td><td>Multi-zona · circuit breaker</td><td><span class="chip chip--amber">Media</span></td><td class="is-meta">Plataforma</td></tr>
+            <tr><td class="is-emph">Costo licencia Kong Enterprise</td><td>Caída de APIs públicas</td><td>Multi-zona · circuit breaker</td><td><span class="chip chip--green">Baja</span></td><td class="is-meta">Plataforma</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 30/06/2026</span><span>10 — Riesgos técnicos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 11 — RECOMENDACIÓN ===== -->
+    <section class="slide" data-screen-label="11 Recomendación">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span>11 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">11 · Recomendación técnica</p><h2 class="title">Recomendación técnica</h2></div>
+
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Adoptar la arquitectura propuesta</h3>
+            <p class="decision__context">Centraliza control · cumple Open Finance · habilita developer portal y métricas por partner.</p>
+            <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+              <div class="fact"><span class="fact__k">Recomendación</span><span class="fact__v">Kong Gateway · multi-zona · OAuth2</span></div>
+              <div class="fact"><span class="fact__k">Beneficio técnico</span><span class="fact__v">Cumplimiento + escala + observabilidad</span></div>
+              <div class="fact"><span class="fact__k">Dependencias</span><span class="fact__v">Licencia Kong · IDP · Kafka</span></div>
+              <div class="fact"><span class="fact__k">Siguiente paso</span><span class="fact__v">POC con 3 APIs piloto</span></div>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div>
+              <span class="label">Aprobación requerida</span>
+              <p class="reco">Comité técnico + Seguridad</p>
+              <p style="font-size:var(--t-small);margin-top:8px;color:oklch(0.99 0.005 250 / 0.8)">Fecha objetivo: 30/06/2026</p>
+            </div>
+            <span class="chip chip--solid">Decisión técnica</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>open-api v1.0 · 30/06/2026</span><span>Fin de la versión completa</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS ===== -->
+    <section class="slide" data-screen-label="12 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Versión express · 3 slides</p>
+            <h1 class="cover__title">API Gateway<br/>para Fintech</h1>
+            <p class="cover__subtitle">Arquitectura para exponer APIs a socios y cumplir Open Finance.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>open-api</dd></div>
+            <div><dt>Versión</dt><dd>v1.0</dd></div>
+            <div><dt>Autor</dt><dd>Equipo Plataforma</dd></div>
+            <div><dt>Audiencia</dt><dd>Comité técnico + Seguridad</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>open-api</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="13 Express · Diseño">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Diseño objetivo</h2>
+        <div class="arch arch--compact" style="flex:1;">
+          <div class="arch__layer">
+            <span class="arch__layer-label">Canal</span>
+            <div class="arch-node"><span class="arch-node__label">L1</span><span class="arch-node__name">Socios + apps internas</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr;">
+            <span class="arch__layer-label">App</span>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">Developer Portal</span></div>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">Kong Gateway</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr 1fr;">
+            <span class="arch__layer-label">Core</span>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">payments-api</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">accounts-api</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">partner-mgr</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr;">
+            <span class="arch__layer-label">Datos</span>
+            <div class="arch-node"><span class="arch-node__label">L4</span><span class="arch-node__name">Postgres + Redis</span></div>
+            <div class="arch-node arch-node--ghost"><span class="arch-node__label">L4</span><span class="arch-node__name">Core legacy + DWH</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>open-api</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="14 Express · Recomendación">
+      <header class="slide__header"><span class="brand-mark">Open API v1.0 · open-api</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Recomendación técnica</h2>
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Adoptar la arquitectura propuesta</h3>
+            <p class="decision__context">Gateway central habilita Open Finance y observabilidad por partner.</p>
+            <div class="decision__options">
+              <span class="decision__option">A · Adoptar</span>
+              <span class="decision__option">B · Iterar diseño</span>
+              <span class="decision__option">C · Mantener actual</span>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div><span class="label">Recomendación</span><p class="reco">Opción A — Adoptar</p></div>
+            <span class="chip chip--solid">Comité técnico</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>open-api</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "runId": "2026-05-26T05-43-24-480Z",
+  "createdAt": "2026-05-26T05:43:24.665Z",
+  "suites": {
+    "real-conversation-flow-v2": {
+      "entries": [
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "comite-ejecutivo-q2",
+          "projectName": "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z",
+          "dirName": "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v1",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:24.664Z"
+        },
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "incidente-pagos-mayo",
+          "projectName": "incidente-pagos-mayo-2026-05-26T05-43-24-480Z",
+          "dirName": "incidente-pagos-mayo-2026-05-26T05-43-24-480Z-v1",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:24.724Z"
+        },
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "roadmap-transformacion-digital",
+          "projectName": "roadmap-transformacion-digital-2026-05-26T05-43-24-480Z",
+          "dirName": "roadmap-transformacion-digital-2026-05-26T05-43-24-480Z-v1",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:24.811Z"
+        },
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "propuesta-cloud-aws",
+          "projectName": "propuesta-cloud-aws-2026-05-26T05-43-24-480Z",
+          "dirName": "propuesta-cloud-aws-2026-05-26T05-43-24-480Z-v1",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:24.881Z"
+        },
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "riesgos-proyecto-sap",
+          "projectName": "riesgos-proyecto-sap-2026-05-26T05-43-24-480Z",
+          "dirName": "riesgos-proyecto-sap-2026-05-26T05-43-24-480Z-v1",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:24.941Z"
+        },
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "equipos-squads-agiles",
+          "projectName": "equipos-squads-agiles-2026-05-26T05-43-24-480Z",
+          "dirName": "equipos-squads-agiles-2026-05-26T05-43-24-480Z-v1",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:24.978Z"
+        },
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "rollout-migracion-cloud",
+          "projectName": "rollout-migracion-cloud-2026-05-26T05-43-24-480Z",
+          "dirName": "rollout-migracion-cloud-2026-05-26T05-43-24-480Z-v1",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:25.031Z"
+        },
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "comite-ejecutivo-q2",
+          "projectName": "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z",
+          "dirName": "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v2",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:25.136Z"
+        },
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "comite-ejecutivo-q2",
+          "projectName": "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z",
+          "dirName": "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v3",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:25.173Z"
+        },
+        {
+          "suite": "real-conversation-flow-v2",
+          "scenario": "comite-ejecutivo-q2",
+          "projectName": "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z",
+          "dirName": "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v4",
+          "success": true,
+          "timestamp": "2026-05-26T05:43:25.218Z"
+        }
+      ]
+    }
+  },
+  "dirsCreated": [
+    "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v1",
+    "incidente-pagos-mayo-2026-05-26T05-43-24-480Z-v1",
+    "roadmap-transformacion-digital-2026-05-26T05-43-24-480Z-v1",
+    "propuesta-cloud-aws-2026-05-26T05-43-24-480Z-v1",
+    "riesgos-proyecto-sap-2026-05-26T05-43-24-480Z-v1",
+    "equipos-squads-agiles-2026-05-26T05-43-24-480Z-v1",
+    "rollout-migracion-cloud-2026-05-26T05-43-24-480Z-v1",
+    "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v2",
+    "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v3",
+    "comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v4"
+  ]
+}

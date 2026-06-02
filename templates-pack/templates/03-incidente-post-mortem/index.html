@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Plantilla 03 — Incidente / Post Mortem</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="[Tema | theme-navy]">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header">
+        <span class="brand-mark">[Área / Jefatura]</span>
+        <span>Post Mortem · 01 / 10</span>
+      </header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background: var(--red);"></div>
+          <div>
+            <p class="cover__eyebrow" style="color: var(--red);">Plantilla 03 · Incidente / Post Mortem</p>
+            <h1 class="cover__title">[Título de la<br/>presentación]</h1>
+            <p class="cover__subtitle">[Subtítulo descriptivo de la presentación]</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>[Sistema / Aplicación]</dd></div>
+            <div><dt>Fecha del incidente</dt><dd>[DD/MM/AAAA]</dd></div>
+            <div><dt>Severidad</dt><dd><span class="chip chip--red">Alta</span></dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--green">Resuelto</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>[Clasificación del documento]</span>
+        <span>Pack de plantillas ejecutivas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — RESUMEN EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="02 Resumen ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">[Nombre de presentación] · [Sistema / Aplicación]</span>
+        <span>02 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">[Eyebrow Slide 2 | 02 · Resumen ejecutivo]</p>
+          <h2 class="title">[Título Slide 2 | Resumen ejecutivo]</h2>
+        </div>
+
+        <div class="grid grid-3" style="flex:1; align-items: stretch;">
+          <div class="callout callout--red" style="grid-column: span 2;">
+            <span class="callout__label">Qué ocurrió</span>
+            <p class="callout__title">[Descripción breve del incidente, en una o dos líneas, sin jerga técnica.]</p>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Causa preliminar: [Causa resumida]</p>
+          </div>
+          <div class="callout callout--brand">
+            <span class="callout__label">Estado actual</span>
+            <p class="callout__title">[Resuelto / mitigado / en seguimiento]</p>
+            <p style="font-size:var(--t-small);margin:0;color:oklch(0.99 0.005 250 / 0.8)">Acción principal: [Acción ejecutada]</p>
+          </div>
+
+          <div class="kpi">
+            <span class="kpi__label">Cuándo ocurrió</span>
+            <span class="kpi__value" style="font-size:22px;">[DD/MM HH:MM]</span>
+            <span class="kpi__meta">Hora aprox. de inicio</span>
+          </div>
+          <div class="kpi kpi--amber">
+            <span class="kpi__label">Duración</span>
+            <span class="kpi__value" style="font-size:22px;">[HH:MM]</span>
+            <span class="kpi__meta">Hasta normalización</span>
+          </div>
+          <div class="kpi kpi--red">
+            <span class="kpi__label">Impacto</span>
+            <span class="kpi__value" style="font-size:18px;line-height:1.3;font-weight:500">[Impacto operativo / negocio]</span>
+            <span class="kpi__meta">[##] usuarios afectados</span>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>[Sistema] · [DD/MM/AAAA]</span>
+        <span>02 — Resumen ejecutivo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — LÍNEA DE TIEMPO ===== -->
+    <section class="slide" data-screen-label="03 Línea de tiempo">
+      <header class="slide__header">
+        <span class="brand-mark">[Nombre de presentación] · [Sistema / Aplicación]</span>
+        <span>03 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">[Eyebrow Slide 3 | 03 · Línea de tiempo]</p>
+          <h2 class="title">[Título Slide 3 | Línea de tiempo]</h2>
+        </div>
+
+        <div class="timeline timeline--h">
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">[HH:MM]</span>
+            <p class="timeline__title">Inicio de afectación</p>
+            <span class="timeline__desc">[Descripción breve]</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">[HH:MM]</span>
+            <p class="timeline__title">Primer reporte / alerta</p>
+            <span class="timeline__desc">[Canal / origen]</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">[HH:MM]</span>
+            <p class="timeline__title">Escalamiento</p>
+            <span class="timeline__desc">[Equipo]</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">[HH:MM]</span>
+            <p class="timeline__title">Acción de mitigación</p>
+            <span class="timeline__desc">[Acción]</span>
+          </div>
+          <div class="timeline__step is-active">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">[HH:MM]</span>
+            <p class="timeline__title">Servicio estabilizado</p>
+            <span class="timeline__desc">Validado por [Responsable]</span>
+          </div>
+        </div>
+
+        <table class="exec-table" style="margin-top:8px;">
+          <thead><tr><th class="col-w-sm">Hora</th><th class="col-w-md">Evento</th><th>Detalle</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-num">[HH:MM]</td><td class="is-emph">Detección</td><td>[Detalle del evento]</td><td class="is-meta">[Responsable]</td></tr>
+            <tr><td class="is-num">[HH:MM]</td><td class="is-emph">Diagnóstico</td><td>[Detalle del evento]</td><td class="is-meta">[Responsable]</td></tr>
+            <tr><td class="is-num">[HH:MM]</td><td class="is-emph">Comunicación</td><td>[Detalle del evento]</td><td class="is-meta">[Responsable]</td></tr>
+            <tr><td class="is-num">[HH:MM]</td><td class="is-emph">Mitigación</td><td>[Detalle del evento]</td><td class="is-meta">[Responsable]</td></tr>
+            <tr><td class="is-num">[HH:MM]</td><td class="is-emph">Cierre</td><td>[Detalle del evento]</td><td class="is-meta">[Responsable]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>[Sistema] · [DD/MM/AAAA]</span>
+        <span>03 — Línea de tiempo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — IMPACTO OPERATIVO ===== -->
+    <section class="slide" data-screen-label="04 Impacto operativo">
+      <header class="slide__header">
+        <span class="brand-mark">[Nombre de presentación] · [Sistema / Aplicación]</span>
+        <span>04 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">[Eyebrow Slide 4 | 04 · Impacto operativo]</p>
+          <h2 class="title">[Título Slide 4 | Impacto operativo]</h2>
+        </div>
+
+        <div class="kpi-grid kpi-grid--5">
+          <div class="kpi kpi--red"><span class="kpi__label">Usuarios afectados</span><span class="kpi__value">[##]</span><span class="kpi__meta">[Cantidad / grupo]</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Procesos afectados</span><span class="kpi__value">[##]</span><span class="kpi__meta">[Proceso 1, 2]</span></div>
+          <div class="kpi"><span class="kpi__label">Duración</span><span class="kpi__value">[HH:MM]</span><span class="kpi__meta">Tiempo estimado</span></div>
+          <div class="kpi"><span class="kpi__label">Alcance</span><span class="kpi__value" style="font-size:20px;">[Alcance]</span><span class="kpi__meta">[Geográfico / operativo]</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Impacto negocio</span><span class="kpi__value" style="font-size:20px;">[Impacto]</span><span class="kpi__meta">[Estimación]</span></div>
+        </div>
+
+        <div class="grid grid-2" style="flex:1;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Procesos afectados</h3><span class="muted mono">durante [HH:MM]</span></div>
+            <ul style="margin:0;padding:0;list-style:none;">
+              <li class="checklist__item"><div class="check-box is-blocked"></div><div class="checklist__label"><strong>[Proceso 1]</strong><small>[Detalle de afectación]</small></div></li>
+              <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>[Proceso 2]</strong><small>[Detalle de afectación]</small></div></li>
+              <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>[Proceso 3]</strong><small>[Detalle de afectación]</small></div></li>
+              <li class="checklist__item" style="border:0"><div class="check-box is-checked"></div><div class="checklist__label"><strong>[Proceso 4]</strong><small>Sin afectación reportada</small></div></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Resumen de afectación</h3></div>
+            <div class="fact-list" style="grid-template-columns: 1fr;">
+              <div class="fact"><span class="fact__k">Canal afectado</span><span class="fact__v">[Web / app / API / batch]</span></div>
+              <div class="fact"><span class="fact__k">Tipo de error</span><span class="fact__v">[Caída total / parcial / lentitud]</span></div>
+              <div class="fact"><span class="fact__k">Ventana</span><span class="fact__v">[HH:MM] — [HH:MM]</span></div>
+              <div class="fact"><span class="fact__k">SLA</span><span class="fact__v">[Cumplido / no cumplido]</span></div>
+              <div class="fact"><span class="fact__k">Reposición</span><span class="fact__v">[Acción tomada para reponer]</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>[Sistema] · [DD/MM/AAAA]</span>
+        <span>04 — Impacto operativo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — CAUSA RAÍZ ===== -->
+    <section class="slide" data-screen-label="05 Causa raíz">
+      <header class="slide__header">
+        <span class="brand-mark">[Nombre de presentación] · [Sistema / Aplicación]</span>
+        <span>05 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">[Eyebrow Slide 5 | 05 · Causa raíz]</p>
+          <h2 class="title">[Título Slide 5 | Causa raíz]</h2>
+        </div>
+
+        <div class="grid grid-4" style="flex:1;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Técnica</h3><span class="chip chip--red">Causa principal</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">[Causa técnica identificada — descripción detallada de la falla en el sistema.]</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Componente</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">[Componente afectado]</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Operativa</h3><span class="chip chip--amber">Contribuyente</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">[Causa operativa identificada — proceso, ejecución manual, error humano, etc.]</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Equipo</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">[Equipo]</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Proceso</h3><span class="chip">Brecha</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">[Brecha de proceso o gobierno — controles ausentes, revisiones omitidas.]</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Control</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">[Control faltante]</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Monitoreo</h3><span class="chip chip--amber">Brecha</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">[Brecha de alerta / trazabilidad — métricas no configuradas, alertas no disparadas.]</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Alerta</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">[Alerta faltante]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout--brand">
+          <span class="callout__label">Causa raíz final</span>
+          <p class="callout__title">[Síntesis final de la causa raíz — una frase que cierra el análisis.]</p>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>[Sistema] · [DD/MM/AAAA]</span>
+        <span>05 — Causa raíz</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — ACCIONES EJECUTADAS ===== -->
+    <section class="slide" data-screen-label="06 Acciones ejecutadas">
+      <header class="slide__header">
+        <span class="brand-mark">[Nombre de presentación] · [Sistema / Aplicación]</span>
+        <span>06 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">[Eyebrow Slide 6 | 06 · Acciones ejecutadas]</p>
+          <h2 class="title">[Título Slide 6 | Acciones ejecutadas]</h2>
+        </div>
+
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha / hora</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">[Acción 1]</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM HH:MM]</td><td>[Resultado]</td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">[Acción 2]</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM HH:MM]</td><td>[Resultado]</td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">[Acción 3]</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM HH:MM]</td><td>[Resultado]</td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">[Acción 4]</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM HH:MM]</td><td>[Resultado]</td></tr>
+            <tr><td><span class="step-no">5</span><span class="is-emph">[Acción 5]</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM HH:MM]</td><td>[Resultado]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>[Sistema] · [DD/MM/AAAA]</span>
+        <span>06 — Acciones ejecutadas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — ACCIONES CORRECTIVAS Y PREVENTIVAS ===== -->
+    <section class="slide" data-screen-label="07 Correctivas y preventivas">
+      <header class="slide__header">
+        <span class="brand-mark">[Nombre de presentación] · [Sistema / Aplicación]</span>
+        <span>07 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">[Eyebrow Slide 7 | 07 · Acciones correctivas y preventivas]</p>
+          <h2 class="title">[Título Slide 7 | Acciones correctivas y preventivas]</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción</th>
+              <th class="col-w-sm">Tipo</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha compromiso</th>
+              <th>Evidencia esperada</th>
+              <th class="col-w-sm">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="is-emph">[Acción 1]</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td>[Evidencia]</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td class="is-emph">[Acción 2]</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td>[Evidencia]</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">[Acción 3]</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td>[Evidencia]</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">[Acción 4]</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td>[Evidencia]</td><td><span class="chip">Pendiente</span></td></tr>
+            <tr><td class="is-emph">[Acción 5]</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td>[Evidencia]</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>[Sistema] · [DD/MM/AAAA]</span>
+        <span>07 — Correctivas y preventivas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — LECCIONES APRENDIDAS ===== -->
+    <section class="slide" data-screen-label="08 Lecciones aprendidas">
+      <header class="slide__header">
+        <span class="brand-mark">[Nombre de presentación] · [Sistema / Aplicación]</span>
+        <span>08 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">[Eyebrow Slide 8 | 08 · Lecciones aprendidas]</p>
+          <h2 class="title">[Título Slide 8 | Lecciones aprendidas]</h2>
+        </div>
+
+        <div class="grid grid-5" style="flex:1;">
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Monitoreo</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">[Lección relacionada a alertas / métricas faltantes o mal calibradas.]</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Despliegue</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">[Lección relacionada a pases / gates de release / validaciones previas.]</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Soporte</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">[Lección relacionada a atención inicial, escalamiento, runbooks.]</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Comunicación</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">[Lección relacionada a coordinación entre equipos y stakeholders.]</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Validación</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">[Lección relacionada a QA / pruebas / cobertura.]</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>[Sistema] · [DD/MM/AAAA]</span>
+        <span>08 — Lecciones aprendidas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — PLAN DE SEGUIMIENTO ===== -->
+    <section class="slide" data-screen-label="09 Plan de seguimiento">
+      <header class="slide__header">
+        <span class="brand-mark">[Nombre de presentación] · [Sistema / Aplicación]</span>
+        <span>09 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">[Eyebrow Slide 9 | 09 · Plan de seguimiento]</p>
+          <h2 class="title">[Título Slide 9 | Plan de seguimiento]</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción pendiente</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha</th>
+              <th>Evidencia esperada</th>
+              <th class="col-w-sm">Revisión</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="is-emph">[Acción pendiente 1]</td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td>[Evidencia]</td><td class="is-num">[DD/MM]</td></tr>
+            <tr><td class="is-emph">[Acción pendiente 2]</td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td>[Evidencia]</td><td class="is-num">[DD/MM]</td></tr>
+            <tr><td class="is-emph">[Acción pendiente 3]</td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM/AAAA]</td><td>[Evidencia]</td><td class="is-num">[DD/MM]</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--brand">
+          <span class="callout__label">Próxima revisión</span>
+          <p class="callout__title">[DD/MM/AAAA] — [Foro / comité]</p>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>[Sistema] · [DD/MM/AAAA]</span>
+        <span>09 — Plan de seguimiento</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — CIERRE EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="10 Cierre ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">[Nombre de presentación] · [Sistema / Aplicación]</span>
+        <span>10 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">[Eyebrow Slide 10 | 10 · Cierre ejecutivo]</p>
+          <h2 class="title">[Título Slide 10 | Cierre ejecutivo]</h2>
+        </div>
+
+        <blockquote class="exec-message">
+          El incidente se encuentra <span class="ph">[Estado actual]</span>. Se identificaron brechas en
+          <span class="ph">[Brecha 1]</span>, <span class="ph">[Brecha 2]</span> y
+          <span class="ph">[Brecha 3]</span>. Las acciones correctivas y preventivas quedan asignadas con
+          responsable, fecha compromiso y evidencia esperada.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="callout callout--red"><span class="callout__label">Riesgo residual</span><p class="callout__title">[Riesgo que queda en seguimiento]</p></div>
+          <div class="callout callout--green"><span class="callout__label">Cerrado</span><p class="callout__title">[##] de [##] acciones</p></div>
+          <div class="callout callout--brand"><span class="callout__label">Siguiente revisión</span><p class="callout__title">[DD/MM/AAAA]</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>[Sistema] · [DD/MM/AAAA]</span>
+        <span>Fin de la versión completa</span>
+      </footer>
+    </section>
+
+    <!-- ===== EXPRESS · 1/3 ===== -->
+    <section class="slide" data-screen-label="11 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background:var(--red)"></div>
+          <div>
+            <p class="cover__eyebrow" style="color:var(--red)">Versión express · 3 slides</p>
+            <h1 class="cover__title">[Título de la<br/>presentación]</h1>
+            <p class="cover__subtitle">[Subtítulo descriptivo de la presentación]</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>[Sistema]</dd></div>
+            <div><dt>Fecha</dt><dd>[DD/MM/AAAA]</dd></div>
+            <div><dt>Severidad</dt><dd><span class="chip chip--red">Alta</span></dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--green">Resuelto</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>[Sistema]</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS · 2/3 ===== -->
+    <section class="slide" data-screen-label="12 Express · Resumen">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">[Título Slide 12 | Resumen del incidente]</h2>
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi kpi--red"><span class="kpi__label">Usuarios</span><span class="kpi__value">[##]</span><span class="kpi__meta">afectados</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Duración</span><span class="kpi__value">[HH:MM]</span><span class="kpi__meta">hasta normalizar</span></div>
+          <div class="kpi"><span class="kpi__label">Causa raíz</span><span class="kpi__value" style="font-size:18px;line-height:1.3">[Causa final]</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Estado</span><span class="kpi__value" style="font-size:22px;">Resuelto</span></div>
+        </div>
+        <div class="timeline timeline--h" style="margin-top:8px;">
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">[HH:MM]</span><p class="timeline__title">Inicio</p></div>
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">[HH:MM]</span><p class="timeline__title">Detección</p></div>
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">[HH:MM]</span><p class="timeline__title">Mitigación</p></div>
+          <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">[HH:MM]</span><p class="timeline__title">Cierre</p></div>
+        </div>
+        <div class="callout callout--brand">
+          <span class="callout__label">Causa raíz</span>
+          <p class="callout__title">[Síntesis final — descripción breve de la causa raíz.]</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>[Sistema]</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS · 3/3 ===== -->
+    <section class="slide" data-screen-label="13 Express · Próximos pasos">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">[Título Slide 13 | Acciones inmediatas]</h2>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Acción</th><th class="col-w-sm">Tipo</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Fecha</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">[Acción 1]</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM]</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td class="is-emph">[Acción 2]</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM]</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">[Acción 3]</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">[Responsable]</td><td class="is-num">[DD/MM]</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>[Sistema]</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

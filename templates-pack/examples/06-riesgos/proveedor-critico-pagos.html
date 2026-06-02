@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Riesgos — Proveedor Crítico de Pagos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-navy">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header"><span class="brand-mark">Tecnología · Pagos y Riesgo</span><span>Riesgos · 01 / 10</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background:var(--amber);"></div>
+          <div>
+            <p class="cover__eyebrow" style="color:var(--amber);">Ejemplo · Pagos · Comité riesgos</p>
+            <h1 class="cover__title">Riesgos del<br/>Proveedor de Pagos</h1>
+            <p class="cover__subtitle">Análisis de exposición y plan de mitigación para proveedor crítico.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Ámbito</dt><dd>Adquirencia · Proveedor Único</dd></div>
+            <div><dt>Periodo</dt><dd>Q2 2026</dd></div>
+            <div><dt>Responsable</dt><dd>Tecnología · Pagos y Riesgo</dd></div>
+            <div><dt>Riesgos abiertos</dt><dd>5</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Confidencial · Comité de riesgos</span><span>Pack de plantillas ejecutivas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — RESUMEN EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="02 Resumen ejecutivo">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span>02 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">02 · Resumen ejecutivo</p><h2 class="title">Resumen del mapa de riesgos</h2></div>
+
+        <div class="kpi-grid kpi-grid--5">
+          <div class="kpi kpi--red"><span class="kpi__label">Críticos</span><span class="kpi__value">8</span><span class="kpi__meta">urgente</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Altos</span><span class="kpi__value">7</span><span class="kpi__meta">plan activo</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Medios</span><span class="kpi__value">4</span><span class="kpi__meta">monitoreo continuo</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Bajos</span><span class="kpi__value">6</span><span class="kpi__meta">aceptados</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Mitigados</span><span class="kpi__value">24</span><span class="kpi__meta">cerrados Q2</span></div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="callout"><span class="callout__label">Mensaje 1</span><p class="callout__title">Exposición crítica — un solo proveedor</p></div>
+          <div class="callout"><span class="callout__label">Mensaje 2</span><p class="callout__title">Continuidad y SLA</p></div>
+          <div class="callout callout--brand"><span class="callout__label">Foco</span><p class="callout__title">Avanzar contrato secundario</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Adquirencia · Q2 2026</span><span>02 — Resumen ejecutivo</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — MATRIZ DE RIESGOS ===== -->
+    <section class="slide" data-screen-label="03 Matriz de riesgos">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span>03 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">03 · Matriz de riesgos</p><h2 class="title">Matriz · probabilidad × impacto</h2></div>
+
+        <div class="grid grid-2" style="flex:1; grid-template-columns: 2fr 1fr; align-items:stretch;">
+          <div style="display:grid; grid-template-rows: 1fr 24px; gap:8px;">
+            <div class="risk-matrix">
+              <div class="risk-matrix__corner">Prob ↓ / Imp →</div>
+              <div class="risk-matrix__axis-x">Bajo</div>
+              <div class="risk-matrix__axis-x">Medio</div>
+              <div class="risk-matrix__axis-x">Alto</div>
+
+              <div class="risk-matrix__axis-y">Alta</div>
+              <div class="risk-cell risk-cell--med">
+                <span class="risk-cell__label">Medio · Alta P</span>
+                <span class="risk-pin">A · Subida tarifas</span>
+              </div>
+              <div class="risk-cell risk-cell--high">
+                <span class="risk-cell__label">Alto · Alta P</span>
+                <span class="risk-pin">B · Indisponibilidad</span>
+                <span class="risk-pin">C · Concentración</span>
+              </div>
+              <div class="risk-cell risk-cell--high">
+                <span class="risk-cell__label">Crítico · Alta P</span>
+                <span class="risk-pin">D · Quiebra proveedor</span>
+              </div>
+
+              <div class="risk-matrix__axis-y">Media</div>
+              <div class="risk-cell risk-cell--low">
+                <span class="risk-cell__label">Bajo · Media P</span>
+                <span class="risk-pin">E · Cambio contractual</span>
+              </div>
+              <div class="risk-cell risk-cell--med">
+                <span class="risk-cell__label">Medio · Media P</span>
+                <span class="risk-pin">F · Cumplimiento PCI</span>
+                <span class="risk-pin">G · Latencia API</span>
+              </div>
+              <div class="risk-cell risk-cell--high">
+                <span class="risk-cell__label">Alto · Media P</span>
+                <span class="risk-pin">H · Soporte 24/7</span>
+              </div>
+
+              <div class="risk-matrix__axis-y">Baja</div>
+              <div class="risk-cell risk-cell--low">
+                <span class="risk-cell__label">Bajo · Baja P</span>
+                <span class="risk-pin">I · Auditoría externa</span>
+              </div>
+              <div class="risk-cell risk-cell--low">
+                <span class="risk-cell__label">Bajo · Baja P</span>
+              </div>
+              <div class="risk-cell risk-cell--med">
+                <span class="risk-cell__label">Medio · Baja P</span>
+                <span class="risk-pin">J · Reputación proveedor</span>
+              </div>
+            </div>
+            <div class="muted mono" style="text-align:center;font-size:var(--t-micro);letter-spacing:var(--tracking-meta);text-transform:uppercase;">Impacto →</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Top 5 riesgos</h3><span class="muted mono">priorizados</span></div>
+            <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;">
+              <li><strong>D · Quiebra proveedor</strong><br/><span class="muted" style="font-size:var(--t-small)">Crítico · CFO + CTO</span></li>
+              <li><strong>B · Indisponibilidad</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto · CFO + CTO</span></li>
+              <li><strong>C · Concentración</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto · CFO + CTO</span></li>
+              <li><strong>H · Soporte 24/7</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto · CFO + CTO</span></li>
+              <li><strong>A · Subida tarifas</strong><br/><span class="muted" style="font-size:var(--t-small)">Medio · CFO + CTO</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Adquirencia · Q2 2026</span><span>03 — Matriz de riesgos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — RIESGOS CRÍTICOS ===== -->
+    <section class="slide" data-screen-label="04 Riesgos críticos">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span>04 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">04 · Riesgos críticos</p><h2 class="title">Riesgos críticos</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo</th><th>Causa</th><th>Impacto negocio</th><th class="col-w-md">Responsable</th><th>Acción</th><th class="col-w-sm">Fecha</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Indisponibilidad sin proveedor alternativo</td><td>Sin contrato secundario</td><td>Pérdida total de adquirencia</td><td class="is-meta">CFO + CTO</td><td>Onboarding de proveedor secundario</td><td class="is-num">30/06</td></tr>
+            <tr><td class="is-emph">Concentración del 100% del volumen</td><td>Sin contrato secundario</td><td>Pérdida total de adquirencia</td><td class="is-meta">CFO + CTO</td><td>Onboarding de proveedor secundario</td><td class="is-num">30/06</td></tr>
+            <tr><td class="is-emph">Quiebra del proveedor (riesgo bajo, impacto crítico)</td><td>Sin contrato secundario</td><td>Pérdida total de adquirencia</td><td class="is-meta">CFO + CTO</td><td>Onboarding de proveedor secundario</td><td class="is-num">30/06</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Adquirencia · Q2 2026</span><span>04 — Riesgos críticos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — RIESGOS OPERATIVOS ===== -->
+    <section class="slide" data-screen-label="05 Riesgos operativos">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span>05 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">05 · Riesgos operativos</p><h2 class="title">Riesgos operativos</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo operativo</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Estado</th><th class="col-w-sm">Tendencia</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Soporte 24/7 con SLA fuera de objetivo</td><td>Pérdida total de adquirencia</td><td>Onboarding proveedor secundario</td><td><span class="chip chip--amber">En curso</span></td><td class="is-num">→ estable</td></tr>
+            <tr><td class="is-emph">Onboarding lento de nuevos comercios</td><td>Pérdida total de adquirencia</td><td>Plan de continuidad</td><td><span class="chip chip--green">Mitigado</span></td><td class="is-num">↑ mejora</td></tr>
+            <tr><td class="is-emph">Reportes manuales con errores</td><td>Pérdida total de adquirencia</td><td>Auditoría regulatoria</td><td><span class="chip chip--red">Abierto</span></td><td class="is-num">↓ deteriora</td></tr>
+            <tr><td class="is-emph">Cambios contractuales no avisados</td><td>Pérdida total de adquirencia</td><td>SLA penalizado en renegociación</td><td><span class="chip chip--amber">En curso</span></td><td class="is-num">→ estable</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Adquirencia · Q2 2026</span><span>05 — Riesgos operativos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — RIESGOS TÉCNICOS ===== -->
+    <section class="slide" data-screen-label="06 Riesgos técnicos">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span>06 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">06 · Riesgos técnicos</p><h2 class="title">Riesgos técnicos</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo técnico</th><th>Componente</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">API sin versionado documentado</td><td class="mono is-meta">gateway-pagos · adquirencia-svc</td><td>Pérdida total de adquirencia</td><td>Workflow automatizado</td><td><span class="chip chip--red">Abierto</span></td></tr>
+            <tr><td class="is-emph">Latencia > 800ms en hora pico</td><td class="mono is-meta">gateway-pagos · adquirencia-svc</td><td>Pérdida total de adquirencia</td><td>Reporte automatizado</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Webhooks duplicados sin idempotencia</td><td class="mono is-meta">gateway-pagos · adquirencia-svc</td><td>Pérdida total de adquirencia</td><td>Cláusula de notificación</td><td><span class="chip chip--green">Mitigado</span></td></tr>
+            <tr><td class="is-emph">Falla de cifrado en transit</td><td class="mono is-meta">gateway-pagos · adquirencia-svc</td><td>Pérdida total de adquirencia</td><td>Validación con suite tests</td><td><span class="chip chip--amber">En curso</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Adquirencia · Q2 2026</span><span>06 — Riesgos técnicos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — RIESGOS DE PROCESO / GOBIERNO ===== -->
+    <section class="slide" data-screen-label="07 Riesgos de proceso">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span>07 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">07 · Riesgos de proceso / gobierno</p><h2 class="title">Riesgos de proceso y gobierno</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo</th><th>Control faltante</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Sponsor</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Sin SLA penalizado en contrato</td><td>Comité mensual de riesgo proveedor</td><td>Pérdida total de adquirencia</td><td>Cache + retries</td><td class="is-meta">CRO</td></tr>
+            <tr><td class="is-emph">Auditoría externa sin cadencia fija</td><td>Comité mensual de riesgo proveedor</td><td>Pérdida total de adquirencia</td><td>Idempotency-key</td><td class="is-meta">CRO</td></tr>
+            <tr><td class="is-emph">Sin comité de riesgo de proveedor</td><td>Comité mensual de riesgo proveedor</td><td>Pérdida total de adquirencia</td><td>Auditoría PCI semestral</td><td class="is-meta">CRO</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Adquirencia · Q2 2026</span><span>07 — Riesgos de proceso</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — PLAN DE MITIGACIÓN ===== -->
+    <section class="slide" data-screen-label="08 Plan de mitigación">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span>08 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">08 · Plan de mitigación</p><h2 class="title">Plan de mitigación</h2></div>
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo</th><th>Acción de mitigación</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Fecha</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">Indisponibilidad sin alternativo</span></td><td>Onboarding de proveedor secundario</td><td class="is-meta">CFO + CTO</td><td class="is-num">15/06/2026</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">Concentración 100%</span></td><td>Onboarding de proveedor secundario</td><td class="is-meta">CFO + CTO</td><td class="is-num">30/06/2026</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">SLA fuera de objetivo</span></td><td>Onboarding de proveedor secundario</td><td class="is-meta">CFO + CTO</td><td class="is-num">15/07/2026</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">Quiebra proveedor</span></td><td>Onboarding de proveedor secundario</td><td class="is-meta">CFO + CTO</td><td class="is-num">30/07/2026</td><td><span class="chip">Pendiente</span></td></tr>
+            <tr><td><span class="step-no">5</span><span class="is-emph">Latencia API</span></td><td>Onboarding de proveedor secundario</td><td class="is-meta">CFO + CTO</td><td class="is-num">15/08/2026</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Adquirencia · Q2 2026</span><span>08 — Plan de mitigación</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — DECISIONES O ESCALAMIENTOS ===== -->
+    <section class="slide" data-screen-label="09 Decisiones y escalamientos">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span>09 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">09 · Decisiones o escalamientos</p><h2 class="title">Decisiones y escalamientos</h2></div>
+
+        <div class="grid grid-2" style="flex:1;">
+          <article class="decision decision--card">
+            <div class="decision__body">
+              <h3 class="decision__title">Iniciar onboarding de proveedor secundario</h3>
+              <p class="decision__context">Contexto pendiente de detallar por el responsable. <br/><strong>Impacto de no decidir:</strong> Pérdida total de adquirencia.</p>
+              <div class="decision__options">
+                <span class="decision__option">A · A definir</span>
+                <span class="decision__option">B · A definir</span>
+              </div>
+            </div>
+            <div class="decision__side">
+              <div><span class="label">Recomendación</span><p class="reco">Opción A — Aprobar onboarding</p></div>
+              <span class="chip chip--solid">Escalar al comité</span>
+            </div>
+          </article>
+          <article class="decision decision--card">
+            <div class="decision__body">
+              <h3 class="decision__title">Renegociar SLA penalizado</h3>
+              <p class="decision__context">Contexto pendiente de detallar por el responsable. <br/><strong>Impacto de no decidir:</strong> Pérdida total de adquirencia.</p>
+              <div class="decision__options">
+                <span class="decision__option">A · A definir</span>
+                <span class="decision__option">B · A definir</span>
+                <span class="decision__option">C · A definir</span>
+              </div>
+            </div>
+            <div class="decision__side">
+              <div><span class="label">Recomendación</span><p class="reco">Opción A — Aprobar onboarding</p></div>
+              <span class="chip chip--solid">Decidir hoy</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Adquirencia · Q2 2026</span><span>09 — Decisiones</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — CIERRE ===== -->
+    <section class="slide" data-screen-label="10 Cierre">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span>10 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">10 · Cierre</p><h2 class="title">Mensaje del periodo</h2></div>
+
+        <blockquote class="exec-message">
+          Los principales riesgos se concentran en <span class="ph">Concentración y SLA</span>. Se recomienda priorizar
+          las acciones sobre <span class="ph">Indisponibilidad sin alternativa</span>, debido a su impacto potencial en
+          <span class="ph">continuidad de pagos a nivel nacional</span>.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="callout callout--red"><span class="callout__label">Top riesgo</span><p class="callout__title">Concentración</p></div>
+          <div class="callout callout--amber"><span class="callout__label">Concentración</span><p class="callout__title">Continuidad (100% un proveedor)</p></div>
+          <div class="callout callout--brand"><span class="callout__label">Siguiente revisión</span><p class="callout__title">30/08/2026</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Adquirencia · Q2 2026</span><span>Fin de la versión completa</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS ===== -->
+    <section class="slide" data-screen-label="11 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background:var(--amber)"></div>
+          <div>
+            <p class="cover__eyebrow" style="color:var(--amber)">Versión express · 3 slides</p>
+            <h1 class="cover__title">Riesgos del<br/>Proveedor de Pagos</h1>
+            <p class="cover__subtitle">Análisis de exposición y plan de mitigación para proveedor crítico.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Ámbito</dt><dd>Adquirencia</dd></div>
+            <div><dt>Críticos</dt><dd>8</dd></div>
+            <div><dt>Altos</dt><dd>12</dd></div>
+            <div><dt>Periodo</dt><dd>Q2 2026</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>Adquirencia</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="12 Express · Matriz">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Matriz y top riesgos</h2>
+        <div class="grid grid-2" style="flex:1; grid-template-columns: 2fr 1fr; align-items:stretch;">
+          <div class="risk-matrix">
+            <div class="risk-matrix__corner">P / I</div>
+            <div class="risk-matrix__axis-x">Bajo</div>
+            <div class="risk-matrix__axis-x">Medio</div>
+            <div class="risk-matrix__axis-x">Alto</div>
+            <div class="risk-matrix__axis-y">Alta</div>
+            <div class="risk-cell risk-cell--med"><span class="risk-pin">A</span></div>
+            <div class="risk-cell risk-cell--high"><span class="risk-pin">B</span><span class="risk-pin">C</span></div>
+            <div class="risk-cell risk-cell--high"><span class="risk-pin">D</span></div>
+            <div class="risk-matrix__axis-y">Media</div>
+            <div class="risk-cell risk-cell--low"><span class="risk-pin">E</span></div>
+            <div class="risk-cell risk-cell--med"><span class="risk-pin">F</span></div>
+            <div class="risk-cell risk-cell--high"><span class="risk-pin">H</span></div>
+            <div class="risk-matrix__axis-y">Baja</div>
+            <div class="risk-cell risk-cell--low"></div>
+            <div class="risk-cell risk-cell--low"></div>
+            <div class="risk-cell risk-cell--med"><span class="risk-pin">J</span></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Top 3</h3></div>
+            <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;">
+              <li><strong>D · Quiebra proveedor</strong><br/><span class="muted" style="font-size:var(--t-small)">Crítico</span></li>
+              <li><strong>B · Indisponibilidad</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto</span></li>
+              <li><strong>H · Soporte 24/7</strong><br/><span class="muted" style="font-size:var(--t-small)">Alto</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>Adquirencia</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="13 Express · Decisiones">
+      <header class="slide__header"><span class="brand-mark">Riesgos Proveedor Pagos · Adquirencia</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Decisiones y próximos pasos</h2>
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Onboarding de proveedor secundario</h3>
+            <p class="decision__context">Contexto pendiente de detallar por el responsable. Impacto de no decidir: Pérdida total de adquirencia.</p>
+            <div class="decision__options">
+              <span class="decision__option">A · Mitigar</span>
+              <span class="decision__option">B · Transferir</span>
+              <span class="decision__option">C · Aceptar</span>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div><span class="label">Recomendación</span><p class="reco">Opción A — Aprobar onboarding</p></div>
+            <span class="chip chip--solid">Escalar</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>Adquirencia</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Plantilla 05 — Arquitectura / Solución Técnica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="[Tema | theme-navy]">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header"><span class="brand-mark">[Área / Jefatura]</span><span>Arquitectura · 01 / 11</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Plantilla 05 · Arquitectura / Solución Técnica</p>
+            <h1 class="cover__title">[Título de la<br/>presentación]</h1>
+            <p class="cover__subtitle">[Subtítulo descriptivo de la presentación]</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>[Sistema / iniciativa]</dd></div>
+            <div><dt>Versión</dt><dd>v[#.#]</dd></div>
+            <div><dt>Fecha</dt><dd>[DD/MM/AAAA]</dd></div>
+            <div><dt>Autor</dt><dd>[Arquitecto / equipo]</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Clasificación del documento]</span><span>Pack de plantillas ejecutivas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — CONTEXTO ===== -->
+    <section class="slide" data-screen-label="02 Contexto">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>02 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 2 | 02 · Contexto]</p><h2 class="title">[Título Slide 2 | Contexto]</h2></div>
+
+        <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+          <div class="fact"><span class="fact__k">Necesidad</span><span class="fact__v">[Necesidad que origina la solución]</span></div>
+          <div class="fact"><span class="fact__k">Situación actual</span><span class="fact__v">[Resumen del estado actual de la plataforma]</span></div>
+          <div class="fact"><span class="fact__k">Problema técnico</span><span class="fact__v">[Limitación técnica que motiva el cambio]</span></div>
+          <div class="fact"><span class="fact__k">Objetivo</span><span class="fact__v">[Objetivo de arquitectura — un resultado medible]</span></div>
+          <div class="fact"><span class="fact__k">Restricciones</span><span class="fact__v">[Restricciones de tiempo, presupuesto, regulatorias]</span></div>
+          <div class="fact"><span class="fact__k">Audiencia</span><span class="fact__v">[Comité técnico / seguridad / proveedores]</span></div>
+        </div>
+
+        <div class="callout callout--accent" style="margin-top:auto;">
+          <span class="callout__label">Hipótesis de arquitectura</span>
+          <p class="callout__title">[Hipótesis principal — qué cambio estructural se propone y por qué resuelve el problema.]</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>02 — Contexto</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — ARQUITECTURA ACTUAL ===== -->
+    <section class="slide" data-screen-label="03 Arquitectura actual">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>03 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 3 | 03 · Arquitectura actual]</p><h2 class="title">[Título Slide 3 | Arquitectura actual]</h2></div>
+
+        <div class="grid grid-2" style="flex:1; grid-template-columns: 1fr 1fr; gap: 32px; align-items:stretch;">
+          <div class="arch arch--compact">
+            <div class="arch__layer">
+              <span class="arch__layer-label">Canal</span>
+              <div class="arch-node">
+                <span class="arch-node__label">L1</span>
+                <span class="arch-node__name">[Usuario / Canal]</span>
+                <span class="arch-node__meta">[Web / App / Local]</span>
+              </div>
+            </div>
+            <div class="arch__arrow"></div>
+            <div class="arch__layer">
+              <span class="arch__layer-label">Aplicación</span>
+              <div class="arch-node">
+                <span class="arch-node__label">L2</span>
+                <span class="arch-node__name">[Aplicación actual]</span>
+                <span class="arch-node__meta">[Stack / lenguaje]</span>
+              </div>
+            </div>
+            <div class="arch__arrow"></div>
+            <div class="arch__layer">
+              <span class="arch__layer-label">Servicios</span>
+              <div class="arch-node">
+                <span class="arch-node__label">L3</span>
+                <span class="arch-node__name">[Servicio / Middleware]</span>
+                <span class="arch-node__meta">[Protocolo]</span>
+              </div>
+            </div>
+            <div class="arch__arrow"></div>
+            <div class="arch__layer">
+              <span class="arch__layer-label">Datos</span>
+              <div class="arch-node">
+                <span class="arch-node__label">L4</span>
+                <span class="arch-node__name">[Base de datos / Integración]</span>
+                <span class="arch-node__meta">[Motor / proveedor]</span>
+              </div>
+            </div>
+          </div>
+
+          <table class="exec-table" style="align-self:start;">
+            <thead><tr><th class="col-w-md">Componente</th><th>Función</th><th>Observación</th></tr></thead>
+            <tbody>
+              <tr><td class="is-emph">[Componente 1]</td><td>[Función]</td><td>[Observación]</td></tr>
+              <tr><td class="is-emph">[Componente 2]</td><td>[Función]</td><td>[Observación]</td></tr>
+              <tr><td class="is-emph">[Componente 3]</td><td>[Función]</td><td>[Observación]</td></tr>
+              <tr><td class="is-emph">[Componente 4]</td><td>[Función]</td><td>[Observación]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>03 — Arquitectura actual</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — LIMITACIONES ===== -->
+    <section class="slide" data-screen-label="04 Limitaciones">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>04 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 4 | 04 · Limitaciones]</p><h2 class="title">[Título Slide 4 | Limitaciones]</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Limitación</th><th>Impacto</th><th class="col-w-sm">Dimensión</th><th class="col-w-sm">Criticidad</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">[Limitación 1]</td><td>[Impacto]</td><td>Performance</td><td><span class="chip chip--red">Alta</span></td></tr>
+            <tr><td class="is-emph">[Limitación 2]</td><td>[Impacto]</td><td>Escalabilidad</td><td><span class="chip chip--amber">Media</span></td></tr>
+            <tr><td class="is-emph">[Limitación 3]</td><td>[Impacto]</td><td>Operación</td><td><span class="chip chip--amber">Media</span></td></tr>
+            <tr><td class="is-emph">[Limitación 4]</td><td>[Impacto]</td><td>Seguridad</td><td><span class="chip chip--red">Alta</span></td></tr>
+            <tr><td class="is-emph">[Limitación 5]</td><td>[Impacto]</td><td>Mantenibilidad</td><td><span class="chip chip--green">Baja</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>04 — Limitaciones</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — ARQUITECTURA PROPUESTA ===== -->
+    <section class="slide" data-screen-label="05 Arquitectura propuesta">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>05 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 5 | 05 · Arquitectura propuesta]</p><h2 class="title">[Título Slide 5 | Arquitectura propuesta]</h2></div>
+
+        <div class="arch arch--compact" style="flex:1;">
+          <div class="arch__layer">
+            <span class="arch__layer-label">Canal</span>
+            <div class="arch-node"><span class="arch-node__label">L1</span><span class="arch-node__name">[Canal / Usuario]</span><span class="arch-node__meta">[Web · App · API consumers]</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr;">
+            <span class="arch__layer-label">Frontend</span>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">[Frontend / Aplicación]</span><span class="arch-node__meta">[Framework]</span></div>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">[API Gateway]</span><span class="arch-node__meta">[Auth · throttling]</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr 1fr;">
+            <span class="arch__layer-label">Servicios</span>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3 · core</span><span class="arch-node__name">[Servicio negocio A]</span><span class="arch-node__meta">[Dominio]</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3 · core</span><span class="arch-node__name">[Servicio negocio B]</span><span class="arch-node__meta">[Dominio]</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3 · core</span><span class="arch-node__name">[Servicio negocio C]</span><span class="arch-node__meta">[Dominio]</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr 1fr;">
+            <span class="arch__layer-label">Datos</span>
+            <div class="arch-node"><span class="arch-node__label">L4</span><span class="arch-node__name">[Base de datos]</span><span class="arch-node__meta">[Motor]</span></div>
+            <div class="arch-node"><span class="arch-node__label">L4</span><span class="arch-node__name">[Eventos / cola]</span><span class="arch-node__meta">[Broker]</span></div>
+            <div class="arch-node arch-node--ghost"><span class="arch-node__label">L4 · ext</span><span class="arch-node__name">[Integraciones]</span><span class="arch-node__meta">[Sistemas externos]</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer">
+            <span class="arch__layer-label">Observabilidad</span>
+            <div class="arch-node arch-node--ghost"><span class="arch-node__label">L5</span><span class="arch-node__name">[Monitoreo · Logs · Alertas]</span><span class="arch-node__meta">[Herramientas]</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>05 — Arquitectura propuesta</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — COMPONENTES ===== -->
+    <section class="slide" data-screen-label="06 Componentes">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>06 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 6 | 06 · Componentes de la solución]</p><h2 class="title">[Título Slide 6 | Componentes de la solución]</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Componente</th><th>Rol</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Tipo</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">[API Gateway]</td><td>[Punto de entrada, auth, throttling, routing]</td><td class="is-meta">[Equipo]</td><td><span class="chip">Reusable</span></td><td><span class="chip chip--green">Disponible</span></td></tr>
+            <tr><td class="is-emph">[Servicio negocio A]</td><td>[Lógica de negocio principal del dominio]</td><td class="is-meta">[Equipo]</td><td><span class="chip">Nuevo</span></td><td><span class="chip chip--amber">En diseño</span></td></tr>
+            <tr><td class="is-emph">[Servicio negocio B]</td><td>[Lógica de negocio del dominio secundario]</td><td class="is-meta">[Equipo]</td><td><span class="chip">Nuevo</span></td><td><span class="chip chip--amber">En diseño</span></td></tr>
+            <tr><td class="is-emph">[Cola de eventos]</td><td>[Comunicación asíncrona entre servicios]</td><td class="is-meta">[Equipo]</td><td><span class="chip">Reusable</span></td><td><span class="chip chip--green">Disponible</span></td></tr>
+            <tr><td class="is-emph">[Base de datos]</td><td>[Persistencia transaccional del dominio]</td><td class="is-meta">[Equipo]</td><td><span class="chip">Nuevo</span></td><td><span class="chip chip--amber">A provisionar</span></td></tr>
+            <tr><td class="is-emph">[Observabilidad]</td><td>[Logs, métricas, alertas, dashboards]</td><td class="is-meta">[Equipo]</td><td><span class="chip">Reusable</span></td><td><span class="chip chip--green">Disponible</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>06 — Componentes</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — FLUJOS PRINCIPALES ===== -->
+    <section class="slide" data-screen-label="07 Flujos principales">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>07 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 7 | 07 · Flujos principales]</p><h2 class="title">[Título Slide 7 | Flujos principales]</h2></div>
+
+        <div class="grid grid-3" style="flex:1;">
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">[Flujo 1]</h3><span class="chip">síncrono</span></div>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">[Descripción del flujo en una o dos líneas.]</p>
+            <div class="timeline timeline--v" style="margin-top:8px;">
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">1</span><p class="timeline__title">[Usuario]</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">2</span><p class="timeline__title">[API Gateway]</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">3</span><p class="timeline__title">[Servicio A]</p></div>
+              <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">4</span><p class="timeline__title">[Base de datos]</p></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">[Flujo 2]</h3><span class="chip">asíncrono</span></div>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">[Descripción del flujo en una o dos líneas.]</p>
+            <div class="timeline timeline--v" style="margin-top:8px;">
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">1</span><p class="timeline__title">[Evento origen]</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">2</span><p class="timeline__title">[Cola]</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">3</span><p class="timeline__title">[Servicio B]</p></div>
+              <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">4</span><p class="timeline__title">[Integración externa]</p></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel__head"><h3 class="panel__title">[Flujo 3]</h3><span class="chip">batch</span></div>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">[Descripción del flujo en una o dos líneas.]</p>
+            <div class="timeline timeline--v" style="margin-top:8px;">
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">1</span><p class="timeline__title">[Job programado]</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">2</span><p class="timeline__title">[Servicio C]</p></div>
+              <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">3</span><p class="timeline__title">[BD / archivo]</p></div>
+              <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">4</span><p class="timeline__title">[Notificación]</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>07 — Flujos principales</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — SEGURIDAD Y CONTROL ===== -->
+    <section class="slide" data-screen-label="08 Seguridad y control">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>08 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 8 | 08 · Seguridad y control]</p><h2 class="title">[Título Slide 8 | Seguridad y control]</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Aspecto</th><th>Consideración</th><th class="col-w-sm">Estado</th><th class="col-w-md">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Autenticación</td><td>[Método de autenticación / SSO / MFA]</td><td><span class="chip chip--green">Definido</span></td><td class="is-meta">[Equipo Seguridad]</td></tr>
+            <tr><td class="is-emph">Autorización</td><td>[Modelo de roles, permisos y segregación]</td><td><span class="chip chip--green">Definido</span></td><td class="is-meta">[Equipo Seguridad]</td></tr>
+            <tr><td class="is-emph">Auditoría</td><td>[Logs de acciones, retención, consulta]</td><td><span class="chip chip--amber">En diseño</span></td><td class="is-meta">[Equipo Auditoría]</td></tr>
+            <tr><td class="is-emph">Datos sensibles</td><td>[Cifrado en tránsito y en reposo, enmascaramiento]</td><td><span class="chip chip--green">Definido</span></td><td class="is-meta">[Equipo Datos]</td></tr>
+            <tr><td class="is-emph">Accesos</td><td>[Control de privilegios, accesos temporales, revisión]</td><td><span class="chip chip--amber">En diseño</span></td><td class="is-meta">[Equipo Seguridad]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>08 — Seguridad y control</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — OBSERVABILIDAD ===== -->
+    <section class="slide" data-screen-label="09 Observabilidad">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>09 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 9 | 09 · Observabilidad]</p><h2 class="title">[Título Slide 9 | Observabilidad]</h2></div>
+
+        <div class="kpi-grid kpi-grid--5">
+          <div class="kpi"><span class="kpi__label">Logs</span><span class="kpi__value" style="font-size:18px;line-height:1.3">[Herramienta]</span><span class="kpi__meta">[Retención]</span></div>
+          <div class="kpi"><span class="kpi__label">Métricas</span><span class="kpi__value" style="font-size:18px;line-height:1.3">[Herramienta]</span><span class="kpi__meta">[Granularidad]</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Alertas</span><span class="kpi__value" style="font-size:18px;line-height:1.3">[Herramienta]</span><span class="kpi__meta">[Canales]</span></div>
+          <div class="kpi"><span class="kpi__label">Trazabilidad</span><span class="kpi__value" style="font-size:18px;line-height:1.3">[Correlation ID]</span><span class="kpi__meta">[Estrategia]</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Dashboards</span><span class="kpi__value" style="font-size:18px;line-height:1.3">[Vista operativa]</span><span class="kpi__meta">[Audiencia]</span></div>
+        </div>
+
+        <table class="exec-table" style="flex:1;">
+          <thead><tr><th class="col-w-md">Métrica</th><th>Definición</th><th class="col-w-sm">Umbral</th><th class="col-w-sm">Alerta</th><th class="col-w-md">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">[Latencia p95]</td><td>[Definición]</td><td class="is-num">&lt; [##] ms</td><td><span class="chip chip--amber">Warn</span></td><td class="is-meta">[Equipo]</td></tr>
+            <tr><td class="is-emph">[Error rate]</td><td>[Definición]</td><td class="is-num">&lt; [#.#] %</td><td><span class="chip chip--red">Crit</span></td><td class="is-meta">[Equipo]</td></tr>
+            <tr><td class="is-emph">[Disponibilidad]</td><td>[Definición]</td><td class="is-num">≥ [##.#] %</td><td><span class="chip chip--red">Crit</span></td><td class="is-meta">[Equipo]</td></tr>
+            <tr><td class="is-emph">[Saturación]</td><td>[Definición]</td><td class="is-num">&lt; [##] %</td><td><span class="chip chip--amber">Warn</span></td><td class="is-meta">[Equipo]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>09 — Observabilidad</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — RIESGOS TÉCNICOS ===== -->
+    <section class="slide" data-screen-label="10 Riesgos técnicos">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>10 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 10 | 10 · Riesgos técnicos]</p><h2 class="title">[Título Slide 10 | Riesgos técnicos]</h2></div>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo técnico</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Severidad</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">[Riesgo técnico 1]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--red">Alta</span></td><td class="is-meta">[Equipo]</td></tr>
+            <tr><td class="is-emph">[Riesgo técnico 2]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--amber">Media</span></td><td class="is-meta">[Equipo]</td></tr>
+            <tr><td class="is-emph">[Riesgo técnico 3]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--amber">Media</span></td><td class="is-meta">[Equipo]</td></tr>
+            <tr><td class="is-emph">[Riesgo técnico 4]</td><td>[Impacto]</td><td>[Mitigación]</td><td><span class="chip chip--green">Baja</span></td><td class="is-meta">[Equipo]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>10 — Riesgos técnicos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 11 — RECOMENDACIÓN ===== -->
+    <section class="slide" data-screen-label="11 Recomendación">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span>11 / 11</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">[Eyebrow Slide 11 | 11 · Recomendación técnica]</p><h2 class="title">[Título Slide 11 | Recomendación técnica]</h2></div>
+
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Adoptar la arquitectura propuesta</h3>
+            <p class="decision__context">[Justificación técnica — por qué esta arquitectura responde mejor a los objetivos planteados.]</p>
+            <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+              <div class="fact"><span class="fact__k">Recomendación</span><span class="fact__v">[Arquitectura recomendada]</span></div>
+              <div class="fact"><span class="fact__k">Beneficio técnico</span><span class="fact__v">[Beneficio principal]</span></div>
+              <div class="fact"><span class="fact__k">Dependencias</span><span class="fact__v">[Dependencias clave]</span></div>
+              <div class="fact"><span class="fact__k">Siguiente paso</span><span class="fact__v">[Próxima acción técnica]</span></div>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div>
+              <span class="label">Aprobación requerida</span>
+              <p class="reco">Comité técnico + Seguridad</p>
+              <p style="font-size:var(--t-small);margin-top:8px;color:oklch(0.99 0.005 250 / 0.8)">Fecha objetivo: [DD/MM/AAAA]</p>
+            </div>
+            <span class="chip chip--solid">Decisión técnica</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>[Sistema] v[#.#] · [DD/MM/AAAA]</span><span>Fin de la versión completa</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS ===== -->
+    <section class="slide" data-screen-label="12 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Versión express · 3 slides</p>
+            <h1 class="cover__title">[Título de la<br/>presentación]</h1>
+            <p class="cover__subtitle">[Subtítulo descriptivo de la presentación]</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>[Sistema]</dd></div>
+            <div><dt>Versión</dt><dd>v[#.#]</dd></div>
+            <div><dt>Autor</dt><dd>[Arquitecto]</dd></div>
+            <div><dt>Audiencia</dt><dd>[Comité técnico]</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>[Sistema]</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="13 Express · Diseño">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">[Título Slide 13 | Diseño objetivo]</h2>
+        <div class="arch arch--compact" style="flex:1;">
+          <div class="arch__layer">
+            <span class="arch__layer-label">Canal</span>
+            <div class="arch-node"><span class="arch-node__label">L1</span><span class="arch-node__name">[Canal / Usuario]</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr;">
+            <span class="arch__layer-label">App</span>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">[Frontend]</span></div>
+            <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">[API Gateway]</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr 1fr;">
+            <span class="arch__layer-label">Core</span>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">[Servicio A]</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">[Servicio B]</span></div>
+            <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">[Servicio C]</span></div>
+          </div>
+          <div class="arch__arrow"></div>
+          <div class="arch__layer" style="grid-auto-columns: 1fr 1fr;">
+            <span class="arch__layer-label">Datos</span>
+            <div class="arch-node"><span class="arch-node__label">L4</span><span class="arch-node__name">[Base de datos]</span></div>
+            <div class="arch-node arch-node--ghost"><span class="arch-node__label">L4</span><span class="arch-node__name">[Integraciones]</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>[Sistema]</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="14 Express · Recomendación">
+      <header class="slide__header"><span class="brand-mark">[Nombre de presentación] · [Sistema]</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">[Título Slide 14 | Recomendación técnica]</h2>
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Adoptar la arquitectura propuesta</h3>
+            <p class="decision__context">[Justificación técnica resumida.]</p>
+            <div class="decision__options">
+              <span class="decision__option">A · Adoptar</span>
+              <span class="decision__option">B · Iterar diseño</span>
+              <span class="decision__option">C · Mantener actual</span>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div><span class="label">Recomendación</span><p class="reco">Opción A — Adoptar</p></div>
+            <span class="chip chip--solid">Comité técnico</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>[Sistema]</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

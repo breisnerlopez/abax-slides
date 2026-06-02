@@ -1,0 +1,152 @@
+// Helpers para la tool presentation.
+// Se mantienen en archivo separado para que OpenCode NO los registre como tools
+// (OpenCode trata cada export del archivo de tool como una tool independiente).
+
+import * as fs from "fs";
+import * as path from "path";
+
+export const PRESENTATIONS_DIR = path.join(process.cwd(), "presentations");
+export const HISTORY_FILE = path.join(PRESENTATIONS_DIR, ".history", "index.json");
+
+export interface PresentationData {
+  [key: string]: string | number | boolean;
+}
+
+export interface VersionData {
+  version: number;
+  timestamp: string;
+  data: PresentationData;
+  templatePath: string;
+  htmlPath: string;
+}
+
+export interface ProjectHistory {
+  name: string;
+  versions: VersionData[];
+}
+
+export interface HistoryData {
+  projects: Record<string, ProjectHistory>;
+  lastUpdated: string;
+}
+
+export function ensureHistoryFile(): void {
+  const historyDir = path.dirname(HISTORY_FILE);
+  if (!fs.existsSync(historyDir)) fs.mkdirSync(historyDir, { recursive: true });
+  if (!fs.existsSync(HISTORY_FILE)) {
+    fs.writeFileSync(
+      HISTORY_FILE,
+      JSON.stringify({ projects: {}, lastUpdated: new Date().toISOString() }, null, 2)
+    );
+  }
+}
+
+export function loadHistory(): HistoryData {
+  try {
+    return JSON.parse(fs.readFileSync(HISTORY_FILE, "utf8"));
+  } catch {
+    return { projects: {}, lastUpdated: new Date().toISOString() };
+  }
+}
+
+export function saveHistory(history: HistoryData): void {
+  history.lastUpdated = new Date().toISOString();
+  fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2));
+}
+
+export function getProjectHistory(history: HistoryData, projectName: string): ProjectHistory {
+  if (!history.projects[projectName]) {
+    history.projects[projectName] = { name: projectName, versions: [] };
+  }
+  return history.projects[projectName];
+}
+
+export function determineNextVersion(versions: VersionData[]): number {
+  return versions.length + 1;
+}
+
+export function createProjectDir(projectName: string, version: number): string {
+  const projectDir = path.join(PRESENTATIONS_DIR, `${projectName}-v${version}`);
+  if (!fs.existsSync(projectDir)) fs.mkdirSync(projectDir, { recursive: true });
+  return projectDir;
+}
+
+export function generateHTML(templatePath: string, data: PresentationData): string {
+  let template = fs.readFileSync(templatePath, "utf8");
+
+  // Reemplazar TODOS los placeholders. Excluir atributos HTML como
+  // [data-role="total"] y valores de JS como [idx]. Soporta sintaxis con default:
+  //   [clave | valor por defecto]
+  const allPlaceholders = template.match(/\[([^\]]+)\]/g) || [];
+  const filtered = allPlaceholders.filter((p) => {
+    const c = p.slice(1, -1);
+    if (c.startsWith("data-")) return false;
+    if (c.includes("=")) return false;
+    if (c.match(/^\d+\.?\d*$/)) return false;
+    if (c === "idx") return false;
+    return true;
+  });
+
+  for (const placeholder of filtered) {
+    const inner = placeholder.slice(1, -1);
+    const pipeIdx = inner.indexOf("|");
+    const key = (pipeIdx >= 0 ? inner.slice(0, pipeIdx) : inner).trim();
+    const defaultValue = pipeIdx >= 0 ? inner.slice(pipeIdx + 1).trim() : "";
+
+    const provided = data[key];
+    const hasValue = provided !== undefined && String(provided).trim() !== "";
+    const value = hasValue ? String(provided) : defaultValue;
+
+    const escaped = placeholder.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    template = template.replace(new RegExp(escaped, "g"), value);
+  }
+
+  // Inlinear CSS
+  const templateDir = path.dirname(templatePath);
+  const stylesPath = path.join(templateDir, "styles.css");
+  const sharedDir = path.join(templateDir, "../../shared");
+
+  let css = "";
+  try {
+    if (fs.existsSync(stylesPath)) css += fs.readFileSync(stylesPath, "utf8");
+  } catch {
+    /* ignore */
+  }
+  for (const f of ["slide-deck.css", "components.css", "tokens.css"]) {
+    try {
+      const fp = path.join(sharedDir, f);
+      if (fs.existsSync(fp)) css += "\n" + fs.readFileSync(fp, "utf8");
+    } catch {
+      /* ignore */
+    }
+  }
+  if (css) {
+    template = template.replace(
+      /<link\s+rel="stylesheet"\s+href="styles\.css"\s*\/?>/,
+      `<style>${css}</style>`
+    );
+  }
+
+  // Inlinear deck.js
+  try {
+    const deckJsPath = path.join(sharedDir, "deck.js");
+    if (fs.existsSync(deckJsPath)) {
+      const js = fs.readFileSync(deckJsPath, "utf8");
+      template = template.replace(
+        /<script\s+src="[^"]*deck\.js"\s*><\/script>/,
+        `<script>${js}</script>`
+      );
+    }
+  } catch {
+    /* ignore */
+  }
+
+  return template;
+}
+
+export function validateHTML(html: string): boolean {
+  return (
+    html.trim().length > 0 &&
+    (html.includes("<html") || html.includes("<!DOCTYPE") || html.includes("<body"))
+  );
+}

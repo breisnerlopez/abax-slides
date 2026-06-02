@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejemplos · Pack de Plantillas Ejecutivas</title>
+  <link rel="stylesheet" href="../shared/slide-deck.css" />
+  <link rel="stylesheet" href="../shared/components.css" />
+  <style>
+    body { background: oklch(0.97 0.005 250); }
+    .page { max-width: 1280px; margin: 0 auto; padding: 56px 56px 96px; }
+    .page__head {
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: end; gap: 24px;
+      padding-bottom: 28px; border-bottom: 1px solid var(--line);
+    }
+    .page__head h1 {
+      font-size: 44px; letter-spacing: var(--tracking-tight);
+      font-weight: 600; margin: 8px 0 0; line-height: 1.1;
+    }
+    .page__head p { color: var(--ink-2); font-size: var(--t-h3); margin: 8px 0 0; max-width: 60ch; }
+    .back-link { font-family: var(--font-mono); font-size: var(--t-small); color: var(--ink-3); text-decoration: none; }
+    .back-link:hover { color: var(--ink); }
+
+    .template-block { margin-top: 48px; }
+    .template-block__head {
+      display: grid; grid-template-columns: 60px 1fr auto; gap: 18px;
+      align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .template-block__num {
+      font-family: var(--font-mono);
+      font-size: 28px; letter-spacing: var(--tracking-tight);
+      color: var(--ink-3);
+    }
+    .template-block__title { font-size: 22px; font-weight: 600; margin: 0; }
+    .template-block__desc { color: var(--ink-2); font-size: var(--t-body); margin: 2px 0 0; }
+    .template-block__link {
+      font-family: var(--font-mono);
+      font-size: var(--t-small);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .template-block__link:hover { text-decoration: underline; }
+
+    .scenarios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .scenario {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 120ms, box-shadow 120ms;
+    }
+    .scenario:hover { border-color: var(--ink-3); box-shadow: var(--shadow-1); }
+    .scenario__tag {
+      font-family: var(--font-mono);
+      font-size: var(--t-micro);
+      letter-spacing: var(--tracking-meta);
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .scenario__title { font-size: var(--t-h3); font-weight: 600; margin: 0; line-height: 1.25; }
+    .scenario__meta { color: var(--ink-2); font-size: var(--t-small); margin: 0; }
+    .scenario__arrow { margin-top: auto; font-family: var(--font-mono); color: var(--ink-3); font-size: 14px; }
+    .scenario__theme {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono);
+      font-size: var(--t-micro);
+      letter-spacing: var(--tracking-meta);
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-top: 6px;
+    }
+    .scenario__swatch {
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      border: 1px solid var(--line-2);
+    }
+    .scenario__swatch--navy     { background: oklch(0.28 0.05 255); border-color: oklch(0.28 0.05 255); }
+    .scenario__swatch--graphite { background: oklch(0.26 0.012 240); border-color: oklch(0.26 0.012 240); }
+    .scenario__swatch--bronze   { background: oklch(0.32 0.045 55);  border-color: oklch(0.32 0.045 55); }
+
+    .legend {
+      display: flex; gap: 24px; flex-wrap: wrap;
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-size: var(--t-small);
+      color: var(--ink-2);
+    }
+    .legend__item { display: inline-flex; align-items: center; gap: 8px; }
+    .legend__swatch { width: 14px; height: 14px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="page__head">
+      <div>
+        <p class="eyebrow"><a href="../index.html" class="back-link">← Volver al índice del pack</a></p>
+        <h1>Ejemplos · 24 escenarios reales</h1>
+        <p>Tres escenarios completos por cada plantilla. Sirven como muestra de cómo se ve el template con datos reales — todos los datos siguen siendo ficticios para fines demostrativos.</p>
+      </div>
+      <span class="tag">v1.0</span>
+    </header>
+
+    
+    <div class="legend">
+      <span class="legend__item"><span class="legend__swatch" style="background:oklch(0.28 0.05 255);"></span>Navy · default</span>
+      <span class="legend__item"><span class="legend__swatch" style="background:oklch(0.26 0.012 240);"></span>Graphite · neutro + teal</span>
+      <span class="legend__item"><span class="legend__swatch" style="background:oklch(0.32 0.045 55);"></span>Bronze · cálido + ámbar</span>
+      <span class="legend__item" style="color:var(--ink-3)">Cada plantilla muestra sus 3 variantes de color · cambia el tema con <code style="font-family:var(--font-mono);background:var(--surface-2);padding:1px 6px;border-radius:3px;">class="theme-…"</code> en &lt;body&gt;.</span>
+    </div>
+
+    <!-- 01 -->
+    <section class="template-block">
+      <div class="template-block__head">
+        <span class="template-block__num">01</span>
+        <div>
+          <h2 class="template-block__title">Ejecutivo / Comité</h2>
+          <p class="template-block__desc">Estado general, semáforos y decisiones requeridas.</p>
+        </div>
+        <a class="template-block__link" href="../templates/01-ejecutivo-comite/index.html">Ver plantilla original →</a>
+      </div>
+      <div class="scenarios">
+        <a class="scenario" href="01-ejecutivo-comite/banca-core-bancario.html">
+          <span class="scenario__tag">Banca · Q2 2026</span>
+          <h3 class="scenario__title">Estado del Core Bancario</h3>
+          <p class="scenario__meta">Continuidad operativa y modernización · estado Ámbar</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--navy"></span>Tema · Navy</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="01-ejecutivo-comite/retail-temporada-alta.html">
+          <span class="scenario__tag">Retail · Pre-BF</span>
+          <h3 class="scenario__title">Plataforma E-commerce — Temporada Alta</h3>
+          <p class="scenario__meta">Preparación para Black Friday · estado Verde con riesgos</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--graphite"></span>Tema · Graphite</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="01-ejecutivo-comite/salud-historia-clinica.html">
+          <span class="scenario__tag">Salud · Q2 2026</span>
+          <h3 class="scenario__title">Historia Clínica Electrónica</h3>
+          <p class="scenario__meta">Adopción y cumplimiento normativo · estado Ámbar</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--bronze"></span>Tema · Bronze</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="template-block">
+      <div class="template-block__head">
+        <span class="template-block__num">02</span>
+        <div>
+          <h2 class="template-block__title">Roadmap / Estado de Proyectos</h2>
+          <p class="template-block__desc">Avance, dependencias y entregables del portafolio.</p>
+        </div>
+        <a class="template-block__link" href="../templates/02-roadmap/index.html">Ver plantilla original →</a>
+      </div>
+      <div class="scenarios">
+        <a class="scenario" href="02-roadmap/plataforma-pagos.html">
+          <span class="scenario__tag">Pagos · Programa H1</span>
+          <h3 class="scenario__title">Plataforma de Pagos</h3>
+          <p class="scenario__meta">12 iniciativas · motor, antifraude, KYC y QR</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--graphite"></span>Tema · Graphite</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="02-roadmap/cloud-migration.html">
+          <span class="scenario__tag">Infra · H2 2026</span>
+          <h3 class="scenario__title">Programa Cloud Migration</h3>
+          <p class="scenario__meta">Migración de 60 sistemas + FinOps</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--bronze"></span>Tema · Bronze</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="02-roadmap/modernizacion-erp.html">
+          <span class="scenario__tag">Corporate · 2026</span>
+          <h3 class="scenario__title">Modernización del ERP</h3>
+          <p class="scenario__meta">Conversión a S/4 HANA y rediseño de Compras</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--navy"></span>Tema · Navy</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="template-block">
+      <div class="template-block__head">
+        <span class="template-block__num">03</span>
+        <div>
+          <h2 class="template-block__title">Incidente / Post Mortem</h2>
+          <p class="template-block__desc">Trazabilidad, causa raíz y plan correctivo / preventivo.</p>
+        </div>
+        <a class="template-block__link" href="../templates/03-incidente-post-mortem/index.html">Ver plantilla original →</a>
+      </div>
+      <div class="scenarios">
+        <a class="scenario" href="03-incidente-post-mortem/caida-pagos-online.html">
+          <span class="scenario__tag">Severidad Alta · 1h47</span>
+          <h3 class="scenario__title">Caída de pagos online · INC-2026-118</h3>
+          <p class="scenario__meta">Leak de pool en gateway · pre-Black Friday</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--bronze"></span>Tema · Bronze</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="03-incidente-post-mortem/lentitud-cajas-sucursales.html">
+          <span class="scenario__tag">Severidad Media · 3h12</span>
+          <h3 class="scenario__title">Lentitud sistema de cajas · INC-2026-094</h3>
+          <p class="scenario__meta">142 sucursales afectadas · BD sin índice</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--navy"></span>Tema · Navy</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="03-incidente-post-mortem/perdida-conexion-bd.html">
+          <span class="scenario__tag">Severidad Crítica · 4h08</span>
+          <h3 class="scenario__title">Pérdida de BD productiva · INC-2026-201</h3>
+          <p class="scenario__meta">Failover de storage + DR sin simulacro</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--graphite"></span>Tema · Graphite</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="template-block">
+      <div class="template-block__head">
+        <span class="template-block__num">04</span>
+        <div>
+          <h2 class="template-block__title">Propuesta / Business Case</h2>
+          <p class="template-block__desc">Aprobación de inversiones, mejoras o cambios técnicos.</p>
+        </div>
+        <a class="template-block__link" href="../templates/04-propuesta-business-case/index.html">Ver plantilla original →</a>
+      </div>
+      <div class="scenarios">
+        <a class="scenario" href="04-propuesta-business-case/sso-corporativo.html">
+          <span class="scenario__tag">Seguridad · Q3 2026</span>
+          <h3 class="scenario__title">SSO Corporativo</h3>
+          <p class="scenario__meta">Federar 12 sistemas · cumplir auditoría</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--navy"></span>Tema · Navy</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="04-propuesta-business-case/automatizacion-soporte-ia.html">
+          <span class="scenario__tag">Operaciones · Q4 2026</span>
+          <h3 class="scenario__title">Automatización de Soporte N1 con IA</h3>
+          <p class="scenario__meta">Asistente RAG · −40% tickets escalados</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--graphite"></span>Tema · Graphite</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="04-propuesta-business-case/migracion-microservicios.html">
+          <span class="scenario__tag">Arquitectura · H1 2027</span>
+          <h3 class="scenario__title">Migración Core a Microservicios</h3>
+          <p class="scenario__meta">Strangler Fig · deploys independientes</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--bronze"></span>Tema · Bronze</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="template-block">
+      <div class="template-block__head">
+        <span class="template-block__num">05</span>
+        <div>
+          <h2 class="template-block__title">Arquitectura / Solución Técnica</h2>
+          <p class="template-block__desc">Diseño, componentes, integraciones, seguridad y observabilidad.</p>
+        </div>
+        <a class="template-block__link" href="../templates/05-arquitectura/index.html">Ver plantilla original →</a>
+      </div>
+      <div class="scenarios">
+        <a class="scenario" href="05-arquitectura/motor-recomendaciones.html">
+          <span class="scenario__tag">E-commerce · v0.3</span>
+          <h3 class="scenario__title">Motor de Recomendaciones</h3>
+          <p class="scenario__meta">Feature store + servicio de inferencia + cache CDN</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--graphite"></span>Tema · Graphite</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="05-arquitectura/api-gateway-fintech.html">
+          <span class="scenario__tag">Fintech · v1.0</span>
+          <h3 class="scenario__title">API Gateway para Fintech</h3>
+          <p class="scenario__meta">Kong Gateway · OAuth2 · Open Finance BCRP</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--bronze"></span>Tema · Bronze</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="05-arquitectura/plataforma-eventos.html">
+          <span class="scenario__tag">Corporativo · v0.9</span>
+          <h3 class="scenario__title">Plataforma de Eventos en Tiempo Real</h3>
+          <p class="scenario__meta">Kafka + Schema Registry + Connectors</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--navy"></span>Tema · Navy</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="template-block">
+      <div class="template-block__head">
+        <span class="template-block__num">06</span>
+        <div>
+          <h2 class="template-block__title">Riesgos</h2>
+          <p class="template-block__desc">Matriz 3×3, priorización y plan de mitigación.</p>
+        </div>
+        <a class="template-block__link" href="../templates/06-riesgos/index.html">Ver plantilla original →</a>
+      </div>
+      <div class="scenarios">
+        <a class="scenario" href="06-riesgos/transformacion-tecnologica.html">
+          <span class="scenario__tag">PMO · 2026-2027</span>
+          <h3 class="scenario__title">Transformación Tecnológica</h3>
+          <p class="scenario__meta">28 riesgos · concentración en personas y datos</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--bronze"></span>Tema · Bronze</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="06-riesgos/proveedor-critico-pagos.html">
+          <span class="scenario__tag">Pagos · Q2 2026</span>
+          <h3 class="scenario__title">Proveedor Crítico de Pagos</h3>
+          <p class="scenario__meta">Concentración 100% · onboarding secundario</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--navy"></span>Tema · Navy</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="06-riesgos/pre-temporada-alta.html">
+          <span class="scenario__tag">Retail · Pre-BF</span>
+          <h3 class="scenario__title">Pre-Temporada Alta</h3>
+          <p class="scenario__meta">Plataforma 5-6× pico · capacidad reservada</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--graphite"></span>Tema · Graphite</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="template-block">
+      <div class="template-block__head">
+        <span class="template-block__num">07</span>
+        <div>
+          <h2 class="template-block__title">Seguimiento de Equipos / Squads</h2>
+          <p class="template-block__desc">Estado, foco, avance, capacidad y bloqueos por equipo.</p>
+        </div>
+        <a class="template-block__link" href="../templates/07-equipos-squads/index.html">Ver plantilla original →</a>
+      </div>
+      <div class="scenarios">
+        <a class="scenario" href="07-equipos-squads/banca-digital.html">
+          <span class="scenario__tag">Tribu · 6 squads</span>
+          <h3 class="scenario__title">Banca Digital</h3>
+          <p class="scenario__meta">Cuentas, Tarjetas, Onboarding, Inversiones, Créditos, Seguros</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--navy"></span>Tema · Navy</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="07-equipos-squads/marketplace.html">
+          <span class="scenario__tag">Tribu · 6 squads</span>
+          <h3 class="scenario__title">Marketplace</h3>
+          <p class="scenario__meta">Catálogo, Búsqueda, Checkout, Sellers, Logística, Atención</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--graphite"></span>Tema · Graphite</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="07-equipos-squads/soporte-multinivel.html">
+          <span class="scenario__tag">Operaciones · 6 equipos</span>
+          <h3 class="scenario__title">Soporte Multi-nivel N1·N2·N3</h3>
+          <p class="scenario__meta">Mesa, Apps, Infra, Desarrollo, NOC 24/7, Negocio</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--bronze"></span>Tema · Bronze</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="template-block">
+      <div class="template-block__head">
+        <span class="template-block__num">08</span>
+        <div>
+          <h2 class="template-block__title">Rollout / Despliegue</h2>
+          <p class="template-block__desc">Alcance, fases, monitoreo, rollback y comunicación.</p>
+        </div>
+        <a class="template-block__link" href="../templates/08-rollout-despliegue/index.html">Ver plantilla original →</a>
+      </div>
+      <div class="scenarios">
+        <a class="scenario" href="08-rollout-despliegue/pos-nacional.html">
+          <span class="scenario__tag">Retail · 142 sucursales</span>
+          <h3 class="scenario__title">POS v3.0 Nacional</h3>
+          <p class="scenario__meta">Reemplazo de POS · piloto en 8 sucursales</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--graphite"></span>Tema · Graphite</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="08-rollout-despliegue/app-movil-corporativa.html">
+          <span class="scenario__tag">Workplace · 45k colaboradores</span>
+          <h3 class="scenario__title">App Móvil Corporativa v2.0</h3>
+          <p class="scenario__meta">Piloto TI · ampliación HQ · full rollout</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--bronze"></span>Tema · Bronze</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+        <a class="scenario" href="08-rollout-despliegue/migracion-bd-productiva.html">
+          <span class="scenario__tag">Plataforma · 8 BDs core</span>
+          <h3 class="scenario__title">Migración BD Productiva</h3>
+          <p class="scenario__meta">Oracle → PostgreSQL · ventana 6h</p>
+          <span class="scenario__theme"><span class="scenario__swatch scenario__swatch--navy"></span>Tema · Navy</span>
+          <span class="scenario__arrow">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

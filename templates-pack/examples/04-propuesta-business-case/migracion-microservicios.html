@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Business Case — Migración a microservicios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-bronze">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header"><span class="brand-mark">Tecnología · Arquitectura</span><span>Propuesta · 01 / 10</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Ejemplo · Microservicios · Comité técnico</p>
+            <h1 class="cover__title">Migración Core<br/>a Microservicios</h1>
+            <p class="cover__subtitle">Desacoplar el monolito legacy para habilitar escala y agilidad.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Iniciativa</dt><dd>Strangler Fig · Core Monolito</dd></div>
+            <div><dt>Responsable</dt><dd>Tecnología · Arquitectura</dd></div>
+            <div><dt>Fecha</dt><dd>20/12/2026</dd></div>
+            <div><dt>Sponsor</dt><dd>CTO</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Confidencial · Comité técnico</span><span>Pack de plantillas ejecutivas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — PROBLEMA ACTUAL ===== -->
+    <section class="slide" data-screen-label="02 Problema actual">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span>02 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">02 · Problema actual</p><h2 class="title">Problema actual</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Problema</th><th>Evidencia</th><th>Impacto</th><th class="col-w-sm">Frecuencia</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Releases mensuales bloqueados por monolito</td><td>8 squads compiten por la misma ventana de pase</td><td>Velocidad de entrega cae 20% año a año</td><td><span class="chip chip--red">Alta</span></td></tr>
+            <tr><td class="is-emph">Tiempo de deploy 4h con downtime</td><td>8 squads compiten por la misma ventana de pase</td><td>Cada release implica fin de semana de equipo guardia</td><td><span class="chip chip--amber">Media</span></td></tr>
+            <tr><td class="is-emph">Dificultad para escalar componentes calientes</td><td>8 squads compiten por la misma ventana de pase</td><td>Componentes hot sin posibilidad de escalar por separado</td><td><span class="chip chip--amber">Media</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--red">
+          <span class="callout__label">Síntesis del problema</span>
+          <p class="callout__title">El monolito frena el time-to-market y concentra fallas: una caída por release. Migrar por dominios con Strangler Fig habilita deploys independientes y escala selectiva sin reescritura total.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Strangler · Core · 15/01/2027</span><span>02 — Problema actual</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — IMPACTO EN NEGOCIO ===== -->
+    <section class="slide" data-screen-label="03 Impacto en negocio">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span>03 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">03 · Impacto en negocio</p><h2 class="title">Impacto en el negocio</h2></div>
+
+        <div class="kpi-grid kpi-grid--3">
+          <div class="kpi kpi--red"><span class="kpi__label">Operación</span><span class="kpi__value" style="font-size:18px;line-height:1.3">4h de downtime por release · 1 release/mes</span><span class="kpi__meta">Pipeline CI/CD</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Usuario</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Features tardan 3-6 meses en llegar</span><span class="kpi__meta">Pipeline CI/CD</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Soporte</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Coordinación cross-equipo > 30% del tiempo</span><span class="kpi__meta">Pipeline CI/CD</span></div>
+          <div class="kpi"><span class="kpi__label">Tecnología</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Deuda técnica creciendo · refactor cada vez más caro</span><span class="kpi__meta">Pipeline CI/CD</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Riesgo</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Cambios grandes con alto riesgo de regresión</span><span class="kpi__meta">Pipeline CI/CD</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Costo / esfuerzo</span><span class="kpi__value" style="font-size:18px;line-height:1.3">S/ 1.8M / año (productividad perdida)</span><span class="kpi__meta">por periodo</span></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout__label">Lectura</span>
+          <p class="callout__title">El impacto se concentra en <span class="ph">Tecnología</span> y <span class="ph">Operación</span>, con un costo recurrente estimado de <span class="ph">S/ 1.8M/año</span>.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Strangler · Core · 01/02/2027</span><span>03 — Impacto en negocio</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — OBJETIVO ===== -->
+    <section class="slide" data-screen-label="04 Objetivo de la propuesta">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span>04 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">04 · Objetivo de la propuesta</p><h2 class="title">Objetivo de la propuesta</h2></div>
+
+        <blockquote class="exec-message">
+          Implementar <span class="ph">Strangler Fig: extracción gradual a microservicios</span> para resolver <span class="ph">el acoplamiento del monolito legacy</span>,
+          reduciendo <span class="ph">los tiempos de entrega y el riesgo de regresión</span> y habilitando <span class="ph">deploys independientes y escalabilidad por componente</span>.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Objetivo específico 1</h3><span class="chip">SMART</span></div>
+            <p class="muted" style="font-size:var(--t-body);margin:0">Extraer 6 dominios críticos en H1 2027.</p>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Objetivo específico 2</h3><span class="chip">SMART</span></div>
+            <p class="muted" style="font-size:var(--t-body);margin:0">Reducir time-to-deploy de 4h a <30min por dominio extraído.</p>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Objetivo específico 3</h3><span class="chip">SMART</span></div>
+            <p class="muted" style="font-size:var(--t-body);margin:0">Habilitar 4 squads autónomos antes de fin de H1 2027.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Strangler · Core · 01/02/2027</span><span>04 — Objetivo</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — SOLUCIÓN PROPUESTA ===== -->
+    <section class="slide" data-screen-label="05 Solución propuesta">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span>05 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">05 · Solución propuesta</p><h2 class="title">Solución propuesta</h2></div>
+
+        <div class="fact-list" style="grid-template-columns:1fr 1fr;">
+          <div class="fact"><span class="fact__k">Qué se propone</span><span class="fact__v">API Gateway delante del monolito + extracción gradual por dominio.</span></div>
+          <div class="fact"><span class="fact__k">Alcance inicial</span><span class="fact__v">Piloto con dominio Cuentas y dominio Notificaciones</span></div>
+          <div class="fact"><span class="fact__k">Fuera de alcance</span><span class="fact__v">Refactor de UI · módulos batch nocturnos</span></div>
+          <div class="fact"><span class="fact__k">Áreas involucradas</span><span class="fact__v">Arquitectura, 4 squads de dominio, Plataforma</span></div>
+          <div class="fact"><span class="fact__k">Dependencias</span><span class="fact__v">API Gateway · plataforma Kubernetes · observabilidad</span></div>
+          <div class="fact"><span class="fact__k">Horizonte</span><span class="fact__v">—</span></div>
+        </div>
+
+        <div class="callout callout--accent" style="margin-top:auto;">
+          <span class="callout__label">Pieza central</span>
+          <p class="callout__title">API Gateway con routing por dominio + plataforma de servicios sobre K8s.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Strangler · Core · 30/06/2027</span><span>05 — Solución propuesta</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — OPCIONES EVALUADAS ===== -->
+    <section class="slide" data-screen-label="06 Opciones evaluadas">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span>06 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">06 · Opciones evaluadas</p><h2 class="title">Comparativa de alternativas</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Opción</th>
+              <th>Ventaja</th>
+              <th>Desventaja</th>
+              <th class="col-w-sm">Costo</th>
+              <th class="col-w-sm">Tiempo</th>
+              <th class="col-w-sm">Recomendación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-emph">A · Mantener situación actual</td>
+              <td>Sin disrupción</td>
+              <td>Deuda crece</td>
+              <td class="is-num">0</td>
+              <td class="is-num">—</td>
+              <td><span class="chip chip--red">No recomendado</span></td>
+            </tr>
+            <tr>
+              <td class="is-emph">B · Solución parcial</td>
+              <td>Mejora parcial</td>
+              <td>No resuelve raíz</td>
+              <td class="is-num">US$ 90k</td>
+              <td class="is-num">8 meses</td>
+              <td><span class="chip chip--amber">Evaluar</span></td>
+            </tr>
+            <tr style="background:var(--accent-soft);">
+              <td class="is-emph">C · Solución propuesta</td>
+              <td>Habilita escala y agilidad</td>
+              <td>Inversión alta + complejidad</td>
+              <td class="is-num">US$ 320k</td>
+              <td class="is-num">18 meses</td>
+              <td><span class="chip chip--green">Recomendado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Strangler · Core · 15/01/2027</span><span>06 — Opciones evaluadas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — BENEFICIOS ESPERADOS ===== -->
+    <section class="slide" data-screen-label="07 Beneficios esperados">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span>07 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">07 · Beneficios esperados</p><h2 class="title">Beneficios esperados</h2></div>
+
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 1</span><span class="kpi__value" style="font-size:24px;">Min/deploy</span><span class="kpi__meta"><30 min</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 2</span><span class="kpi__value" style="font-size:24px;">Min/deploy</span><span class="kpi__meta">8/mes</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 3</span><span class="kpi__value" style="font-size:24px;">Min/deploy</span><span class="kpi__meta">4 squads</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 4</span><span class="kpi__value" style="font-size:24px;">Min/deploy</span><span class="kpi__meta">0 min</span></div>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Beneficio</th><th>Indicador</th><th>Meta esperada</th><th class="col-w-sm">Horizonte</th><th>Cómo se mide</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Time-to-deploy</td><td>Min/deploy</td><td><30 min</td><td class="is-num">18 meses</td><td>Pipeline CI/CD</td></tr>
+            <tr><td class="is-emph">Releases/mes</td><td>Min/deploy</td><td><30 min</td><td class="is-num">12 meses</td><td>Pipeline CI/CD</td></tr>
+            <tr><td class="is-emph">Squads autónomos</td><td>Min/deploy</td><td><30 min</td><td class="is-num">— meses</td><td>Pipeline CI/CD</td></tr>
+            <tr><td class="is-emph">Downtime</td><td>Min/deploy</td><td><30 min</td><td class="is-num">— meses</td><td>Pipeline CI/CD</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Strangler · Core · 01/02/2027</span><span>07 — Beneficios esperados</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — PLAN DE IMPLEMENTACIÓN ===== -->
+    <section class="slide" data-screen-label="08 Plan de implementación">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span>08 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">08 · Plan de implementación</p><h2 class="title">Plan de implementación</h2></div>
+
+        <div class="timeline timeline--h">
+          <div class="timeline__step is-active">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 1</span>
+            <p class="timeline__title">Roadmap de dominios</p>
+            <span class="timeline__desc">8 sem · Arquitectura</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 2</span>
+            <p class="timeline__title">Plataforma K8s + Gateway</p>
+            <span class="timeline__desc">12 sem · Plataforma</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 3</span>
+            <p class="timeline__title">Extracción Cuentas</p>
+            <span class="timeline__desc">12 sem · Squad Cuentas</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 4</span>
+            <p class="timeline__title">Extracción dominios restantes</p>
+            <span class="timeline__desc">24 sem · Squads dominio</span>
+          </div>
+        </div>
+
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead><tr><th>Fase</th><th>Actividades clave</th><th class="col-w-sm">Duración</th><th class="col-w-md">Responsable</th><th>Entregable</th></tr></thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">Análisis / diseño</span></td><td>Análisis de dominios, dependencias, plataforma</td><td class="is-num">8 sem</td><td class="is-meta">Arquitectura</td><td>Roadmap dominios</td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">Construcción</span></td><td>API Gateway + plataforma K8s</td><td class="is-num">12 sem</td><td class="is-meta">Plataforma</td><td>Plataforma lista</td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">Piloto</span></td><td>Extracción Cuentas + Notificaciones</td><td class="is-num">12 sem</td><td class="is-meta">Squads</td><td>Cuentas extraído</td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">Despliegue</span></td><td>Extracción dominios restantes</td><td class="is-num">24 sem</td><td class="is-meta">Squads</td><td>6 dominios live</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Strangler · Core · 30/06/2026</span><span>08 — Plan de implementación</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — RIESGOS DE LA PROPUESTA ===== -->
+    <section class="slide" data-screen-label="09 Riesgos de la propuesta">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span>09 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">09 · Riesgos</p><h2 class="title">Riesgos de la propuesta</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Complejidad operativa adicional (distribuido)</td><td><span class="chip chip--amber">Media</span></td><td>Mayor MTTR durante transición</td><td>Pair-programming con plataforma + dashboards</td><td class="is-meta">Arquitectura</td></tr>
+            <tr><td class="is-emph">Curva de aprendizaje de los equipos</td><td><span class="chip chip--red">Alta</span></td><td>Mayor MTTR durante transición</td><td>Pair-programming con plataforma + dashboards</td><td class="is-meta">Plataforma</td></tr>
+            <tr><td class="is-emph">Aumento de costos cloud durante transición</td><td><span class="chip chip--green">Baja</span></td><td>Mayor MTTR durante transición</td><td>Pair-programming con plataforma + dashboards</td><td class="is-meta">Squad Cuentas</td></tr>
+            <tr><td class="is-emph">Inconsistencias de datos transaccionales</td><td><span class="chip chip--amber">Media</span></td><td>Mayor MTTR durante transición</td><td>Pair-programming con plataforma + dashboards</td><td class="is-meta">Squads dominio</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Strangler · Core · 30/06/2026</span><span>09 — Riesgos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — DECISIÓN REQUERIDA ===== -->
+    <section class="slide" data-screen-label="10 Decisión requerida">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span>10 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">10 · Decisión requerida</p><h2 class="title">Decisión requerida</h2></div>
+
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Aprobar la iniciativa Strangler Fig · Core Monolito</h3>
+            <p class="decision__context">Se solicita aprobación para iniciar la propuesta descrita, con el alcance, plan y riesgos presentados.</p>
+            <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+              <div class="fact"><span class="fact__k">Prioridad</span><span class="fact__v">Alta · estratégica</span></div>
+              <div class="fact"><span class="fact__k">Recursos</span><span class="fact__v">12 personas + plataforma compartida</span></div>
+              <div class="fact"><span class="fact__k">Fecha de inicio</span><span class="fact__v">30/06/2026</span></div>
+              <div class="fact"><span class="fact__k">Sponsor</span><span class="fact__v">CTO</span></div>
+              <div class="fact"><span class="fact__k">Inversión</span><span class="fact__v">S/ 2.4M (CAPEX) + S/ 80k/mes</span></div>
+              <div class="fact"><span class="fact__k">Retorno</span><span class="fact__v">Payback 18 meses</span></div>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div>
+              <span class="label">Recomendación</span>
+              <p class="reco">Aprobar Opción C — Strangler Fig: extracción gradual a microservicios</p>
+              <p style="font-size:var(--t-small);margin-top:8px;color:oklch(0.99 0.005 250 / 0.8)">Siguiente paso: Aprobar dominio Cuentas como primer extracto</p>
+            </div>
+            <span class="chip chip--solid">Requiere aprobación</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Strangler · Core · 30/06/2026</span><span>Fin de la versión completa</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS ===== -->
+    <section class="slide" data-screen-label="11 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Versión express · 3 slides</p>
+            <h1 class="cover__title">Migración Core<br/>a Microservicios</h1>
+            <p class="cover__subtitle">Desacoplar el monolito legacy para habilitar escala y agilidad.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Iniciativa</dt><dd>Strangler · Core</dd></div>
+            <div><dt>Responsable</dt><dd>Arquitectura</dd></div>
+            <div><dt>Sponsor</dt><dd>CTO</dd></div>
+            <div><dt>Inversión</dt><dd>S/ 2.4M (CAPEX) + S/ 80k/mes</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>Strangler · Core</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="12 Express · Problema y solución">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Problema, solución y beneficios</h2>
+        <div class="grid grid-3" style="flex:1;">
+          <div class="callout callout--red">
+            <span class="callout__label">Problema</span>
+            <p class="callout__title">Monolito bloquea entregas · 1 release/mes con 4h downtime</p>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Impacto: S/ 1.8M/año productividad</p>
+          </div>
+          <div class="callout callout--accent">
+            <span class="callout__label">Solución</span>
+            <p class="callout__title">Extracción gradual a microservicios · Strangler Fig</p>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Horizonte: — meses</p>
+          </div>
+          <div class="callout callout--green">
+            <span class="callout__label">Beneficios</span>
+            <p class="callout__title">Deploys independientes <30min</p>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">6 dominios extraídos</p>
+          </div>
+        </div>
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi"><span class="kpi__label">Beneficio 1</span><span class="kpi__value" style="font-size:22px"><30 min</span></div>
+          <div class="kpi"><span class="kpi__label">Beneficio 2</span><span class="kpi__value" style="font-size:22px"><30 min</span></div>
+          <div class="kpi"><span class="kpi__label">Beneficio 3</span><span class="kpi__value" style="font-size:22px"><30 min</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Inversión</span><span class="kpi__value" style="font-size:22px">S/ 1.8M/año</span></div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>Strangler · Core</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="13 Express · Decisión">
+      <header class="slide__header"><span class="brand-mark">Strangler · Core · Strangler · Core</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Decisión requerida</h2>
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Aprobar Strangler · Core</h3>
+            <p class="decision__context">Inicio el 30/06/2026 · Sponsor CTO · Recursos Arquitectura + Squads.</p>
+            <div class="decision__options">
+              <span class="decision__option">A · Aprobar</span>
+              <span class="decision__option">B · Aprobar piloto</span>
+              <span class="decision__option">C · Postergar</span>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div><span class="label">Recomendación</span><p class="reco">Opción A — Aprobar</p></div>
+            <span class="chip chip--solid">Comité hoy</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>Strangler · Core</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

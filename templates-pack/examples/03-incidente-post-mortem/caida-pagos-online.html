@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Ejemplo · Post Mortem — Caída de pagos online</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-bronze">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header">
+        <span class="brand-mark">Tecnología · Plataforma de Pagos</span>
+        <span>Post Mortem · 01 / 10</span>
+      </header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background: var(--red);"></div>
+          <div>
+            <p class="cover__eyebrow" style="color: var(--red);">Ejemplo · INC-2026-118 · Pagos</p>
+            <h1 class="cover__title">Caída de Pagos<br/>Online · INC-2026-118</h1>
+            <p class="cover__subtitle">Análisis del incidente de pagos en e-commerce — pre-Black Friday.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>E-commerce · Plataforma de Pagos</dd></div>
+            <div><dt>Fecha del incidente</dt><dd>12/05/2026</dd></div>
+            <div><dt>Severidad</dt><dd><span class="chip chip--red">Alta</span></dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--green">Resuelto</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>Confidencial · Post Mortem</span>
+        <span>Pack de plantillas ejecutivas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — RESUMEN EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="02 Resumen ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Plataforma de Pagos</span>
+        <span>02 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">02 · Resumen ejecutivo</p>
+          <h2 class="title">Resumen del incidente</h2>
+        </div>
+
+        <div class="grid grid-3" style="flex:1; align-items: stretch;">
+          <div class="callout callout--red" style="grid-column: span 2;">
+            <span class="callout__label">Qué ocurrió</span>
+            <p class="callout__title">Caída total del checkout de pagos durante 1h47 en horario nocturno. Tarjetas y wallets afectadas.</p>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Causa preliminar: Saturación de pool de conexiones en gateway</p>
+          </div>
+          <div class="callout callout--brand">
+            <span class="callout__label">Estado actual</span>
+            <p class="callout__title">Resuelto</p>
+            <p style="font-size:var(--t-small);margin:0;color:oklch(0.99 0.005 250 / 0.8)">Acción principal: Reinicio escalonado del gateway + ampliación de pool</p>
+          </div>
+
+          <div class="kpi">
+            <span class="kpi__label">Cuándo ocurrió</span>
+            <span class="kpi__value" style="font-size:22px;">12/05 23:46</span>
+            <span class="kpi__meta">Hora aprox. de inicio</span>
+          </div>
+          <div class="kpi kpi--amber">
+            <span class="kpi__label">Duración</span>
+            <span class="kpi__value" style="font-size:22px;">23:14</span>
+            <span class="kpi__meta">Hasta normalización</span>
+          </div>
+          <div class="kpi kpi--red">
+            <span class="kpi__label">Impacto</span>
+            <span class="kpi__value" style="font-size:18px;line-height:1.3;font-weight:500">Pérdida estimada de S/ 480.000 en ventas. 14.200 carritos abandonados.</span>
+            <span class="kpi__meta">— usuarios afectados</span>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>E-commerce · Pagos · 15/05/2026</span>
+        <span>02 — Resumen ejecutivo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — LÍNEA DE TIEMPO ===== -->
+    <section class="slide" data-screen-label="03 Línea de tiempo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Plataforma de Pagos</span>
+        <span>03 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">03 · Línea de tiempo</p>
+          <h2 class="title">Cronología del incidente</h2>
+        </div>
+
+        <div class="timeline timeline--h">
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">23:28</span>
+            <p class="timeline__title">Inicio de afectación</p>
+            <span class="timeline__desc">Caída total checkout de pagos · 1h47</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">23:46</span>
+            <p class="timeline__title">Primer reporte / alerta</p>
+            <span class="timeline__desc">Monitoreo automático</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">00:12</span>
+            <p class="timeline__title">Escalamiento</p>
+            <span class="timeline__desc">Equipo Pagos</span>
+          </div>
+          <div class="timeline__step is-done">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">01:01</span>
+            <p class="timeline__title">Acción de mitigación</p>
+            <span class="timeline__desc">Reinicio escalonado + ampliación pool</span>
+          </div>
+          <div class="timeline__step is-active">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">12:00</span>
+            <p class="timeline__title">Servicio estabilizado</p>
+            <span class="timeline__desc">Validado por SRE Pagos</span>
+          </div>
+        </div>
+
+        <table class="exec-table" style="margin-top:8px;">
+          <thead><tr><th class="col-w-sm">Hora</th><th class="col-w-md">Evento</th><th>Detalle</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Detección</td><td>Anomalía detectada en métricas de gateway</td><td class="is-meta">Equipo Pagos</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Diagnóstico</td><td>Análisis de logs y dump de threads</td><td class="is-meta">Equipo SRE</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Comunicación</td><td>Aviso a CTO y stakeholders comerciales</td><td class="is-meta">Producto Pagos</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Mitigación</td><td>Reinicio del gateway en modo escalonado</td><td class="is-meta">CTO</td></tr>
+            <tr><td class="is-num">12:00</td><td class="is-emph">Cierre</td><td>Validación con tx de prueba y restablecimiento</td><td class="is-meta">Equipo SRE</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>E-commerce · Pagos · 12/05/2026</span>
+        <span>03 — Línea de tiempo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — IMPACTO OPERATIVO ===== -->
+    <section class="slide" data-screen-label="04 Impacto operativo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Plataforma de Pagos</span>
+        <span>04 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">04 · Impacto operativo</p>
+          <h2 class="title">Alcance e impacto</h2>
+        </div>
+
+        <div class="kpi-grid kpi-grid--5">
+          <div class="kpi kpi--red"><span class="kpi__label">Usuarios afectados</span><span class="kpi__value">—</span><span class="kpi__meta">~14.200 carritos</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Procesos afectados</span><span class="kpi__value">—</span><span class="kpi__meta">Checkout · Wallets</span></div>
+          <div class="kpi"><span class="kpi__label">Duración</span><span class="kpi__value">12:00</span><span class="kpi__meta">Tiempo estimado</span></div>
+          <div class="kpi"><span class="kpi__label">Alcance</span><span class="kpi__value" style="font-size:20px;">Web + App + API</span><span class="kpi__meta">Toda la operación e-commerce</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Impacto negocio</span><span class="kpi__value" style="font-size:20px;">Pérdida estimada en ventas</span><span class="kpi__meta">S/ 480k</span></div>
+        </div>
+
+        <div class="grid grid-2" style="flex:1;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Procesos afectados</h3><span class="muted mono">durante 12:00</span></div>
+            <ul style="margin:0;padding:0;list-style:none;">
+              <li class="checklist__item"><div class="check-box is-blocked"></div><div class="checklist__label"><strong>Checkout tarjetas</strong><small>Sin respuesta del gateway</small></div></li>
+              <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Wallets digitales</strong><small>Sin respuesta del gateway</small></div></li>
+              <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Recurrentes / suscripciones</strong><small>Sin respuesta del gateway</small></div></li>
+              <li class="checklist__item" style="border:0"><div class="check-box is-checked"></div><div class="checklist__label"><strong>Pagos en efectivo offline</strong><small>Sin afectación reportada</small></div></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Resumen de afectación</h3></div>
+            <div class="fact-list" style="grid-template-columns: 1fr;">
+              <div class="fact"><span class="fact__k">Canal afectado</span><span class="fact__v">Web + App + API</span></div>
+              <div class="fact"><span class="fact__k">Tipo de error</span><span class="fact__v">Caída total</span></div>
+              <div class="fact"><span class="fact__k">Ventana</span><span class="fact__v">12:00 — 12:00</span></div>
+              <div class="fact"><span class="fact__k">SLA</span><span class="fact__v">No cumplido (SLA 99.9%)</span></div>
+              <div class="fact"><span class="fact__k">Reposición</span><span class="fact__v">Re-procesamiento batch a las 06:00 del día siguiente</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>E-commerce · Pagos · 15/06/2026</span>
+        <span>04 — Impacto operativo</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — CAUSA RAÍZ ===== -->
+    <section class="slide" data-screen-label="05 Causa raíz">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Plataforma de Pagos</span>
+        <span>05 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">05 · Causa raíz</p>
+          <h2 class="title">Análisis de causa raíz</h2>
+        </div>
+
+        <div class="grid grid-4" style="flex:1;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Técnica</h3><span class="chip chip--red">Causa principal</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Pool de conexiones del gateway de pagos saturado por leak en handler de timeouts. Sin liberación de sockets.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Componente</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">gateway-pagos-svc · v2.14</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Operativa</h3><span class="chip chip--amber">Contribuyente</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Sin alertas de saturación de pool. El runbook nocturno no incluía este escenario.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Equipo</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">Equipo Pagos</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Proceso</h3><span class="chip">Brecha</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Sin gate de carga obligatorio antes de pre-temporada. Cambio merged sin revisión.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Control</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">Code review obligatorio</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Monitoreo</h3><span class="chip chip--amber">Brecha</span></div>
+            <p class="muted" style="font-size:var(--t-small);margin:0">Métricas de pool no enviadas a Datadog. Trazas sin correlación end-to-end.</p>
+            <div class="fact" style="grid-template-columns: 80px 1fr; border:0; padding-top:8px;">
+              <span class="fact__k">Alerta</span>
+              <span class="fact__v mono" style="font-size:var(--t-small)">Connection pool > 80%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout--brand">
+          <span class="callout__label">Causa raíz final</span>
+          <p class="callout__title">Leak de sockets en handler de timeouts + ausencia de alertas de saturación = caída sin detección temprana.</p>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>E-commerce · Pagos · 30/06/2026</span>
+        <span>05 — Causa raíz</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — ACCIONES EJECUTADAS ===== -->
+    <section class="slide" data-screen-label="06 Acciones ejecutadas">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Plataforma de Pagos</span>
+        <span>06 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">06 · Acciones ejecutadas</p>
+          <h2 class="title">Acciones ejecutadas</h2>
+        </div>
+
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha / hora</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">Confirmar caída en monitoreo y abrir war room</span></td><td class="is-meta">Equipo Pagos</td><td class="is-num">12/05 23:55</td><td>OK</td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">Identificar pool saturado en gateway</span></td><td class="is-meta">Equipo SRE</td><td class="is-num">13/05 00:05</td><td>OK</td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">Reiniciar gateway en modo escalonado</span></td><td class="is-meta">QA Plataforma</td><td class="is-num">13/05 00:30</td><td>OK</td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">Ampliar pool de conexiones (200 → 500)</span></td><td class="is-meta">Equipo Plataforma</td><td class="is-num">13/05 01:01</td><td>OK</td></tr>
+            <tr><td><span class="step-no">5</span><span class="is-emph">Validar restablecimiento y comunicar a negocio</span></td><td class="is-meta">Equipo SRE</td><td class="is-num">13/05 01:01</td><td>OK</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>E-commerce · Pagos · 15/06/2026</span>
+        <span>06 — Acciones ejecutadas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — ACCIONES CORRECTIVAS Y PREVENTIVAS ===== -->
+    <section class="slide" data-screen-label="07 Correctivas y preventivas">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Plataforma de Pagos</span>
+        <span>07 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">07 · Acciones correctivas y preventivas</p>
+          <h2 class="title">Acciones correctivas y preventivas</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción</th>
+              <th class="col-w-sm">Tipo</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha compromiso</th>
+              <th>Evidencia esperada</th>
+              <th class="col-w-sm">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="is-emph">Confirmar caída en monitoreo y abrir war room</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">Equipo Pagos</td><td class="is-num">15/07/2026</td><td>Ticket JIRA + métricas</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td class="is-emph">Identificar pool saturado en gateway</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">Equipo Plataforma</td><td class="is-num">15/06/2026</td><td>Ticket JIRA + métricas</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Reiniciar gateway en modo escalonado</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">SRE Pagos</td><td class="is-num">30/06/2026</td><td>Ticket JIRA + métricas</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Ampliar pool de conexiones (200 → 500)</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">Equipo Pagos</td><td class="is-num">15/07/2026</td><td>Ticket JIRA + métricas</td><td><span class="chip">Pendiente</span></td></tr>
+            <tr><td class="is-emph">Validar restablecimiento y comunicar a negocio</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">SRE</td><td class="is-num">12/05/2026</td><td>Ticket JIRA + métricas</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer">
+        <span>E-commerce · Pagos · 15/06/2026</span>
+        <span>07 — Correctivas y preventivas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — LECCIONES APRENDIDAS ===== -->
+    <section class="slide" data-screen-label="08 Lecciones aprendidas">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Plataforma de Pagos</span>
+        <span>08 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">08 · Lecciones aprendidas</p>
+          <h2 class="title">Lecciones aprendidas</h2>
+        </div>
+
+        <div class="grid grid-5" style="flex:1;">
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Monitoreo</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Falta alerta sobre saturación de pool de conexiones.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Despliegue</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Cambios sensibles sin code review obligatorio antes de prod.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Soporte</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">War room demoró 18 min en activarse — falta tarjeta de escalamiento clara.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Comunicación</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Negocio se enteró por redes sociales antes que soporte.</p></div>
+          <div class="panel"><div class="panel__head"><h3 class="panel__title">Validación</h3></div><p class="muted" style="font-size:var(--t-small);margin:0">Pruebas de carga no cubrían leaks de larga duración.</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>E-commerce · Pagos · 30/06/2026</span>
+        <span>08 — Lecciones aprendidas</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — PLAN DE SEGUIMIENTO ===== -->
+    <section class="slide" data-screen-label="09 Plan de seguimiento">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Plataforma de Pagos</span>
+        <span>09 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">09 · Plan de seguimiento</p>
+          <h2 class="title">Plan de seguimiento</h2>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Acción pendiente</th>
+              <th class="col-w-md">Responsable</th>
+              <th class="col-w-sm">Fecha</th>
+              <th>Evidencia esperada</th>
+              <th class="col-w-sm">Revisión</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="is-emph">Instrumentar pools en todos los servicios</td><td class="is-meta">Producto Pagos</td><td class="is-num">30/06/2026</td><td>Ticket JIRA + métricas</td><td class="is-num">30/06</td></tr>
+            <tr><td class="is-emph">Implementar code review obligatorio</td><td class="is-meta">CTO</td><td class="is-num">30/06/2026</td><td>Ticket JIRA + métricas</td><td class="is-num">30/06</td></tr>
+            <tr><td class="is-emph">Refactor handler de timeouts</td><td class="is-meta">SRE</td><td class="is-num">30/06/2026</td><td>Ticket JIRA + métricas</td><td class="is-num">30/06</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--brand">
+          <span class="callout__label">Próxima revisión</span>
+          <p class="callout__title">30/06/2026 — Comité Severidad Alta</p>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>E-commerce · Pagos · 30/06/2026</span>
+        <span>09 — Plan de seguimiento</span>
+      </footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — CIERRE EJECUTIVO ===== -->
+    <section class="slide" data-screen-label="10 Cierre ejecutivo">
+      <header class="slide__header">
+        <span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Plataforma de Pagos</span>
+        <span>10 / 10</span>
+      </header>
+      <div class="slide__body">
+        <div class="stack-tight">
+          <p class="eyebrow">10 · Cierre ejecutivo</p>
+          <h2 class="title">Cierre ejecutivo</h2>
+        </div>
+
+        <blockquote class="exec-message">
+          El incidente se encuentra <span class="ph">Resuelto</span>. Se identificaron brechas en
+          <span class="ph">monitoreo de pool</span>, <span class="ph">code review</span> y
+          <span class="ph">comunicación a negocio</span>. Las acciones correctivas y preventivas quedan asignadas con
+          responsable, fecha compromiso y evidencia esperada.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="callout callout--red"><span class="callout__label">Riesgo residual</span><p class="callout__title">Otros pools sin instrumentar</p></div>
+          <div class="callout callout--green"><span class="callout__label">Cerrado</span><p class="callout__title">— de — acciones</p></div>
+          <div class="callout callout--brand"><span class="callout__label">Siguiente revisión</span><p class="callout__title">30/06/2026</p></div>
+        </div>
+      </div>
+      <footer class="slide__footer">
+        <span>E-commerce · Pagos · 30/06/2026</span>
+        <span>Fin de la versión completa</span>
+      </footer>
+    </section>
+
+    <!-- ===== EXPRESS · 1/3 ===== -->
+    <section class="slide" data-screen-label="11 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Pagos</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule" style="background:var(--red)"></div>
+          <div>
+            <p class="cover__eyebrow" style="color:var(--red)">Versión express · 3 slides</p>
+            <h1 class="cover__title">Caída de Pagos<br/>Online · INC-2026-118</h1>
+            <p class="cover__subtitle">Análisis del incidente de pagos en e-commerce — pre-Black Friday.</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Sistema</dt><dd>E-commerce · Pagos</dd></div>
+            <div><dt>Fecha</dt><dd>30/06/2026</dd></div>
+            <div><dt>Severidad</dt><dd><span class="chip chip--red">Alta</span></dd></div>
+            <div><dt>Estado</dt><dd><span class="chip chip--green">Resuelto</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>E-commerce · Pagos</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS · 2/3 ===== -->
+    <section class="slide" data-screen-label="12 Express · Resumen">
+      <header class="slide__header"><span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Pagos</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Qué pasó, en una vista</h2>
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi kpi--red"><span class="kpi__label">Usuarios</span><span class="kpi__value">—</span><span class="kpi__meta">afectados</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Duración</span><span class="kpi__value">12:00</span><span class="kpi__meta">hasta normalizar</span></div>
+          <div class="kpi"><span class="kpi__label">Causa raíz</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Leak de pool en gateway</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Estado</span><span class="kpi__value" style="font-size:22px;">Resuelto</span></div>
+        </div>
+        <div class="timeline timeline--h" style="margin-top:8px;">
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Inicio</p></div>
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Detección</p></div>
+          <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Mitigación</p></div>
+          <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">12:00</span><p class="timeline__title">Cierre</p></div>
+        </div>
+        <div class="callout callout--brand">
+          <span class="callout__label">Causa raíz</span>
+          <p class="callout__title">Leak de sockets en handler + alertas faltantes en pool de conexiones.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>E-commerce · Pagos</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS · 3/3 ===== -->
+    <section class="slide" data-screen-label="13 Express · Próximos pasos">
+      <header class="slide__header"><span class="brand-mark">INC-2026-118 · Pagos online · E-commerce · Pagos</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Acciones correctivas y próximos pasos</h2>
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Acción</th><th class="col-w-sm">Tipo</th><th class="col-w-md">Responsable</th><th class="col-w-sm">Fecha</th><th class="col-w-sm">Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Confirmar caída en monitoreo y abrir war room</td><td><span class="chip chip--red">Correctiva</span></td><td class="is-meta">Equipo Pagos</td><td class="is-num">30/06</td><td><span class="chip chip--green">Hecho</span></td></tr>
+            <tr><td class="is-emph">Identificar pool saturado en gateway</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">SRE</td><td class="is-num">30/06</td><td><span class="chip chip--amber">En curso</span></td></tr>
+            <tr><td class="is-emph">Reiniciar gateway en modo escalonado</td><td><span class="chip chip--amber">Preventiva</span></td><td class="is-meta">QA</td><td class="is-num">30/06</td><td><span class="chip">Pendiente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>E-commerce · Pagos</span></footer>
+    </section>
+
+  </main>
+  <script src="../../shared/deck.js"></script>
+</body>
+</html>

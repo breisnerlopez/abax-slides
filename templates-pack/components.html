@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo de Componentes — Pack de Plantillas</title>
+  <link rel="stylesheet" href="shared/slide-deck.css" />
+  <link rel="stylesheet" href="shared/components.css" />
+  <style>
+    body { background: oklch(0.97 0.005 250); }
+    .page { max-width: 1280px; margin: 0 auto; padding: 56px 56px 96px; }
+    .page__head {
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: end; gap: 24px;
+      padding-bottom: 28px; border-bottom: 1px solid var(--line);
+    }
+    .page__head h1 {
+      font-size: 44px; letter-spacing: var(--tracking-tight);
+      font-weight: 600; margin: 8px 0 0; line-height: 1.1;
+    }
+    .page__head p { color: var(--ink-2); font-size: var(--t-h3); margin: 8px 0 0; max-width: 60ch; }
+    .back-link {
+      font-family: var(--font-mono); font-size: var(--t-small);
+      color: var(--ink-3); text-decoration: none;
+    }
+    .back-link:hover { color: var(--ink); }
+
+    .component {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+    .component__head {
+      display: grid; grid-template-columns: 240px 1fr; gap: 32px;
+      align-items: start; margin-bottom: 24px;
+    }
+    .component__head h2 { font-size: 24px; font-weight: 600; margin: 0; letter-spacing: var(--tracking-tight); }
+    .component__head p { color: var(--ink-2); margin: 6px 0 0; font-size: var(--t-body); }
+    .component__class {
+      font-family: var(--font-mono); font-size: var(--t-small);
+      color: var(--accent); margin-top: 8px; display: block;
+    }
+    .demo {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page__head">
+      <div>
+        <p class="eyebrow"><a href="index.html" class="back-link">← Volver al índice</a></p>
+        <h1>Catálogo de componentes</h1>
+        <p>Once componentes reutilizables que comparten todas las plantillas. Copia el HTML y úsalo en cualquier slide.</p>
+      </div>
+      <span class="tag">v1.0</span>
+    </header>
+
+    <!-- ===== KPI CARDS ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>KPI cards</h2>
+          <p>Tarjetas para indicadores numéricos o cualitativos. Variantes: neutra, accent, primary, semáforos.</p>
+          <code class="component__class">.kpi-grid · .kpi · .kpi--primary · .kpi--green/amber/red</code>
+        </div>
+        <div class="demo">
+          <div class="kpi-grid kpi-grid--4">
+            <div class="kpi kpi--primary"><span class="kpi__label">Iniciativas activas</span><span class="kpi__value">24</span><span class="kpi__meta">en curso</span></div>
+            <div class="kpi kpi--green"><span class="kpi__label">Sin bloqueo</span><span class="kpi__value">18</span><span class="kpi__meta">avance estable</span></div>
+            <div class="kpi kpi--amber"><span class="kpi__label">En riesgo</span><span class="kpi__value">4</span><span class="kpi__meta">mitigación</span></div>
+            <div class="kpi kpi--red"><span class="kpi__label">Bloqueadas</span><span class="kpi__value">2</span><span class="kpi__meta">requieren acción</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TABLA EJECUTIVA + SEMÁFOROS ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Tabla ejecutiva + semáforos</h2>
+          <p>Tablas legibles con columnas tipadas (numérica, énfasis, meta). Estados representados con <code>chip</code> coloreados.</p>
+          <code class="component__class">.exec-table · .exec-table--card · .chip · .dot</code>
+        </div>
+        <div class="demo">
+          <table class="exec-table exec-table--card">
+            <thead><tr><th>Frente</th><th>Estado</th><th>Comentario</th><th>Tendencia</th></tr></thead>
+            <tbody>
+              <tr><td class="is-emph">Plataforma</td><td><span class="chip chip--green">Verde</span></td><td>Sin desviaciones</td><td class="is-num">↑ estable</td></tr>
+              <tr><td class="is-emph">Integraciones</td><td><span class="chip chip--amber">Ámbar</span></td><td>Riesgo en proveedor externo</td><td class="is-num">→ sin cambios</td></tr>
+              <tr><td class="is-emph">Seguridad</td><td><span class="chip chip--red">Rojo</span></td><td>Bloqueo activo</td><td class="is-num">↓ deteriora</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TIMELINE ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Timeline</h2>
+          <p>Horizontal y vertical. Estados: <code>is-done</code>, <code>is-active</code>, default.</p>
+          <code class="component__class">.timeline · .timeline--h · .timeline--v · .timeline__step</code>
+        </div>
+        <div class="demo">
+          <div class="timeline timeline--h">
+            <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">12/05</span><p class="timeline__title">Diseño</p><span class="timeline__desc">Cerrado</span></div>
+            <div class="timeline__step is-done"><div class="timeline__node"></div><span class="timeline__date">19/05</span><p class="timeline__title">Construcción</p><span class="timeline__desc">Cerrado</span></div>
+            <div class="timeline__step is-active"><div class="timeline__node"></div><span class="timeline__date">02/06</span><p class="timeline__title">QA</p><span class="timeline__desc">En curso</span></div>
+            <div class="timeline__step"><div class="timeline__node"></div><span class="timeline__date">15/06</span><p class="timeline__title">Despliegue</p><span class="timeline__desc">Planificado</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ROADMAP ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Roadmap</h2>
+          <p>Gantt ejecutivo simple. Barras coloreadas por estado, columnas variables vía <code>--cols</code>.</p>
+          <code class="component__class">.roadmap · .roadmap__row · .roadmap__bar · .roadmap__bar--green/amber/red/ghost</code>
+        </div>
+        <div class="demo">
+          <div class="roadmap" style="--cols:6;">
+            <div class="roadmap__head">
+              <div>Iniciativa</div>
+              <div style="display:grid;grid-template-columns:repeat(6,1fr);text-align:center;"><div>M1</div><div>M2</div><div>M3</div><div>M4</div><div>M5</div><div>M6</div></div>
+              <div style="text-align:right;">Estado</div>
+            </div>
+            <div class="roadmap__row">
+              <div class="roadmap__name">Iniciativa A<small>Diseño y QA</small></div>
+              <div class="roadmap__track">
+                <div class="roadmap__bar roadmap__bar--green" style="--start:1;--span:2;">Diseño</div>
+                <div class="roadmap__bar" style="--start:3;--span:2;">Construcción</div>
+                <div class="roadmap__bar roadmap__bar--ghost" style="--start:5;--span:1;">QA</div>
+              </div>
+              <div style="text-align:right;"><span class="chip chip--green">Verde</span></div>
+            </div>
+            <div class="roadmap__row">
+              <div class="roadmap__name">Iniciativa B<small>Plataforma core</small></div>
+              <div class="roadmap__track">
+                <div class="roadmap__bar roadmap__bar--amber" style="--start:1;--span:1;">Análisis</div>
+                <div class="roadmap__bar" style="--start:2;--span:3;">Desarrollo</div>
+              </div>
+              <div style="text-align:right;"><span class="chip chip--amber">Ámbar</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MATRIZ DE RIESGOS ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Matriz de riesgos</h2>
+          <p>Matriz 3×3 probabilidad × impacto. Celdas con clases <code>--low/med/high</code>. Riesgos como píldoras.</p>
+          <code class="component__class">.risk-matrix · .risk-cell · .risk-pin</code>
+        </div>
+        <div class="demo">
+          <div class="risk-matrix" style="height: 320px;">
+            <div class="risk-matrix__corner">P / I</div>
+            <div class="risk-matrix__axis-x">Bajo</div>
+            <div class="risk-matrix__axis-x">Medio</div>
+            <div class="risk-matrix__axis-x">Alto</div>
+            <div class="risk-matrix__axis-y">Alta</div>
+            <div class="risk-cell risk-cell--med"><span class="risk-pin">A</span></div>
+            <div class="risk-cell risk-cell--high"><span class="risk-pin">B</span><span class="risk-pin">C</span></div>
+            <div class="risk-cell risk-cell--high"><span class="risk-pin">D</span></div>
+            <div class="risk-matrix__axis-y">Media</div>
+            <div class="risk-cell risk-cell--low"></div>
+            <div class="risk-cell risk-cell--med"><span class="risk-pin">E</span></div>
+            <div class="risk-cell risk-cell--high"><span class="risk-pin">F</span></div>
+            <div class="risk-matrix__axis-y">Baja</div>
+            <div class="risk-cell risk-cell--low"></div>
+            <div class="risk-cell risk-cell--low"></div>
+            <div class="risk-cell risk-cell--med"><span class="risk-pin">G</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHECKLIST ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Checklist</h2>
+          <p>Listado de criterios con caja de estado: <code>is-checked</code>, <code>is-warn</code>, <code>is-blocked</code>, vacía.</p>
+          <code class="component__class">.checklist · .checklist__item · .check-box</code>
+        </div>
+        <div class="demo">
+          <ul class="checklist" style="list-style:none;padding:0;margin:0;">
+            <li class="checklist__item"><div class="check-box is-checked"></div><div class="checklist__label"><strong>QA aprobado</strong><small>Reporte firmado el 12/05</small></div><span class="checklist__evidence">QA-2024-091</span></li>
+            <li class="checklist__item"><div class="check-box is-warn"></div><div class="checklist__label"><strong>Plan de rollback</strong><small>Pendiente prueba en pre-prod</small></div><span class="checklist__evidence">DOC-204</span></li>
+            <li class="checklist__item"><div class="check-box is-blocked"></div><div class="checklist__label"><strong>Soporte informado</strong><small>Runbook no entregado</small></div><span class="checklist__evidence">—</span></li>
+            <li class="checklist__item" style="border:0"><div class="check-box"></div><div class="checklist__label"><strong>Ventana confirmada</strong><small>Pendiente comité de cambios</small></div><span class="checklist__evidence">—</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DECISIÓN ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Bloque de decisión</h2>
+          <p>Para presentar una decisión al comité: contexto, opciones y recomendación lateral.</p>
+          <code class="component__class">.decision · .decision--card · .decision__side</code>
+        </div>
+        <div class="demo">
+          <article class="decision decision--card">
+            <div class="decision__body">
+              <h3 class="decision__title">Aprobar inversión en plataforma X</h3>
+              <p class="decision__context">Se requiere decisión sobre presupuesto y prioridad. Riesgo de no decidir: pérdida de ventana técnica.</p>
+              <div class="decision__options">
+                <span class="decision__option">A · Aprobar completo</span>
+                <span class="decision__option">B · Aprobar piloto</span>
+                <span class="decision__option">C · Postergar</span>
+              </div>
+            </div>
+            <div class="decision__side">
+              <div><span class="label">Recomendación</span><p class="reco">Opción B — Piloto</p></div>
+              <span class="chip chip--solid">Comité hoy</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLAN DE ACCIÓN ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Plan de acción</h2>
+          <p>Tabla con numeración secuencial: acción, responsable, fecha y resultado.</p>
+          <code class="component__class">.action-plan · .step-no</code>
+        </div>
+        <div class="demo">
+          <table class="action-plan exec-table--card">
+            <thead><tr><th>Acción</th><th>Responsable</th><th>Fecha</th><th>Resultado</th></tr></thead>
+            <tbody>
+              <tr><td><span class="step-no">1</span><span class="is-emph">Aislar componente afectado</span></td><td class="is-meta">SRE</td><td class="is-num">12/05 14:20</td><td>Servicio estabilizado</td></tr>
+              <tr><td><span class="step-no">2</span><span class="is-emph">Comunicar a usuarios</span></td><td class="is-meta">Soporte</td><td class="is-num">12/05 14:35</td><td>Email enviado</td></tr>
+              <tr><td><span class="step-no">3</span><span class="is-emph">Investigar causa raíz</span></td><td class="is-meta">Desarrollo</td><td class="is-num">12/05 15:10</td><td>Causa identificada</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ARQUITECTURA ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Diagrama de arquitectura</h2>
+          <p>Layers (capas) con nodos en grid. Variantes <code>--primary</code>, <code>--accent</code>, <code>--ghost</code>.</p>
+          <code class="component__class">.arch · .arch__layer · .arch-node · .arch__arrow</code>
+        </div>
+        <div class="demo" style="padding-left:140px;">
+          <div class="arch">
+            <div class="arch__layer">
+              <span class="arch__layer-label">Canal</span>
+              <div class="arch-node"><span class="arch-node__label">L1</span><span class="arch-node__name">Web / App</span><span class="arch-node__meta">Frontend</span></div>
+            </div>
+            <div class="arch__arrow"></div>
+            <div class="arch__layer" style="grid-auto-columns:1fr 1fr;">
+              <span class="arch__layer-label">API</span>
+              <div class="arch-node arch-node--accent"><span class="arch-node__label">L2</span><span class="arch-node__name">API Gateway</span><span class="arch-node__meta">Auth · throttling</span></div>
+              <div class="arch-node arch-node--primary"><span class="arch-node__label">L3</span><span class="arch-node__name">Servicio core</span><span class="arch-node__meta">Dominio</span></div>
+            </div>
+            <div class="arch__arrow"></div>
+            <div class="arch__layer">
+              <span class="arch__layer-label">Datos</span>
+              <div class="arch-node arch-node--ghost"><span class="arch-node__label">L4</span><span class="arch-node__name">Base de datos / Eventos</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRESS ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Barras de progreso</h2>
+          <p>Indicador de avance, alineado en línea con su porcentaje.</p>
+          <code class="component__class">.progress · .progress--green/amber/red · .progress-row</code>
+        </div>
+        <div class="demo" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="progress-row"><div class="progress progress--green"><div class="progress__fill" style="--p:85%"></div></div><span class="progress-row__val">85%</span></div>
+          <div class="progress-row"><div class="progress progress--amber"><div class="progress__fill" style="--p:48%"></div></div><span class="progress-row__val">48%</span></div>
+          <div class="progress-row"><div class="progress progress--red"><div class="progress__fill" style="--p:22%"></div></div><span class="progress-row__val">22%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MENSAJE EJECUTIVO ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Mensaje ejecutivo + callouts</h2>
+          <p>Mensaje central de cierre con bloque destacado. Callouts disponibles en variantes neutra, brand, accent, semáforos.</p>
+          <code class="component__class">.exec-message · .ph · .callout · .callout--brand/accent/green/amber/red</code>
+        </div>
+        <div class="demo">
+          <blockquote class="exec-message">
+            Durante el periodo <span class="ph">Q2-2026</span>, el estado general se mantiene en <span class="ph">Verde</span>.
+            Los principales focos para el siguiente periodo serán <span class="ph">Plataforma</span>, <span class="ph">Integraciones</span>
+            y <span class="ph">Operación</span>.
+          </blockquote>
+          <div class="grid grid-3" style="margin-top:16px;">
+            <div class="callout"><span class="callout__label">Foco 1</span><p class="callout__title">Plataforma</p></div>
+            <div class="callout callout--accent"><span class="callout__label">Foco 2</span><p class="callout__title">Integraciones</p></div>
+            <div class="callout callout--brand"><span class="callout__label">Foco 3</span><p class="callout__title">Operación</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PORTADA ===== -->
+    <section class="component">
+      <div class="component__head">
+        <div>
+          <h2>Portada</h2>
+          <p>Cubierta estándar: eyebrow, título grande, subtítulo y bloque de metadatos en cuatro columnas.</p>
+          <code class="component__class">.cover · .cover__title · .cover__meta</code>
+        </div>
+        <div class="demo" style="padding:0; overflow:hidden;">
+          <div style="transform: scale(0.5); transform-origin: top left; width: 200%;">
+            <section class="slide" style="margin:0;">
+              <header class="slide__header"><span class="brand-mark">Jefatura</span><span>Plantilla · 01 / 08</span></header>
+              <div class="slide__body slide__body--flush">
+                <div class="cover">
+                  <div class="cover__rule"></div>
+                  <div>
+                    <p class="cover__eyebrow">Plantilla · Ejecutivo</p>
+                    <h1 class="cover__title">Estado Ejecutivo<br/>de Aplicaciones</h1>
+                    <p class="cover__subtitle">Resumen, riesgos y decisiones requeridas para el comité.</p>
+                  </div>
+                  <dl class="cover__meta">
+                    <div><dt>Periodo</dt><dd>Q2-2026</dd></div>
+                    <div><dt>Responsable</dt><dd>Jefatura Apps</dd></div>
+                    <div><dt>Fecha</dt><dd>22/05/2026</dd></div>
+                    <div><dt>Estado</dt><dd><span class="chip chip--green">Verde</span></dd></div>
+                  </dl>
+                </div>
+              </div>
+              <footer class="slide__footer"><span>Documento interno</span><span>Pack v1.0</span></footer>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

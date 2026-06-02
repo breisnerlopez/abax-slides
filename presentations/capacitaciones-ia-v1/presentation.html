@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Plantilla 04 — Propuesta / Business Case</title>
+  <style>/* Plantilla 04 — Propuesta / Business Case */
+@import url("../../shared/slide-deck.css");
+@import url("../../shared/components.css");
+
+/* =========================================================
+   Slide deck — layout, navegación, impresión
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("./tokens.css");
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: oklch(0.93 0.005 250);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-size: var(--t-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Deck container ---------- */
+.deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 0 96px;
+}
+
+/* ---------- Slide canvas ---------- */
+.slide {
+  position: relative;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.slide__header,
+.slide__footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--slide-pad-x);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.slide__header { border-bottom: 1px solid var(--line); }
+.slide__footer { border-top: 1px solid var(--line); }
+
+.slide__header .brand-mark {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--ink);
+}
+.slide__header .brand-mark::before {
+  content: "";
+  width: 14px; height: 14px;
+  background: var(--brand);
+  display: inline-block;
+}
+
+.slide__body {
+  flex: 1 1 auto;
+  padding: 36px var(--slide-pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+}
+
+/* Body sin gaps cuando un componente full-bleed lo necesite */
+.slide__body--flush { padding: 0; gap: 0; }
+
+/* ---------- Slide titulares ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 8px;
+}
+.title {
+  font-size: var(--t-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+  margin: 0;
+}
+.subtitle {
+  font-size: var(--t-h3);
+  line-height: var(--lh-snug);
+  color: var(--ink-2);
+  font-weight: 400;
+  margin: 4px 0 0;
+}
+.section-title {
+  display: flex; align-items: baseline; gap: 14px;
+  margin: 0;
+}
+.section-title .section-title__num {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  letter-spacing: var(--tracking-meta);
+}
+.section-title .section-title__text {
+  font-size: var(--t-h2);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+.section-title .section-title__rule {
+  flex: 1; height: 1px; background: var(--line);
+}
+
+/* ---------- Deck navigator (oculto al imprimir) ---------- */
+.deck-nav {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-2);
+  z-index: 50;
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+}
+.deck-nav button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border-radius: 999px;
+}
+.deck-nav button:hover { background: oklch(1 0 0 / 0.1); }
+.deck-nav .deck-nav__count { padding: 0 8px; min-width: 60px; text-align: center; }
+.deck-nav .deck-nav__sep { width: 1px; height: 16px; background: oklch(1 0 0 / 0.2); }
+.deck-nav .deck-nav__mode {
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  padding: 0 10px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  height: 28px;
+}
+
+/* ---------- Modo "presentación" (un slide a la vez) ---------- */
+body.deck-mode-present {
+  background: oklch(0.12 0.005 250);
+  overflow: hidden;
+}
+body.deck-mode-present .deck { padding: 0; }
+body.deck-mode-present .slide { display: none; }
+body.deck-mode-present .slide.is-active {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  /* escalar para encajar en viewport */
+  transform-origin: center center;
+}
+
+/* ---------- Impresión / PDF ---------- */
+@page {
+  size: 13.333in 7.5in;
+  margin: 0;
+}
+@media print {
+  body { background: white; }
+  .deck { padding: 0; gap: 0; }
+  .deck-nav { display: none !important; }
+  .slide {
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+    width: 13.333in;
+    height: 7.5in;
+    transform: none !important;
+  }
+  .slide:last-child { page-break-after: auto; }
+}
+
+/* =========================================================
+   Componentes reutilizables
+   - Portada            .cover
+   - KPI cards          .kpi-grid / .kpi
+   - Tabla ejecutiva    .exec-table
+   - Semáforos          .dot / .chip
+   - Timeline           .timeline
+   - Roadmap            .roadmap
+   - Matriz de riesgos  .risk-matrix
+   - Checklist          .checklist
+   - Decisión           .decision
+   - Plan de acción     .action-plan
+   - Diagrama arq.      .arch
+   - Mensaje ejecutivo  .exec-message
+   ========================================================= */
+
+/* ---------- Layout helpers ---------- */
+.grid           { display: grid; gap: 16px; }
+.grid-2         { grid-template-columns: repeat(2, 1fr); }
+.grid-3         { grid-template-columns: repeat(3, 1fr); }
+.grid-4         { grid-template-columns: repeat(4, 1fr); }
+.grid-5         { grid-template-columns: repeat(5, 1fr); }
+.grid-6         { grid-template-columns: repeat(6, 1fr); }
+.col-span-2     { grid-column: span 2; }
+.col-span-3     { grid-column: span 3; }
+.row            { display: flex; gap: 16px; align-items: stretch; }
+.row--between   { justify-content: space-between; }
+.stack          { display: flex; flex-direction: column; gap: 12px; }
+.stack-tight    { display: flex; flex-direction: column; gap: 4px; }
+.spread         { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.fill           { flex: 1 1 0; min-width: 0; }
+.muted          { color: var(--ink-3); }
+.mono           { font-family: var(--font-mono); }
+
+/* =========================================================
+   Portada
+   ========================================================= */
+.cover {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
+  padding: 64px var(--slide-pad-x) 56px;
+  gap: 24px;
+  position: relative;
+}
+.cover__eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  font-size: var(--t-small);
+  color: var(--accent);
+}
+.cover__title {
+  font-size: var(--t-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+  margin: 12px 0 0;
+  max-width: 18ch;
+}
+.cover__subtitle {
+  font-size: var(--t-h2);
+  color: var(--ink-2);
+  font-weight: 400;
+  margin-top: 16px;
+  max-width: 60ch;
+}
+.cover__meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  align-self: end;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.cover__meta dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 6px;
+}
+.cover__meta dd {
+  font-size: var(--t-h3);
+  color: var(--ink);
+  margin: 0;
+  font-weight: 500;
+}
+.cover__rule {
+  position: absolute;
+  left: var(--slide-pad-x);
+  top: 64px;
+  width: 56px;
+  height: 4px;
+  background: var(--brand);
+}
+
+/* =========================================================
+   KPI cards
+   ========================================================= */
+.kpi-grid { display: grid; gap: 16px; }
+.kpi-grid.kpi-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.kpi-grid.kpi-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.kpi-grid.kpi-grid--5 { grid-template-columns: repeat(5, 1fr); }
+.kpi-grid.kpi-grid--6 { grid-template-columns: repeat(6, 1fr); }
+
+.kpi {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 18px 18px 16px;
+  display: flex; flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.kpi__label {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.kpi__value {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+.kpi__meta {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+.kpi--accent { background: var(--accent-soft); border-color: oklch(0.85 0.05 250); }
+.kpi--green  { background: var(--green-soft); border-color: oklch(0.85 0.07 150); }
+.kpi--amber  { background: var(--amber-soft); border-color: oklch(0.88 0.08 75); }
+.kpi--red    { background: var(--red-soft);   border-color: oklch(0.85 0.08 25); }
+
+/* Variante "primary" — KPI ejecutivo destacado */
+.kpi--primary {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-color: var(--brand);
+}
+.kpi--primary .kpi__label { color: oklch(0.99 0.005 250 / 0.7); }
+.kpi--primary .kpi__value { color: var(--brand-ink); font-size: 44px; }
+.kpi--primary .kpi__meta  { color: oklch(0.99 0.005 250 / 0.8); }
+
+/* =========================================================
+   Tabla ejecutiva
+   ========================================================= */
+.exec-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--t-body);
+}
+.exec-table thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-2);
+  background: var(--surface);
+  vertical-align: bottom;
+}
+.exec-table tbody td {
+  padding: 14px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--ink);
+}
+.exec-table tbody tr:last-child td { border-bottom: 0; }
+.exec-table tbody tr:hover { background: var(--surface-2); }
+.exec-table td.is-emph { font-weight: 500; color: var(--ink); }
+.exec-table td.is-num  { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.exec-table td.is-meta { color: var(--ink-3); }
+.exec-table .col-w-sm  { width: 14%; }
+.exec-table .col-w-md  { width: 22%; }
+.exec-table .col-w-lg  { width: 32%; }
+.exec-table--zebra tbody tr:nth-child(odd) { background: var(--surface-2); }
+.exec-table--card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.exec-table--card thead th { background: var(--surface-2); }
+
+/* =========================================================
+   Semáforos (estado)
+   ========================================================= */
+.dot {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 999px;
+  background: var(--grey);
+  vertical-align: middle;
+  margin-right: 8px;
+  box-shadow: 0 0 0 3px oklch(from var(--grey) l c h / 0.18);
+}
+.dot--green { background: var(--green); box-shadow: 0 0 0 3px oklch(from var(--green) l c h / 0.18); }
+.dot--amber { background: var(--amber); box-shadow: 0 0 0 3px oklch(from var(--amber) l c h / 0.20); }
+.dot--red   { background: var(--red);   box-shadow: 0 0 0 3px oklch(from var(--red)   l c h / 0.18); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--grey-soft);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.chip::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 999px;
+  background: var(--grey);
+}
+.chip--green { background: var(--green-soft); color: oklch(0.32 0.10 150); border-color: oklch(0.85 0.07 150); }
+.chip--green::before { background: var(--green); }
+.chip--amber { background: var(--amber-soft); color: oklch(0.40 0.10 75); border-color: oklch(0.88 0.08 75); }
+.chip--amber::before { background: var(--amber); }
+.chip--red   { background: var(--red-soft); color: oklch(0.40 0.15 25); border-color: oklch(0.85 0.08 25); }
+.chip--red::before   { background: var(--red); }
+.chip--neutral { background: var(--surface-3); color: var(--ink-2); }
+.chip--solid {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+.chip--solid::before { background: var(--surface); }
+
+/* Barra de progreso */
+.progress {
+  position: relative;
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 999px;
+  overflow: hidden;
+  min-width: 100px;
+}
+.progress__fill {
+  position: absolute; inset: 0;
+  width: var(--p, 0%);
+  background: var(--accent);
+  border-radius: 999px;
+}
+.progress--green .progress__fill { background: var(--green); }
+.progress--amber .progress__fill { background: var(--amber); }
+.progress--red   .progress__fill { background: var(--red); }
+
+.progress-row { display: flex; align-items: center; gap: 12px; }
+.progress-row .progress { flex: 1; }
+.progress-row .progress-row__val {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  min-width: 38px; text-align: right;
+}
+
+/* =========================================================
+   Timeline (horizontal y vertical)
+   ========================================================= */
+.timeline {
+  position: relative;
+  padding: 24px 0 8px;
+}
+.timeline--h {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+}
+.timeline--h::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: 16px; right: 16px;
+  height: 2px;
+  background: var(--line-2);
+}
+.timeline--h .timeline__step {
+  position: relative;
+  padding: 0 14px;
+  display: flex; flex-direction: column;
+  align-items: flex-start;
+}
+.timeline--h .timeline__node {
+  width: 14px; height: 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  margin-bottom: 14px;
+  margin-top: 22px;
+  position: relative;
+  z-index: 1;
+}
+.timeline--h .timeline__step.is-done   .timeline__node { background: var(--ink); }
+.timeline--h .timeline__step.is-active .timeline__node {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.timeline__date {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.timeline__title { font-size: var(--t-body); font-weight: 500; margin: 4px 0; }
+.timeline__desc  { font-size: var(--t-small); color: var(--ink-2); }
+
+/* Timeline vertical */
+.timeline--v { padding-left: 18px; }
+.timeline--v .timeline__step {
+  position: relative;
+  padding: 0 0 18px 24px;
+  border-left: 2px solid var(--line-2);
+}
+.timeline--v .timeline__step:last-child { border-left-color: transparent; padding-bottom: 0; }
+.timeline--v .timeline__node {
+  position: absolute;
+  left: -8px; top: 0;
+  width: 14px; height: 14px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+.timeline--v .timeline__step.is-done .timeline__node { background: var(--ink); }
+
+/* =========================================================
+   Roadmap (Gantt simple)
+   ========================================================= */
+.roadmap {
+  width: 100%;
+  font-size: var(--t-small);
+}
+.roadmap__head,
+.roadmap__row {
+  display: grid;
+  grid-template-columns: 220px 1fr 110px;
+  align-items: center;
+  gap: 16px;
+}
+.roadmap__head {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.roadmap__row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.roadmap__row:last-child { border-bottom: 0; }
+.roadmap__name { font-weight: 500; color: var(--ink); font-size: var(--t-body); }
+.roadmap__name small { display: block; color: var(--ink-3); font-weight: 400; font-size: var(--t-small); margin-top: 2px; }
+
+.roadmap__track {
+  position: relative;
+  height: 28px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), 1fr);
+}
+.roadmap__track::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / var(--cols, 6)) 100%;
+  opacity: 0.8;
+}
+.roadmap__bar {
+  align-self: center;
+  height: 18px;
+  grid-column: var(--start) / span var(--span);
+  background: var(--accent);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  color: white;
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.roadmap__bar--green { background: var(--green); }
+.roadmap__bar--amber { background: var(--amber); color: oklch(0.20 0.05 75); }
+.roadmap__bar--red   { background: var(--red); }
+.roadmap__bar--ghost { background: oklch(0.92 0.005 250); color: var(--ink-2); }
+
+/* =========================================================
+   Matriz de riesgos 3x3
+   ========================================================= */
+.risk-matrix {
+  display: grid;
+  grid-template-columns: 90px repeat(3, 1fr);
+  grid-template-rows: 30px repeat(3, 1fr);
+  gap: 4px;
+  background: var(--surface);
+  width: 100%;
+  height: 100%;
+}
+.risk-matrix__corner {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex; align-items: center; justify-content: center;
+}
+.risk-matrix__axis-x,
+.risk-matrix__axis-y {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-2);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 500;
+}
+.risk-matrix__axis-y { writing-mode: vertical-rl; transform: rotate(180deg); padding: 4px; }
+
+.risk-cell {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  position: relative;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+}
+.risk-cell--low    { background: var(--green-soft); border-color: oklch(0.85 0.07 150); }
+.risk-cell--med    { background: var(--amber-soft); border-color: oklch(0.88 0.08 75); }
+.risk-cell--high   { background: var(--red-soft);   border-color: oklch(0.85 0.08 25); }
+
+.risk-cell__label {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.risk-pin {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--t-small);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.risk-pin::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+/* =========================================================
+   Checklist
+   ========================================================= */
+.checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  border-top: 1px solid var(--line);
+}
+.checklist--single { grid-template-columns: 1fr; }
+.checklist__item {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--t-body);
+}
+.check-box {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--r-1);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.check-box.is-checked { background: var(--green); border-color: var(--green); }
+.check-box.is-checked::after { content: "✓"; }
+.check-box.is-warn    { background: var(--amber); border-color: var(--amber); }
+.check-box.is-warn::after    { content: "!"; }
+.check-box.is-blocked { background: var(--red); border-color: var(--red); }
+.check-box.is-blocked::after { content: "×"; }
+
+.checklist__label small {
+  display: block;
+  color: var(--ink-3);
+  margin-top: 2px;
+  font-size: var(--t-small);
+}
+.checklist__evidence {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Decisión requerida
+   ========================================================= */
+.decision {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.decision--card {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0;
+  padding: 0;
+}
+.decision__body { padding: 20px 22px; }
+.decision__side {
+  background: var(--brand);
+  color: var(--brand-ink);
+  padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 8px;
+  justify-content: space-between;
+}
+.decision__side .label {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: oklch(0.99 0.005 250 / 0.7);
+}
+.decision__side .reco {
+  font-size: var(--t-h3);
+  font-weight: 500;
+}
+.decision__title {
+  font-size: var(--t-h3);
+  font-weight: 600;
+  margin: 0;
+}
+.decision__context {
+  color: var(--ink-2);
+  font-size: var(--t-body);
+}
+.decision__options {
+  display: flex; flex-wrap: wrap;
+  gap: 8px;
+}
+.decision__option {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: var(--r-1);
+}
+
+/* =========================================================
+   Plan de acción
+   ========================================================= */
+.action-plan {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.action-plan th, .action-plan td {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: var(--t-body);
+}
+.action-plan thead th {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line-2);
+}
+.action-plan tbody td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.action-plan tbody td .step-no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px;
+  background: var(--ink); color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  border-radius: 999px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* =========================================================
+   Diagrama de arquitectura (bloques + flujos)
+   ========================================================= */
+.arch {
+  display: grid;
+  gap: 24px;
+  font-size: var(--t-small);
+}
+.arch__layer {
+  display: grid;
+  gap: 12px;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+.arch-node {
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-2);
+  padding: 14px 14px 12px;
+  display: flex; flex-direction: column; gap: 6px;
+  position: relative;
+}
+.arch-node__label {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.arch-node__name {
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+.arch-node__meta {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+.arch-node--primary {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-color: var(--brand);
+}
+.arch-node--primary .arch-node__name { color: var(--brand-ink); }
+.arch-node--primary .arch-node__label,
+.arch-node--primary .arch-node__meta { color: color-mix(in oklab, var(--brand-ink) 78%, transparent); }
+.arch-node--accent { background: var(--accent-soft); border-color: color-mix(in oklab, var(--accent) 35%, var(--line-2)); }
+.arch-node--ghost  { background: var(--surface); border-style: dashed; }
+
+.arch__layer-label {
+  position: absolute;
+  left: -8px; top: 16px;
+  transform: translateX(-100%);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.arch__layer { position: relative; padding-left: 110px; }
+
+.arch__arrow {
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+}
+.arch__arrow::after { content: "↓"; font-size: 18px; color: var(--ink-2); }
+
+/* Variante compacta — para slides con muchas capas o que comparten espacio */
+.arch--compact { gap: 12px; }
+.arch--compact .arch-node { padding: 10px 12px 9px; gap: 4px; }
+.arch--compact .arch-node__name { font-size: 13px; }
+.arch--compact .arch-node__meta { font-size: var(--t-micro); }
+.arch--compact .arch__arrow { height: 14px; }
+.arch--compact .arch__arrow::after { font-size: 14px; }
+.arch--compact .arch__layer-label { top: 12px; }
+
+/* =========================================================
+   Mensaje ejecutivo (cierre)
+   ========================================================= */
+.exec-message {
+  background: var(--surface-2);
+  border-left: 4px solid var(--brand);
+  padding: 28px 32px;
+  font-size: var(--t-h2);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+  font-weight: 400;
+  max-width: 90ch;
+}
+.exec-message strong, .exec-message .ph {
+  font-weight: 600;
+}
+.ph {
+  background: var(--surface-3);
+  padding: 0 4px;
+  border-radius: 2px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* =========================================================
+   Bloque genérico (callout, sidebar info)
+   ========================================================= */
+.callout {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.callout__label {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.callout__title {
+  font-size: var(--t-h3);
+  font-weight: 600;
+}
+.callout--brand { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.callout--brand .callout__label { color: oklch(0.99 0.005 250 / 0.7); }
+.callout--accent { background: var(--accent-soft); border-color: oklch(0.85 0.05 250); }
+.callout--green  { background: var(--green-soft);  border-color: oklch(0.85 0.07 150); }
+.callout--amber  { background: var(--amber-soft);  border-color: oklch(0.88 0.08 75); }
+.callout--red    { background: var(--red-soft);    border-color: oklch(0.85 0.08 25); }
+
+/* Bloques fact small */
+.fact-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.fact {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+  align-items: start;
+}
+.fact__k {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-top: 2px;
+}
+.fact__v { color: var(--ink); font-size: var(--t-body); }
+
+/* Pill button for "express" tag etc */
+.tag {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 4px 10px;
+}
+.tag--ghost {
+  background: transparent;
+  color: var(--ink-3);
+  border: 1px solid var(--line-2);
+}
+
+/* Section divider header (uso en slides 2-col) */
+.panel {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.panel > .panel__head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.panel__title {
+  font-size: var(--t-h3);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* =========================================================
+   Design tokens — Pack de plantillas ejecutivas
+   Editar aquí para cambiar la apariencia de TODAS las plantillas
+   ========================================================= */
+
+:root {
+  /* ---------- Tipografía ---------- */
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: "IBM Plex Mono", "Menlo", "Courier New", monospace;
+
+  /* ---------- Lienzo del slide (16:9) ---------- */
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --slide-pad-x: 64px;
+  --slide-pad-y: 48px;
+
+  /* ---------- Color: tinta y superficies ---------- */
+  --ink:        oklch(0.18 0.015 250);   /* texto principal */
+  --ink-2:      oklch(0.32 0.015 250);   /* texto secundario */
+  --ink-3:      oklch(0.50 0.010 250);   /* etiquetas / meta */
+  --ink-4:      oklch(0.68 0.008 250);   /* texto deshabilitado */
+  --line:       oklch(0.91 0.005 250);   /* divisiones suaves */
+  --line-2:     oklch(0.84 0.008 250);   /* bordes fuertes */
+  --surface:    oklch(0.995 0.002 250);  /* fondo del slide */
+  --surface-2:  oklch(0.975 0.004 250);  /* fondo de tarjetas */
+  --surface-3:  oklch(0.945 0.006 250);  /* fondo de filas / chips */
+
+  /* ---------- Color: marca + acento ---------- */
+  --brand:      oklch(0.28 0.05 255);    /* navy ejecutivo */
+  --brand-ink:  oklch(0.99 0.002 250);   /* tinta sobre brand */
+  --accent:     oklch(0.55 0.13 250);    /* azul acción */
+  --accent-soft:oklch(0.95 0.03 250);
+
+  /* ---------- Semáforos ---------- */
+  --green:        oklch(0.60 0.14 150);
+  --green-soft:   oklch(0.95 0.04 150);
+  --amber:        oklch(0.74 0.16 75);
+  --amber-soft:   oklch(0.96 0.05 75);
+  --red:          oklch(0.56 0.20 25);
+  --red-soft:     oklch(0.95 0.04 25);
+  --grey:         oklch(0.65 0.008 250);
+  --grey-soft:    oklch(0.94 0.005 250);
+
+  /* ---------- Radios y sombras ---------- */
+  --r-1: 3px;
+  --r-2: 6px;
+  --r-3: 10px;
+  --shadow-1: 0 1px 2px oklch(0.18 0.015 250 / 0.06),
+              0 2px 6px oklch(0.18 0.015 250 / 0.04);
+  --shadow-2: 0 2px 6px oklch(0.18 0.015 250 / 0.08),
+              0 8px 24px oklch(0.18 0.015 250 / 0.06);
+
+  /* ---------- Escala tipográfica ---------- */
+  --t-display: 60px;
+  --t-h1:      36px;
+  --t-h2:      24px;
+  --t-h3:      18px;
+  --t-body:    14px;
+  --t-small:   12px;
+  --t-micro:   10.5px;
+
+  --lh-tight:  1.15;
+  --lh-snug:   1.3;
+  --lh-normal: 1.5;
+
+  /* ---------- Letter-spacing ---------- */
+  --tracking-tight: -0.015em;
+  --tracking-meta:  0.12em;
+}
+
+/* =========================================================
+   Temas de color — 3 variantes para alternar entre presentaciones
+   Aplicar añadiendo la clase al <body> (o a <main class="deck">):
+     <body class="theme-navy">       ← default (no hace falta)
+     <body class="theme-graphite">
+     <body class="theme-bronze">
+   Cada plantilla cae al tema "navy" si no se indica nada.
+   ========================================================= */
+
+/* Tema A · Navy (default) — ya está definido en :root, no hace falta override */
+.theme-navy {
+  --brand:       oklch(0.28 0.05 255);
+  --brand-ink:   oklch(0.99 0.002 250);
+  --accent:      oklch(0.55 0.13 250);
+  --accent-soft: oklch(0.95 0.03 250);
+}
+
+/* Tema B · Graphite — carbón neutro + acento teal */
+.theme-graphite {
+  --brand:       oklch(0.26 0.012 240);
+  --brand-ink:   oklch(0.99 0.002 240);
+  --accent:      oklch(0.52 0.085 200);
+  --accent-soft: oklch(0.95 0.025 200);
+}
+
+/* Tema C · Bronze — marrón cálido + acento ámbar tostado */
+.theme-bronze {
+  --brand:       oklch(0.32 0.045 55);
+  --brand-ink:   oklch(0.99 0.002 60);
+  --accent:      oklch(0.56 0.13 55);
+  --accent-soft: oklch(0.95 0.035 65);
+}
+</style>
+</head>
+<body class="theme-graphite">
+  <main class="deck">
+
+    <!-- ===== SLIDE 1 — PORTADA ===== -->
+    <section class="slide" data-screen-label="01 Portada">
+      <header class="slide__header"><span class="brand-mark">Integraciones</span><span>Propuesta · 01 / 10</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Plantilla 04 · Propuesta / Business Case</p>
+            <h1 class="cover__title">Capacitaciones en IA</h1>
+            <p class="cover__subtitle">Expandir el uso efectivo de la IA en más equipos</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Iniciativa</dt><dd>Plan de capacitación en IA</dd></div>
+            <div><dt>Responsable</dt><dd>Integraciones</dd></div>
+            <div><dt>Fecha</dt><dd>26/05/2026</dd></div>
+            <div><dt>Sponsor</dt><dd>Integraciones</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Confidencial — Uso interno</span><span>Pack de plantillas ejecutivas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 2 — PROBLEMA ACTUAL ===== -->
+    <section class="slide" data-screen-label="02 Problema actual">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span>02 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">02 · Problema actual</p><h2 class="title">Problema actual</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Problema</th><th>Evidencia</th><th>Impacto</th><th class="col-w-sm">Frecuencia</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">No existe un flujo estandarizado de capacitación para adoptar IA</td><td>Solo el equipo POS ha desplegado agentes en producción; el resto de squads aún no tienen acceso ni training formal</td><td>Pérdida de eficiencia en tareas repetitivas que podrían automatizarse</td><td><span class="chip chip--red">Alta</span></td></tr>
+            <tr><td class="is-emph">El conocimiento práctico está concentrado en muy pocas personas</td><td>Solo el equipo POS ha desplegado agentes en producción; el resto de squads aún no tienen acceso ni training formal</td><td>Pérdida de eficiencia en tareas repetitivas que podrían automatizarse</td><td><span class="chip chip--amber">Media</span></td></tr>
+            <tr><td class="is-emph">Acceso limitado a herramientas — no todos los equipos cuentan con licencias activas</td><td>Solo el equipo POS ha desplegado agentes en producción; el resto de squads aún no tienen acceso ni training formal</td><td>Pérdida de eficiencia en tareas repetitivas que podrían automatizarse</td><td><span class="chip chip--amber">Media</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--red">
+          <span class="callout__label">Síntesis del problema</span>
+          <p class="callout__title">El uso de IA en la organización está concentrado en pocas personas y sin un proceso formal de capacitación, lo que limita su impacto en la operación diaria.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Plan interno POS · 26/05/2026</span><span>02 — Problema actual</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 3 — IMPACTO EN NEGOCIO ===== -->
+    <section class="slide" data-screen-label="03 Impacto en negocio">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span>03 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">03 · Impacto en negocio</p><h2 class="title">Impacto en negocio</h2></div>
+
+        <div class="kpi-grid kpi-grid--3">
+          <div class="kpi kpi--red"><span class="kpi__label">Operación</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Avance más lento en calidad, tiempo y forma de los entregables</span><span class="kpi__meta">% de squads con al menos 1 agente productivo</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Usuario</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Tiempos de atención largos y calidad variable para usuarios internos y externos</span><span class="kpi__meta">% de squads con al menos 1 agente productivo</span></div>
+          <div class="kpi kpi--amber"><span class="kpi__label">Soporte</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Sobrecarga en equipos por trabajo manual evitable</span><span class="kpi__meta">% de squads con al menos 1 agente productivo</span></div>
+          <div class="kpi"><span class="kpi__label">Tecnología</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Falta de estandarización en agentes y prompts críticos</span><span class="kpi__meta">% de squads con al menos 1 agente productivo</span></div>
+          <div class="kpi kpi--red"><span class="kpi__label">Riesgo</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Riesgo de rezago competitivo y falta de control sobre el uso de IA en producción</span><span class="kpi__meta">% de squads con al menos 1 agente productivo</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Costo / esfuerzo</span><span class="kpi__value" style="font-size:18px;line-height:1.3">Alto — pendiente de cuantificación formal</span><span class="kpi__meta">por periodo</span></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout__label">Lectura</span>
+          <p class="callout__title">El impacto se concentra en <span class="ph">Costo</span> y <span class="ph">Tiempo a valor</span>, con un costo recurrente estimado de <span class="ph">Bajo</span>.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Plan interno POS · 26/05/2026</span><span>03 — Impacto en negocio</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 4 — OBJETIVO ===== -->
+    <section class="slide" data-screen-label="04 Objetivo de la propuesta">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span>04 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">04 · Objetivo de la propuesta</p><h2 class="title">Objetivo de la propuesta</h2></div>
+
+        <blockquote class="exec-message">
+          Implementar <span class="ph">Plan de capacitación interno en 3 etapas</span> para resolver <span class="ph">Adopción dispersa y limitada de herramientas de IA</span>,
+          reduciendo <span class="ph">Capacidad operativa subóptima vs. potencial real</span> y habilitando <span class="ph">Equipos autónomos en el uso productivo de IA con métricas claras de adopción</span>.
+        </blockquote>
+
+        <div class="grid grid-3" style="margin-top:auto;">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Objetivo específico 1</h3><span class="chip">SMART</span></div>
+            <p class="muted" style="font-size:var(--t-body);margin:0">Capacitar al 80% de los squads de Integraciones en uso práctico de IA antes del 31/12/2026</p>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Objetivo específico 2</h3><span class="chip">SMART</span></div>
+            <p class="muted" style="font-size:var(--t-body);margin:0">Desplegar al menos 1 agente productivo por squad para el cierre de Q4 2026</p>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Objetivo específico 3</h3><span class="chip">SMART</span></div>
+            <p class="muted" style="font-size:var(--t-body);margin:0">Reducir 40% el tiempo dedicado a tareas repetitivas medibles en los squads capacitados</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Plan interno POS · 26/05/2026</span><span>04 — Objetivo</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 5 — SOLUCIÓN PROPUESTA ===== -->
+    <section class="slide" data-screen-label="05 Solución propuesta">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span>05 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">05 · Solución propuesta</p><h2 class="title">Solución propuesta</h2></div>
+
+        <div class="fact-list" style="grid-template-columns:1fr 1fr;">
+          <div class="fact"><span class="fact__k">Qué se propone</span><span class="fact__v">Programa estructurado de workshops semanales, mentorías 1:1 con embajadores del equipo POS y un repositorio compartido de agentes y prompts validados.</span></div>
+          <div class="fact"><span class="fact__k">Alcance inicial</span><span class="fact__v">Piloto con 2 squads piloto (POS + Integraciones core)</span></div>
+          <div class="fact"><span class="fact__k">Fuera de alcance</span><span class="fact__v">Adquisición de herramientas externas o licencias adicionales</span></div>
+          <div class="fact"><span class="fact__k">Áreas involucradas</span><span class="fact__v">Squads de Integraciones, POS, Operaciones</span></div>
+          <div class="fact"><span class="fact__k">Dependencias</span><span class="fact__v">Acceso a licencias de IA para todos los squads, disponibilidad de embajadores del equipo POS</span></div>
+          <div class="fact"><span class="fact__k">Horizonte</span><span class="fact__v">6 meses</span></div>
+        </div>
+
+        <div class="callout callout--accent" style="margin-top:auto;">
+          <span class="callout__label">Pieza central</span>
+          <p class="callout__title">Embajadores internos del equipo POS replican prácticas validadas, soportados por un repositorio versionado de agentes con métricas de uso por squad.</p>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Plan interno POS · 26/05/2026</span><span>05 — Solución propuesta</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 6 — OPCIONES EVALUADAS ===== -->
+    <section class="slide" data-screen-label="06 Opciones evaluadas">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span>06 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">06 · Opciones evaluadas</p><h2 class="title">Opciones evaluadas</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead>
+            <tr>
+              <th class="col-w-md">Opción</th>
+              <th>Ventaja</th>
+              <th>Desventaja</th>
+              <th class="col-w-sm">Costo</th>
+              <th class="col-w-sm">Tiempo</th>
+              <th class="col-w-sm">Recomendación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-emph">A · Mantener situación actual</td>
+              <td>Capitaliza conocimiento validado · costo bajo · rápido inicio</td>
+              <td>Requiere disciplina de los embajadores para sostener el ritmo</td>
+              <td class="is-num">Bajo</td>
+              <td class="is-num">—</td>
+              <td><span class="chip chip--red">No recomendado</span></td>
+            </tr>
+            <tr>
+              <td class="is-emph">B · Solución parcial</td>
+              <td>Capitaliza conocimiento validado · costo bajo · rápido inicio</td>
+              <td>Requiere disciplina de los embajadores para sostener el ritmo</td>
+              <td class="is-num">Bajo</td>
+              <td class="is-num">6 meses</td>
+              <td><span class="chip chip--amber">Evaluar</span></td>
+            </tr>
+            <tr style="background:var(--accent-soft);">
+              <td class="is-emph">C · Solución propuesta</td>
+              <td>Capitaliza conocimiento validado · costo bajo · rápido inicio</td>
+              <td>Requiere disciplina de los embajadores para sostener el ritmo</td>
+              <td class="is-num">Medio</td>
+              <td class="is-num">6 meses</td>
+              <td><span class="chip chip--green">Recomendado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Plan interno POS · 26/05/2026</span><span>06 — Opciones evaluadas</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 7 — BENEFICIOS ESPERADOS ===== -->
+    <section class="slide" data-screen-label="07 Beneficios esperados">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span>07 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">07 · Beneficios esperados</p><h2 class="title">Beneficios esperados</h2></div>
+
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 1</span><span class="kpi__value" style="font-size:24px;">% squads activos en IA</span><span class="kpi__meta">80% squads capacitados</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 2</span><span class="kpi__value" style="font-size:24px;">% squads activos en IA</span><span class="kpi__meta">80% squads capacitados</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 3</span><span class="kpi__value" style="font-size:24px;">% squads activos en IA</span><span class="kpi__meta">80% squads capacitados</span></div>
+          <div class="kpi kpi--green"><span class="kpi__label">Beneficio 4</span><span class="kpi__value" style="font-size:24px;">% squads activos en IA</span><span class="kpi__meta">80% squads capacitados</span></div>
+        </div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Beneficio</th><th>Indicador</th><th>Meta esperada</th><th class="col-w-sm">Horizonte</th><th>Cómo se mide</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Aumento de productividad operativa</td><td>% squads activos en IA</td><td>80%</td><td class="is-num">6 meses</td><td>Encuesta trimestral + métricas de uso</td></tr>
+            <tr><td class="is-emph">Reducción de tiempos en tareas repetitivas</td><td>% squads activos en IA</td><td>80%</td><td class="is-num">6 meses</td><td>Encuesta trimestral + métricas de uso</td></tr>
+            <tr><td class="is-emph">Mayor calidad y consistencia por validación automatizada</td><td>% squads activos en IA</td><td>80%</td><td class="is-num">6 meses</td><td>Encuesta trimestral + métricas de uso</td></tr>
+            <tr><td class="is-emph">Escalamiento sin crecer en headcount</td><td>% squads activos en IA</td><td>80%</td><td class="is-num">6 meses</td><td>Encuesta trimestral + métricas de uso</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Plan interno POS · 26/05/2026</span><span>07 — Beneficios esperados</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 8 — PLAN DE IMPLEMENTACIÓN ===== -->
+    <section class="slide" data-screen-label="08 Plan de implementación">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span>08 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">08 · Plan de implementación</p><h2 class="title">Plan de implementación</h2></div>
+
+        <div class="timeline timeline--h">
+          <div class="timeline__step is-active">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 1</span>
+            <p class="timeline__title">Definir currículo, identificar embajadores, mapear casos de uso por squad</p>
+            <span class="timeline__desc">6 meses · Ian Villacorta</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 2</span>
+            <p class="timeline__title">Producción de material, configuración del repositorio de agentes, onboarding de embajadores</p>
+            <span class="timeline__desc">6 meses · Ian Villacorta</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 3</span>
+            <p class="timeline__title">Validación de currículo con squads piloto antes de rollout amplio</p>
+            <span class="timeline__desc">6 meses · Ian Villacorta</span>
+          </div>
+          <div class="timeline__step">
+            <div class="timeline__node"></div>
+            <span class="timeline__date">Fase 4</span>
+            <p class="timeline__title">Rollout a squads restantes y handover de embajadores</p>
+            <span class="timeline__desc">6 meses · Ian Villacorta</span>
+          </div>
+        </div>
+
+        <table class="action-plan exec-table--card" style="flex:1;">
+          <thead><tr><th>Fase</th><th>Actividades clave</th><th class="col-w-sm">Duración</th><th class="col-w-md">Responsable</th><th>Entregable</th></tr></thead>
+          <tbody>
+            <tr><td><span class="step-no">1</span><span class="is-emph">Análisis / diseño</span></td><td>Talleres, mentorías, documentación, validación con casos reales</td><td class="is-num">6 sem</td><td class="is-meta">Ian Villacorta</td><td>Currículo + repositorio + métricas de adopción por squad</td></tr>
+            <tr><td><span class="step-no">2</span><span class="is-emph">Construcción</span></td><td>Talleres, mentorías, documentación, validación con casos reales</td><td class="is-num">6 sem</td><td class="is-meta">Ian Villacorta</td><td>Currículo + repositorio + métricas de adopción por squad</td></tr>
+            <tr><td><span class="step-no">3</span><span class="is-emph">Piloto</span></td><td>Talleres, mentorías, documentación, validación con casos reales</td><td class="is-num">6 sem</td><td class="is-meta">Ian Villacorta</td><td>Currículo + repositorio + métricas de adopción por squad</td></tr>
+            <tr><td><span class="step-no">4</span><span class="is-emph">Despliegue</span></td><td>Talleres, mentorías, documentación, validación con casos reales</td><td class="is-num">6 sem</td><td class="is-meta">Ian Villacorta</td><td>Currículo + repositorio + métricas de adopción por squad</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Plan interno POS · 26/05/2026</span><span>08 — Plan de implementación</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 9 — RIESGOS DE LA PROPUESTA ===== -->
+    <section class="slide" data-screen-label="09 Riesgos de la propuesta">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span>09 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">09 · Riesgos</p><h2 class="title">Riesgos</h2></div>
+
+        <table class="exec-table exec-table--card" style="flex:1;">
+          <thead><tr><th class="col-w-md">Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Mitigación</th><th class="col-w-sm">Responsable</th></tr></thead>
+          <tbody>
+            <tr><td class="is-emph">Baja participación de squads en talleres</td><td><span class="chip chip--amber">Media</span></td><td>Alto</td><td>Respaldo gerencial + métricas semanales + pareo de embajadores secundarios</td><td class="is-meta">Ian Villacorta</td></tr>
+            <tr><td class="is-emph">Conocimiento concentrado se pierde si embajadores cambian de equipo</td><td><span class="chip chip--red">Alta</span></td><td>Alto</td><td>Respaldo gerencial + métricas semanales + pareo de embajadores secundarios</td><td class="is-meta">Ian Villacorta</td></tr>
+            <tr><td class="is-emph">Calidad inconsistente de prompts/agentes desplegados</td><td><span class="chip chip--green">Baja</span></td><td>Alto</td><td>Respaldo gerencial + métricas semanales + pareo de embajadores secundarios</td><td class="is-meta">Ian Villacorta</td></tr>
+            <tr><td class="is-emph">Acceso a herramientas no se aprovisiona a tiempo</td><td><span class="chip chip--amber">Media</span></td><td>Alto</td><td>Respaldo gerencial + métricas semanales + pareo de embajadores secundarios</td><td class="is-meta">Ian Villacorta</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide__footer"><span>Plan interno POS · 26/05/2026</span><span>09 — Riesgos</span></footer>
+    </section>
+
+    <!-- ===== SLIDE 10 — DECISIÓN REQUERIDA ===== -->
+    <section class="slide" data-screen-label="10 Decisión requerida">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span>10 / 10</span></header>
+      <div class="slide__body">
+        <div class="stack-tight"><p class="eyebrow">10 · Decisión requerida</p><h2 class="title">Decisión requerida</h2></div>
+
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Aprobar la iniciativa Plan de capacitación en IA</h3>
+            <p class="decision__context">Se solicita aprobación para iniciar la propuesta descrita, con el alcance, plan y riesgos presentados.</p>
+            <div class="fact-list" style="grid-template-columns: 1fr 1fr;">
+              <div class="fact"><span class="fact__k">Prioridad</span><span class="fact__v">Alta — habilitador transversal de productividad</span></div>
+              <div class="fact"><span class="fact__k">Recursos</span><span class="fact__v">Equipo interno · embajadores POS</span></div>
+              <div class="fact"><span class="fact__k">Fecha de inicio</span><span class="fact__v">26/05/2026</span></div>
+              <div class="fact"><span class="fact__k">Sponsor</span><span class="fact__v">Integraciones</span></div>
+              <div class="fact"><span class="fact__k">Inversión</span><span class="fact__v">Bajo (interno, sin proveedor externo)</span></div>
+              <div class="fact"><span class="fact__k">Retorno</span><span class="fact__v">ROI esperado en 6 meses</span></div>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div>
+              <span class="label">Recomendación</span>
+              <p class="reco">Aprobar Opción C — Plan de capacitación interno en 3 etapas</p>
+              <p style="font-size:var(--t-small);margin-top:8px;color:oklch(0.99 0.005 250 / 0.8)">Siguiente paso: Aprobar inicio inmediato y asignar 2 squads piloto para junio 2026</p>
+            </div>
+            <span class="chip chip--solid">Requiere aprobación</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Plan interno POS · 26/05/2026</span><span>Fin de la versión completa</span></footer>
+    </section>
+
+    <!-- ===== EXPRESS ===== -->
+    <section class="slide" data-screen-label="11 Express · Portada">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span class="tag">Express</span></header>
+      <div class="slide__body slide__body--flush">
+        <div class="cover">
+          <div class="cover__rule"></div>
+          <div>
+            <p class="cover__eyebrow">Versión express · 3 slides</p>
+            <h1 class="cover__title">Capacitaciones en IA</h1>
+            <p class="cover__subtitle">Expandir el uso efectivo de la IA en más equipos</p>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>Iniciativa</dt><dd>Capacitaciones en IA</dd></div>
+            <div><dt>Responsable</dt><dd>Integraciones</dd></div>
+            <div><dt>Sponsor</dt><dd>Ian Villacorta — Gerente de Integraciones</dd></div>
+            <div><dt>Inversión</dt><dd>Bajo (interno, sin proveedor externo)</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 1 / 3</span><span>Plan interno POS</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="12 Express · Problema y solución">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Síntesis de la propuesta</h2>
+        <div class="grid grid-3" style="flex:1;">
+          <div class="callout callout--red">
+            <span class="callout__label">Problema</span>
+            <p class="callout__title">Escasa adopción de IA en el día a día de los equipos</p>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Impacto: Limitado</p>
+          </div>
+          <div class="callout callout--accent">
+            <span class="callout__label">Solución</span>
+            <p class="callout__title">Plan interno de capacitación en IA basado en el modelo validado por el equipo POS</p>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">Horizonte: 6 meses</p>
+          </div>
+          <div class="callout callout--green">
+            <span class="callout__label">Beneficios</span>
+            <p class="callout__title">Multiplicar la capacidad operativa sin crecer en headcount, mediante el uso disciplinado de IA</p>
+            <p class="muted" style="margin:0;font-size:var(--t-small)">80% squads activos en Q4 2026</p>
+          </div>
+        </div>
+        <div class="kpi-grid kpi-grid--4">
+          <div class="kpi"><span class="kpi__label">Beneficio 1</span><span class="kpi__value" style="font-size:22px">80%</span></div>
+          <div class="kpi"><span class="kpi__label">Beneficio 2</span><span class="kpi__value" style="font-size:22px">80%</span></div>
+          <div class="kpi"><span class="kpi__label">Beneficio 3</span><span class="kpi__value" style="font-size:22px">80%</span></div>
+          <div class="kpi kpi--primary"><span class="kpi__label">Inversión</span><span class="kpi__value" style="font-size:22px">Bajo</span></div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 2 / 3</span><span>Plan interno POS</span></footer>
+    </section>
+
+    <section class="slide" data-screen-label="13 Express · Decisión">
+      <header class="slide__header"><span class="brand-mark">Capacitaciones en IA · Plan interno POS</span><span class="tag">Express</span></header>
+      <div class="slide__body">
+        <h2 class="title">Decisión requerida</h2>
+        <article class="decision decision--card" style="flex:1;">
+          <div class="decision__body">
+            <h3 class="decision__title">Aprobar Plan interno POS</h3>
+            <p class="decision__context">Inicio el 26/05/2026 · Sponsor Ian Villacorta — Gerente de Integraciones · Recursos POS + Integraciones.</p>
+            <div class="decision__options">
+              <span class="decision__option">A · Aprobar</span>
+              <span class="decision__option">B · Aprobar piloto</span>
+              <span class="decision__option">C · Postergar</span>
+            </div>
+          </div>
+          <div class="decision__side">
+            <div><span class="label">Recomendación</span><p class="reco">Opción A — Aprobar</p></div>
+            <span class="chip chip--solid">Comité hoy</span>
+          </div>
+        </article>
+      </div>
+      <footer class="slide__footer"><span>Versión express · 3 / 3</span><span>Plan interno POS</span></footer>
+    </section>
+
+  </main>
+  <script>/* =========================================================
+   Deck navigator — vanilla JS
+   - Modo "scroll": todos los slides apilados (default)
+   - Modo "present": un slide a la vez, escalado a viewport, con teclado
+   - Botones prev/next y contador
+   - Estado persistente en localStorage por archivo
+   ========================================================= */
+
+(function () {
+  const KEY = "deck:" + location.pathname;
+
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  ready(function init() {
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    if (!slides.length) return;
+
+    // Etiquetar slides con índice y aria-label si no lo tienen
+    slides.forEach((s, i) => {
+      s.dataset.index = i;
+      if (!s.hasAttribute("data-screen-label")) {
+        const t = s.querySelector(".cover__title, .title, .section-title__text");
+        s.setAttribute(
+          "data-screen-label",
+          String(i + 1).padStart(2, "0") + (t ? " " + t.textContent.trim().slice(0, 40) : "")
+        );
+      }
+    });
+
+    // Crear nav bar
+    const nav = document.createElement("nav");
+    nav.className = "deck-nav";
+    nav.innerHTML = `
+      <button data-action="prev" aria-label="Slide anterior" title="Slide anterior (←)">‹</button>
+      <span class="deck-nav__count"><span data-role="cur">1</span> / <span data-role="total">${slides.length}</span></span>
+      <button data-action="next" aria-label="Siguiente slide" title="Siguiente slide (→)">›</button>
+      <span class="deck-nav__sep"></span>
+      <button class="deck-nav__mode" data-action="mode" title="Cambiar vista (P)">Presentar</button>
+      <span class="deck-nav__sep"></span>
+      <button class="deck-nav__mode" data-action="print" title="Imprimir / PDF (Ctrl+P)">PDF</button>
+    `;
+    document.body.appendChild(nav);
+
+    const cur = nav.querySelector('[data-role="cur"]');
+    const total = nav.querySelector('[data-role="total"]');
+    total.textContent = slides.length;
+
+    const persisted = JSON.parse(localStorage.getItem(KEY) || "{}");
+    let mode = persisted.mode || "scroll";
+    let idx = Math.min(Math.max(0, persisted.idx || 0), slides.length - 1);
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify({ mode, idx }));
+    }
+
+    function applyScale() {
+      slides.forEach((s) => (s.style.transform = ""));
+      if (mode !== "present") return;
+      const active = slides[idx];
+      const sw = active.offsetWidth || 1280;
+      const sh = active.offsetHeight || 720;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight - 80; // reservar espacio para nav
+      const scale = Math.min(vw / sw, vh / sh);
+      active.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      active.style.left = "50%";
+      active.style.top = "50%";
+      active.style.margin = "0";
+    }
+
+    function render() {
+      document.body.classList.toggle("deck-mode-present", mode === "present");
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+      cur.textContent = idx + 1;
+      const modeBtn = nav.querySelector('[data-action="mode"]');
+      modeBtn.textContent = mode === "present" ? "Vista total" : "Presentar";
+      if (mode === "present") applyScale();
+      else {
+        const t = slides[idx];
+        if (t && t.scrollIntoView && document.body.contains(t)) {
+          // suave, sin disparar bugs
+          window.requestAnimationFrame(() => {
+            const r = t.getBoundingClientRect();
+            const top = window.scrollY + r.top - 24;
+            window.scrollTo({ top, behavior: "auto" });
+          });
+        }
+      }
+      save();
+    }
+
+    function go(delta) {
+      idx = Math.min(Math.max(0, idx + delta), slides.length - 1);
+      render();
+    }
+
+    function toggleMode() {
+      mode = mode === "present" ? "scroll" : "present";
+      render();
+    }
+
+    nav.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-action]");
+      if (!a) return;
+      const action = a.dataset.action;
+      if (action === "prev") go(-1);
+      else if (action === "next") go(1);
+      else if (action === "mode") toggleMode();
+      else if (action === "print") window.print();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.matches("input, textarea, [contenteditable]")) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") { go(1); e.preventDefault(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { go(-1); e.preventDefault(); }
+      else if (e.key === "Home") { idx = 0; render(); }
+      else if (e.key === "End")  { idx = slides.length - 1; render(); }
+      else if (e.key === "p" || e.key === "P") toggleMode();
+      else if (e.key === "Escape" && mode === "present") toggleMode();
+    });
+
+    window.addEventListener("resize", () => {
+      if (mode === "present") applyScale();
+    });
+
+    // En "scroll" mode también actualizamos el índice según el slide visible
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (mode !== "scroll") return;
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio > 0.55) {
+              const i = Number(entry.target.dataset.index);
+              if (!Number.isNaN(i) && i !== idx) {
+                idx = i;
+                cur.textContent = idx + 1;
+                save();
+              }
+            }
+          });
+        },
+        { threshold: [0.55] }
+      );
+      slides.forEach((s) => io.observe(s));
+    }
+
+    render();
+  });
+})();
+</script>
+</body>
+</html>
