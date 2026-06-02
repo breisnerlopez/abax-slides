@@ -1,247 +1,240 @@
 # SlideDeck Agent
 
-Agente de OpenCode para crear presentaciones ejecutivas profesionales mediante una interfaz conversacional.
+Agente de OpenCode para crear presentaciones ejecutivas profesionales en HTML conversando con el agente. De **4–8 horas** a **30–60 minutos**.
 
 ---
 
-## Visión General
+## Inicio rápido (3 pasos)
 
-SlideDeck Agent automatiza la creación de presentaciones ejecutivas, reduciendo el tiempo de 4-8 horas a 30-60 minutos. Guía al usuario desde la selección de plantilla hasta la generación final del HTML.
+### 1. Requisitos
 
-### Beneficios
+- [OpenCode](https://opencode.ai) instalado y funcionando
+- Un navegador moderno (Chrome / Edge / Firefox)
 
-- **Conversacional**: No requiere conocimiento técnico
-- **Consistente**: Usa plantillas probadas y estandarizadas
-- **Versionado**: Registro completo de cambios
-- **Offline**: HTML estático, sin dependencias externas
+> No necesitas Node, npm ni instalar dependencias para usar el agente. Solo si vas a correr los tests (ver [Para desarrolladores](#para-desarrolladores)).
 
----
-
-## Estructura del Proyecto
-
-```
-abax-slides/
-├── .opencode/                    # Configuración del agente
-│   ├── commands/
-│   │   └── presentacion.md       # Comando /presentacion
-│   ├── agents/
-│   │   └── presentation.md       # Agente principal
-│   ├── skills/
-│   │   ├── presentation-select/  # Selección de plantilla
-│   │   ├── presentation-fill/    # Recopilación de datos
-│   │   └── presentation-generate/# Generación final
-│   └── tools/
-│       └── presentation.ts       # Tool de generación HTML
-│
-├── templates-pack/               # Pack de plantillas ejecutivas
-│   ├── templates/                # 8 plantillas vacías (con placeholders)
-│   │   ├── 01-ejecutivo-comite/
-│   │   ├── 02-roadmap/
-│   │   ├── 03-incidente-post-mortem/
-│   │   ├── 04-propuesta-business-case/
-│   │   ├── 05-arquitectura/
-│   │   ├── 06-riesgos/
-│   │   ├── 07-equipos-squads/
-│   │   └── 08-rollout-despliegue/
-│   ├── examples/                 # 24 ejemplos con datos ficticios
-│   ├── shared/                   # CSS y JS compartidos
-│   ├── components.html           # Catálogo de componentes
-│   └── README.md                 # Documentación del pack
-│
-├── presentations/                # Presentaciones generadas
-│   └── .history/
-│       └── index.json            # Historial global
-│
-└── docs/
-    └── planning/                 # Documentación de producto
-```
-
----
-
-## Uso
-
-### Iniciar el Agente
+### 2. Abre OpenCode en este directorio
 
 ```bash
-/presentacion                              # flujo conversacional clásico (3 fases)
-/presentacion --ayuda                      # ver opciones
+cd abax-slides
+opencode
+```
 
-# Modo express (salta las 4 preguntas iniciales):
+### 3. Lanza el agente
+
+```
+/presentacion
+```
+
+El agente se presenta y te lleva por 3 fases: **elegir plantilla → llenar datos → generar HTML**. Al final imprime un `file://` URL que pegas en el navegador.
+
+Tu presentación lista en menos de 1 hora.
+
+---
+
+## Tu primera presentación (paso a paso)
+
+Ejemplo: vas a crear un reporte para el comité ejecutivo de Q2.
+
+**Tú** escribes:
+```
+/presentacion
+```
+
+**El agente** te hace 4 preguntas cortas:
+
+| # | Pregunta | Tu respuesta (ejemplo) |
+|---|---|---|
+| 1 | ¿Qué estilo visual prefieres? *(Navy / Graphite / Bronze)* | `Navy` |
+| 2 | ¿Qué necesitas presentar? | `Estado general del trimestre para el comité` |
+| 3 | ¿Para quién es la presentación? | `Comité ejecutivo` |
+| 4 | ¿Qué decisión necesitan tomar? | `Aprobar presupuesto Q3` |
+
+Con eso el agente elige una plantilla (en este caso `01-ejecutivo-comite`) y entra a la **Fase 2**: te pregunta por los datos clave (nombre del proyecto, periodo, KPIs, riesgos, decisiones…). No te pregunta por cada texto — los títulos de slide y eyebrows tienen valores por defecto y te avisa cuántos puedes personalizar.
+
+En la **Fase 3** te muestra un resumen, te sugiere un nombre (`comite-q2-2026`) y al confirmar genera el HTML:
+
+```
+✅ Generada: presentations/comite-q2-2026-v1/presentation.html
+   file:///workspace/abax-slides/presentations/comite-q2-2026-v1/presentation.html
+```
+
+Pegas el `file://` en el navegador y ya está. Si quieres PDF, `Ctrl + P` → "Guardar como PDF" (ver [Exportar a PDF](#exportar-a-pdf)).
+
+---
+
+## Atajos útiles
+
+Una vez te familiarices, saltas el flujo conversacional:
+
+```bash
+# Modo express — saltas las 4 preguntas iniciales y vas directo a llenar datos
 /presentacion roadmap navy "migracion-cloud"
 /presentacion incidente graphite
 /presentacion comite
 
-# Gestionar presentaciones existentes:
-/presentacion list                         # listar todas
-/presentacion open <nombre> [version]      # devolver el file:// URL
-/presentacion edit <nombre> [version]      # editar y crear v+1
+# Gestionar lo que ya generaste
+/presentacion list                          # ver todas las presentaciones
+/presentacion open comite-q2-2026           # devuelve el file:// URL
+/presentacion open comite-q2-2026 2         # versión específica
+/presentacion edit comite-q2-2026           # editar y generar v+1
 ```
 
-El agente guiará a través de 3 fases (en el flujo clásico):
-
-### Fase 1: Selección de Plantilla
-
-El agente pregunta:
-1. **¿Qué estilo visual prefieres?** → Navy *(default)*, Graphite o Bronze (ver tabla de temas más abajo)
-2. ¿Qué necesitas presentar?
-3. ¿Para quién es la presentación?
-4. ¿Qué decisión necesitan tomar?
-
-Basado en las respuestas, sugiere una de las 8 plantillas disponibles:
-
-| Tipo de Presentación | Plantilla |
-|---------------------|-----------|
-| Estado general, comité | 01-ejecutivo-comite |
-| Avance proyectos, roadmap | 02-roadmap |
-| Incidente, post-mortem | 03-incidente-post-mortem |
-| Propuesta, business case | 04-propuesta-business-case |
-| Arquitectura técnica | 05-arquitectura |
-| Riesgos, mitigación | 06-riesgos |
-| Equipos, squads | 07-equipos-squads |
-| Despliegue, rollout | 08-rollout-despliegue |
-
-### Fase 2: Recopilación de Datos
-
-El agente lee la plantilla seleccionada y pregunta por cada placeholder:
-
-- **Texto libre obligatorio**: `[Nombre del Proyecto]` — se pregunta siempre
-- **Texto opcional con default**: `[Título Slide 2 | Resumen ejecutivo]` — NO se pregunta uno a uno; el agente avisa cuántos hay y te deja personalizar selectivamente
-- **Fecha**: `[DD/MM/AAAA]`
-- **Número**: `[##]`
-- **Porcentaje**: `[##.#] %`
-- **Semáforo**: `[Verde / Ámbar / Rojo]`
-
-Ver la tabla completa de tipos en [Placeholders](#placeholders).
-
-### Fase 3: Preview + Generación
-
-El agente:
-1. Confirma los datos ingresados
-2. *(opcional)* Llama a `action=preview` para mostrar el resumen de placeholders y un fragmento del HTML antes de escribir
-3. Sugiere un nombre para el proyecto (kebab-case)
-4. Genera el HTML con los datos reales
-5. Guarda en `presentations/{nombre}-v{version}/` y devuelve el `file://` URL
+Sintaxis: `/presentacion <tipo> [tema] [nombre]`
+- `<tipo>`: `comite`, `roadmap`, `incidente`, `propuesta`, `arquitectura`, `riesgos`, `equipos`, `rollout`
+- `[tema]`: `navy` *(default)*, `graphite`, `bronze`
+- `[nombre]`: kebab-case (1–50 caracteres `a-z`, `0-9`, `-`)
 
 ---
 
-## Tool: presentation
+## Las 8 plantillas
 
-La tool `presentation` soporta 7 acciones:
-
-### generate
-
-Genera una nueva presentación (incrementa la versión automáticamente si ya existe).
-
-```
-presentation({
-  action: "generate",
-  projectName: "mi-proyecto",
-  templatePath: "templates-pack/templates/01-ejecutivo-comite/index.html",
-  data: '{"Título": "Reporte Q2", "Estado": "Verde"}'
-})
-```
-
-**Validaciones**: `projectName` debe ser kebab-case (1–50 chars `a-z`, `0-9`, `-`); `templatePath` debe estar dentro de `templates-pack/templates/`; `data` debe ser un objeto JSON.
-
-### preview
-
-Igual que `generate` pero **no escribe a disco**. Devuelve los primeros 4000 chars del HTML y la lista de placeholders faltantes. Útil para confirmar con el usuario antes de la versión final.
-
-```
-presentation({
-  action: "preview",
-  templatePath: "...",
-  data: "..."
-})
-```
-
-### list
-
-Lista todas las presentaciones generadas.
-
-```
-presentation({ action: "list" })
-```
-
-### get
-
-Obtiene detalles completos (incluido el HTML) de una versión específica.
-
-```
-presentation({ action: "get", projectName: "mi-proyecto", version: 1 })
-```
-
-### open
-
-Devuelve la ruta absoluta y el `file://` URL del HTML de una versión, listo para abrir en el navegador.
-
-```
-presentation({ action: "open", projectName: "mi-proyecto" })  // última versión
-presentation({ action: "open", projectName: "mi-proyecto", version: 2 })
-```
-
-### prefill
-
-Devuelve el `data` de una versión existente para usarlo como punto de partida y crear la siguiente versión (sustento de `/presentacion edit`).
-
-```
-presentation({ action: "prefill", projectName: "mi-proyecto" })
-```
-
-### diff
-
-Compara datos entre versiones de un proyecto.
-
-```
-presentation({ action: "diff", projectName: "mi-proyecto" })
-```
-
-### Variables de entorno
-
-| Variable | Default | Uso |
+| Tipo | Plantilla | Cuándo usarla |
 |---|---|---|
-| `SLIDEDECK_ROOT_DIR` | `process.cwd()` | Raíz del proyecto (de aquí cuelgan los defaults siguientes) |
-| `SLIDEDECK_PRESENTATIONS_DIR` | `<root>/presentations` | Dónde se guardan las presentaciones generadas |
-| `SLIDEDECK_TEMPLATES_DIR` | `<root>/templates-pack/templates` | Base canónica para validar `templatePath` |
+| `comite` | 01-ejecutivo-comite | Estado general, reportes para comité |
+| `roadmap` | 02-roadmap | Avance de proyectos, planificación |
+| `incidente` | 03-incidente-post-mortem | Incidentes, fallos, post-mortem |
+| `propuesta` | 04-propuesta-business-case | Propuestas, business case, aprobaciones |
+| `arquitectura` | 05-arquitectura | Diseño técnico, infraestructura |
+| `riesgos` | 06-riesgos | Matriz de riesgos, mitigación |
+| `equipos` | 07-equipos-squads | Organización, squads, asignaciones |
+| `rollout` | 08-rollout-despliegue | Despliegues, migraciones, releases |
+
+Cada plantilla incluye una **versión completa** (8–11 slides) y una **versión express** (3 slides: portada + resumen + decisiones) en el mismo archivo, separadas por un tag `Express`.
+
+Para ver cómo lucen sin generarlas, abre cualquier archivo en `templates-pack/examples/` — hay 3 ejemplos por plantilla con datos ficticios completos.
 
 ---
 
-## Plantillas
+## Personalización rápida
 
-### Estructura de una Plantilla
+### Cambiar el tema visual
 
-Cada plantilla en `templates-pack/templates/` contiene:
+Tres temas listos. El agente te pregunta cuál usar en Fase 1, o pásalo como argumento (`navy` / `graphite` / `bronze`).
 
-- `index.html` - Plantilla HTML con placeholders
-- `styles.css` - Estilos específicos (importa shared/)
-- `assets/` - Recursos opcionales
+| Tema | Cuándo |
+|---|---|
+| Navy *(default)* | Comités, reportes corporativos formales |
+| Graphite | Presentaciones técnicas y arquitectura |
+| Bronze | Presentaciones de mayor impacto narrativo |
 
-### Placeholders
+### Cambiar la paleta de colores
 
-Los placeholders siguen la convención `[texto entre corchetes]`:
+Edita `templates-pack/shared/tokens.css` — afecta a todas las plantillas:
+
+```css
+:root {
+  --brand:  oklch(0.28 0.05 255);   /* Color de marca */
+  --accent: oklch(0.55 0.13 250);   /* Acento */
+  --green:  oklch(0.60 0.14 150);   /* Semáforo verde */
+  --amber:  oklch(0.74 0.16 75);    /* Semáforo ámbar */
+  --red:    oklch(0.56 0.20 25);    /* Semáforo rojo */
+}
+```
+
+### Cambiar la fuente
+
+Edita el `@import` al inicio de `templates-pack/shared/slide-deck.css` (Google Fonts) y actualiza `--font-sans` en `tokens.css`.
+
+---
+
+## Exportar a PDF
+
+1. Abre el HTML generado en **Chrome** o **Edge** (manejan mejor el CSS de impresión).
+2. `Ctrl + P` (Windows/Linux) o `Cmd + P` (macOS).
+3. En el diálogo:
+   - **Destino**: Guardar como PDF
+   - **Diseño**: Horizontal
+   - **Tamaño de papel**: Predeterminado (el CSS define 13.33×7.5 in, idéntico a PowerPoint widescreen)
+   - **Márgenes**: Ninguno
+   - **Gráficos de fondo**: Activado
+4. Guardar.
+
+---
+
+## Referencia técnica
+
+<details>
+<summary><b>Placeholders (sintaxis completa)</b></summary>
+
+Los placeholders en las plantillas siguen `[texto entre corchetes]`:
 
 | Patrón | Tipo | Ejemplo |
 |--------|------|---------|
 | `[Texto]` | Texto libre obligatorio | `[Nombre del Proyecto]` |
 | `[Clave \| valor por defecto]` | Texto opcional con default | `[Título Slide 2 \| Resumen ejecutivo]` |
 | `[DD/MM/AAAA]` | Fecha | `[01/01/2026]` |
-| `[DD/MM HH:MM]` | Fecha + hora (timestamps de incidente) | `[14/05 09:23]` |
+| `[DD/MM HH:MM]` | Fecha + hora (incidentes) | `[14/05 09:23]` |
 | `[HH:MM]` | Hora | `[09:23]` |
 | `[##]` | Número entero | `[25]` |
 | `[##] %` | Porcentaje entero | `[85] %` |
 | `[##.#] %` | Porcentaje con decimal | `[85.5] %` |
 | `[Verde / Ámbar / Rojo]` | Semáforo | `[Verde]` |
-| `[Tema \| theme-navy]` | Tema visual (clase del `<body>`) | `theme-navy`, `theme-graphite`, `theme-bronze` |
+| `[Tema \| theme-navy]` | Tema visual del `<body>` | `theme-navy` \| `theme-graphite` \| `theme-bronze` |
 
-**Placeholders con default**: si el JSON no incluye la clave (o la incluye vacía), la tool inyecta el valor por defecto definido en la plantilla. Útil para títulos de slide, eyebrows y otros textos que rara vez se personalizan.
+**Defaults**: si el JSON no incluye la clave (o la incluye vacía), la tool inyecta el valor por defecto definido en la plantilla. Útil para títulos de slide, eyebrows y otros textos que rara vez se personalizan.
 
-**Versión completa vs express**: cada plantilla incluye su versión completa (8–11 slides) y una versión express (3 slides: portada + resumen + decisiones). Ambas viven en el mismo `index.html`, separadas por un tag `Express` en el encabezado.
+</details>
 
-### Componentes Reutilizables
+<details>
+<summary><b>Tool `presentation` — 7 acciones</b></summary>
 
-Ver `templates-pack/components.html` para el catálogo completo:
+```ts
+presentation({ action: "generate", projectName, templatePath, data })
+presentation({ action: "preview",  projectName, templatePath, data })
+presentation({ action: "list" })
+presentation({ action: "get",      projectName, version? })
+presentation({ action: "open",     projectName, version? })
+presentation({ action: "prefill",  projectName, version? })
+presentation({ action: "diff",     projectName, version? })
+```
 
-- KPI cards (`.kpi`) y grids de KPI (`.kpi-grid--3/--4/--5/--6`)
+- `generate` — crea presentación (autoincrement de versión). Valida `projectName` (kebab-case 1–50) y que `templatePath` esté dentro de `templates-pack/templates/`.
+- `preview` — igual que generate pero **no escribe**; devuelve primeros 4 KB del HTML y lista de placeholders faltantes.
+- `list` — lista todas las presentaciones.
+- `get` — detalles completos (incluye HTML) de una versión.
+- `open` — devuelve la ruta absoluta y el `file://` URL.
+- `prefill` — devuelve el `data` de una versión para usarlo como punto de partida (sustento de `/presentacion edit`).
+- `diff` — compara datos entre versiones.
+
+</details>
+
+<details>
+<summary><b>Variables de entorno</b></summary>
+
+| Variable | Default | Uso |
+|---|---|---|
+| `SLIDEDECK_ROOT_DIR` | `process.cwd()` | Raíz del proyecto (de aquí cuelgan los siguientes) |
+| `SLIDEDECK_PRESENTATIONS_DIR` | `<root>/presentations` | Dónde se guardan las presentaciones generadas |
+| `SLIDEDECK_TEMPLATES_DIR` | `<root>/templates-pack/templates` | Base canónica para validar `templatePath` |
+
+</details>
+
+<details>
+<summary><b>Versionado y estructura de salida</b></summary>
+
+```
+presentations/
+├── mi-proyecto-v1/
+│   ├── presentation.html    # HTML autocontenido (CSS y JS inline)
+│   ├── data.json            # Datos usados para generar
+│   └── .changelog.md        # Historial de cambios de esta versión
+├── mi-proyecto-v2/
+│   └── …
+└── .history/
+    └── index.json           # Historial global (todos los proyectos)
+```
+
+Cada `generate` crea una versión nueva — no sobrescribe. `edit` usa `prefill` para precargar los datos de la versión anterior y luego genera v+1.
+
+</details>
+
+<details>
+<summary><b>Componentes reutilizables (catálogo)</b></summary>
+
+Ver `templates-pack/components.html` para verlos renderizados:
+
+- KPI cards (`.kpi`) y grids (`.kpi-grid--3/--4/--5/--6`)
 - Tablas ejecutivas (`.exec-table`)
 - Semáforos chip (`.chip--green/amber/red`) y dot inline (`.dot--green/amber/red`)
 - Timeline horizontal/vertical (`.timeline--h/v`)
@@ -254,128 +247,104 @@ Ver `templates-pack/components.html` para el catálogo completo:
 - Callouts (`.callout--brand/accent/green/amber/red`)
 - Utilidades tipográficas (`.mono`, `.muted`, `.is-emph`, `.is-meta`, `.is-num`, `.eyebrow`, `.title`)
 
----
-
-## Versionado
-
-Cada presentación generada crea una versión independiente:
-
-```
-presentations/
-├── mi-proyecto-v1/
-│   ├── presentation.html    # HTML generado
-│   ├── data.json            # Datos utilizados
-│   └── .changelog.md        # Historial de cambios
-├── mi-proyecto-v2/
-│   ├── presentation.html
-│   ├── data.json
-│   └── .changelog.md
-└── .history/
-    └── index.json           # Historial global
-```
-
-### Historial Global
-
-El archivo `presentations/.history/index.json` mantiene el registro de todos los proyectos y sus versiones.
+</details>
 
 ---
 
-## Personalización
+## Para desarrolladores
 
-### Cambiar Colores
+<details>
+<summary><b>Estructura del proyecto</b></summary>
 
-Edita `templates-pack/shared/tokens.css` para cambiar la paleta de todas las plantillas:
-
-```css
-:root {
-  --brand: oklch(0.28 0.05 255);    /* Navy ejecutivo */
-  --accent: oklch(0.55 0.13 250);   /* Azul acción */
-  --green: oklch(0.60 0.14 150);    /* Semáforo verde */
-  --amber: oklch(0.74 0.16 75);     /* Semáforo ámbar */
-  --red: oklch(0.56 0.20 25);       /* Semáforo rojo */
-}
+```
+abax-slides/
+├── .opencode/                  # Configuración del agente
+│   ├── commands/presentacion.md
+│   ├── agents/presentation.md
+│   ├── skills/
+│   │   ├── presentation-select/
+│   │   ├── presentation-fill/
+│   │   └── presentation-generate/
+│   ├── tools/presentation.ts
+│   └── lib/presentation-helpers.ts
+│
+├── templates-pack/             # Pack de plantillas
+│   ├── templates/              # 8 plantillas vacías
+│   ├── examples/               # 24 ejemplos (3 por plantilla)
+│   ├── shared/                 # CSS y JS compartido
+│   ├── components.html         # Catálogo de componentes
+│   └── README.md
+│
+├── presentations/              # Salidas generadas
+├── tests/                      # Unit / integration / e2e / quality
+└── docs/                       # Planificación + reportes QA
 ```
 
-### Temas Predefinidos
+</details>
 
-El agente pregunta por el tema en la **Fase 1** (selección). El tema elegido se inyecta automáticamente como clase del `<body>` de la plantilla mediante el placeholder `[Tema | theme-navy]`.
+<details>
+<summary><b>Correr los tests</b></summary>
 
-| Tema | Clase | Uso típico |
-|------|-------|------------|
-| Navy *(default)* | `theme-navy` | Comités, reportes corporativos formales |
-| Graphite | `theme-graphite` | Presentaciones técnicas y arquitectura |
-| Bronze | `theme-bronze` | Presentaciones de mayor impacto narrativo |
+```bash
+npm install        # solo la primera vez
+npm test           # toda la suite (114 tests)
+npm run test:unit
+npm run test:integration
+npm run test:e2e
+npm run test:quality
+```
 
-Para forzar un tema sin pasar por el agente, edita el HTML generado o ajusta el valor de `Tema` en `data.json` y re-genera.
+</details>
 
-### Cambiar Fuente
+<details>
+<summary><b>Agregar una nueva plantilla</b></summary>
 
-Edita el `@import` en `templates-pack/shared/slide-deck.css` y actualiza `--font-sans` en `tokens.css`.
+1. Crea `templates-pack/templates/09-nueva-plantilla/index.html` con placeholders `[entre corchetes]`.
+2. Crea `styles.css` que importe los shared:
+   ```css
+   @import url("../../shared/slide-deck.css");
+   @import url("../../shared/components.css");
+   ```
+3. Agrega 3 ejemplos en `templates-pack/examples/09-nueva-plantilla/`.
+4. Actualiza el mapeo en `.opencode/skills/presentation-select/SKILL.md`.
+5. Si quieres soporte para modo express, agrega el tipo al mapeo en `.opencode/agents/presentation.md`.
+
+</details>
+
+<details>
+<summary><b>Modificar la tool</b></summary>
+
+La lógica está en `.opencode/tools/presentation.ts` (acciones + validaciones) y `.opencode/lib/presentation-helpers.ts` (helpers de FS, parsing y generación de HTML). Después de editar:
+
+```bash
+npm test                                # validar la suite
+# y desde el agente:
+/presentacion list                      # smoke test
+```
+
+</details>
 
 ---
 
-## Exportar a PDF
+## Documentación adicional
 
-1. Abre la plantilla en Chrome o Edge
-2. Presiona `Ctrl+P` (Windows/Linux) o `Cmd+P` (macOS)
-3. Configura:
-   - Destino: "Guardar como PDF"
-   - Diseño: Horizontal
-   - Márgenes: Ninguno
-   - Gráficos de fondo: Activado
-4. Guardar
+- [Pack de plantillas](./templates-pack/README.md) — guía de edición manual de plantillas
+- [Planificación del producto](./docs/planning/README.md) — visión, épicas, ADRs, etc.
+- [Resultados de pruebas](./docs/qa/test-results.md) — estado de la suite
+- [Guía de validación QA](./docs/qa-validation-guide.md) — cómo correr las pruebas de calidad
 
 ---
 
 ## Restricciones V1
 
-- Sin exportación directa a PDF/PPTX (se usa "imprimir como PDF" del navegador, ver arriba)
+- Sin exportación directa a PDF/PPTX (se usa "imprimir como PDF" del navegador)
 - Sin colaboración multiusuario
 - Sin integración con sistemas externos
 - Sin plantillas personalizadas por usuario
 
----
-
 ## Tecnologías
 
-- **Runtime**: OpenCode (Node.js)
-- **Lenguaje**: TypeScript (tool), Markdown (agent/skills)
-- **Plantillas**: HTML + CSS vanilla
-- **Navegación**: JavaScript vanilla (deck.js)
-- **Sin frameworks**: Todo el código es vanilla
-
----
-
-## Desarrollo
-
-### Agregar una Nueva Plantilla
-
-1. Crea el directorio en `templates-pack/templates/09-nueva-plantilla/`
-2. Crea `index.html` con placeholders `[entre corchetes]`
-3. Crea `styles.css` que importe los shared:
-   ```css
-   @import url("../../shared/slide-deck.css");
-   @import url("../../shared/components.css");
-   ```
-4. Actualiza el mapeo en `presentation-select/SKILL.md`
-5. Crea ejemplos en `templates-pack/examples/09-nueva-plantilla/`
-
-### Modificar la Tool
-
-La tool está en `.opencode/tools/presentation.ts`. Para cambios:
-1. Edita el archivo TypeScript
-2. Prueba con `presentation({ action: "list" })`
-3. Verifica que las acciones funcionen correctamente
-
----
-
-## Documentación
-
-- [Pack de Plantillas](./templates-pack/README.md) — Guía de edición manual de plantillas y componentes
-- [Planificación](./docs/planning/README.md) — Índice de documentación de producto (fases 0–5)
-- [Resultados de pruebas](./docs/qa/test-results.md) — Estado final de la suite (validación 100%)
-- [Reporte de QA](./docs/qa-report.md) — Resumen ejecutivo de QA
-- [Guía de validación](./docs/qa-validation-guide.md) — Cómo correr y leer las pruebas de calidad
+OpenCode (Node.js) · TypeScript (tool) · Markdown (agent/skills) · HTML + CSS + JS vanilla, sin frameworks ni bundlers.
 
 ---
 
@@ -383,6 +352,4 @@ La tool está en `.opencode/tools/presentation.ts`. Para cambios:
 
 Proyecto interno para Jefatura de Aplicaciones.
 
----
-
-*SlideDeck Agent v1.0 - Mayo 2026*
+— *SlideDeck Agent v1.0 · Mayo 2026*
