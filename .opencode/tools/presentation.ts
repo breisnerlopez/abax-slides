@@ -29,28 +29,31 @@ ensureHistoryFile();
 
 export default tool({
   description:
-    "Genera, lista, obtiene y compara presentaciones ejecutivas. " +
-    "action=generate requiere projectName, templatePath y data (JSON string).",
+    "Genera, lista, obtiene, compara y previsualiza presentaciones ejecutivas. " +
+    "action=generate requiere projectName, templatePath y data (JSON string). " +
+    "action=preview es como generate pero no escribe a disco. " +
+    "action=open devuelve la ruta absoluta al HTML de una versión. " +
+    "action=prefill devuelve el data.json de una versión para editarla.",
   args: {
     action: z
-      .enum(["generate", "list", "get", "diff"])
+      .enum(["generate", "list", "get", "diff", "preview", "open", "prefill"])
       .describe("Acción a realizar"),
     projectName: z
       .string()
       .optional()
-      .describe("Nombre del proyecto (requerido para generate, get, diff)"),
+      .describe("Nombre del proyecto (requerido para generate, get, diff, preview, open, prefill)"),
     templatePath: z
       .string()
       .optional()
-      .describe("Ruta absoluta a la plantilla HTML (requerido para generate)"),
+      .describe("Ruta absoluta a la plantilla HTML (requerido para generate y preview)"),
     data: z
       .string()
       .optional()
-      .describe("JSON string con los datos para reemplazar placeholders (requerido para generate)"),
+      .describe("JSON string con los datos para reemplazar placeholders (requerido para generate y preview)"),
     version: z
       .number()
       .optional()
-      .describe("Número de versión (opcional para get, requerido para diff con versiones específicas)"),
+      .describe("Número de versión (opcional; usa la última si se omite)"),
   },
   async execute(args) {
     const { action, projectName, templatePath, data, version } = args;
@@ -63,6 +66,12 @@ export default tool({
         return handleGet({ projectName, version });
       case "diff":
         return handleDiff({ projectName, version });
+      case "preview":
+        return handlePreview({ projectName, templatePath, data });
+      case "open":
+        return handleOpen({ projectName, version });
+      case "prefill":
+        return handlePrefill({ projectName, version });
     }
   },
 });
@@ -213,6 +222,132 @@ function handleGet(params: { projectName?: string; version?: number }) {
     });
   } catch (error) {
     return toResult({ error: `Error al obtener presentación: ${(error as Error).message}` });
+  }
+}
+
+function handlePreview(params: { projectName?: string; templatePath?: string; data?: string }) {
+  try {
+    if (!params.templatePath || !params.data) {
+      return toResult({ error: "Faltan parámetros requeridos: templatePath, data" });
+    }
+    if (!isInsideDir(params.templatePath, TEMPLATES_DIR)) {
+      return toResult({ error: `templatePath debe estar dentro de ${TEMPLATES_DIR}` });
+    }
+    if (!fs.existsSync(params.templatePath)) {
+      return toResult({ error: `Plantilla no encontrada: ${params.templatePath}` });
+    }
+
+    let parsedData: PresentationData;
+    try {
+      parsedData = JSON.parse(params.data);
+    } catch {
+      return toResult({ error: "Datos no son un JSON válido" });
+    }
+    if (typeof parsedData !== "object" || parsedData === null || Array.isArray(parsedData)) {
+      return toResult({ error: "Datos deben ser un objeto JSON" });
+    }
+
+    const raw = fs.readFileSync(params.templatePath, "utf8");
+    const allKeys = new Set<string>();
+    for (const match of raw.matchAll(/\[([^\]]+)\]/g)) {
+      const c = match[1];
+      if (c.startsWith("data-") || c.includes("=") || c === "idx") continue;
+      if (/^\d+\.?\d*$/.test(c)) continue;
+      const k = c.indexOf("|") >= 0 ? c.slice(0, c.indexOf("|")).trim() : c.trim();
+      allKeys.add(k);
+    }
+    const providedKeys = Object.keys(parsedData);
+    const missing = [...allKeys].filter((k) => {
+      const v = parsedData[k];
+      return v === undefined || String(v).trim() === "";
+    });
+
+    const html = generateHTML(params.templatePath, parsedData);
+    if (!validateHTML(html)) return toResult({ error: "HTML generado no es válido" });
+
+    return toResult({
+      success: true,
+      preview: true,
+      projectName: params.projectName ?? null,
+      templatePath: params.templatePath,
+      htmlLength: html.length,
+      htmlPreview: html.slice(0, 4000),
+      placeholders: {
+        total: allKeys.size,
+        provided: providedKeys.length,
+        missingCount: missing.length,
+        missing: missing.slice(0, 50),
+      },
+    });
+  } catch (error) {
+    return toResult({ error: `Error al generar preview: ${(error as Error).message}` });
+  }
+}
+
+function handleOpen(params: { projectName?: string; version?: number }) {
+  try {
+    if (!params.projectName) return toResult({ error: "Se requiere projectName" });
+    const history = loadHistory();
+    const project = history.projects[params.projectName];
+    if (!project) return toResult({ error: `Proyecto no encontrado: ${params.projectName}` });
+
+    const versionData =
+      params.version !== undefined
+        ? project.versions.find((v) => v.version === params.version)
+        : project.versions[project.versions.length - 1];
+
+    if (!versionData) {
+      return toResult({ error: `No hay versiones disponibles para ${params.projectName}` });
+    }
+    if (!fs.existsSync(versionData.htmlPath)) {
+      return toResult({
+        error: `El archivo HTML no existe en disco: ${versionData.htmlPath}`,
+      });
+    }
+    return toResult({
+      success: true,
+      projectName: project.name,
+      version: versionData.version,
+      htmlPath: versionData.htmlPath,
+      fileUrl: `file://${versionData.htmlPath}`,
+      hint:
+        "Abre `fileUrl` en el navegador, o sirve el directorio padre con " +
+        "`python3 -m http.server` para verlo en http://localhost:8000",
+    });
+  } catch (error) {
+    return toResult({ error: `Error al abrir presentación: ${(error as Error).message}` });
+  }
+}
+
+function handlePrefill(params: { projectName?: string; version?: number }) {
+  try {
+    if (!params.projectName) return toResult({ error: "Se requiere projectName" });
+    const history = loadHistory();
+    const project = history.projects[params.projectName];
+    if (!project) return toResult({ error: `Proyecto no encontrado: ${params.projectName}` });
+
+    const versionData =
+      params.version !== undefined
+        ? project.versions.find((v) => v.version === params.version)
+        : project.versions[project.versions.length - 1];
+
+    if (!versionData) {
+      return toResult({ error: `No hay versiones disponibles para ${params.projectName}` });
+    }
+    return toResult({
+      success: true,
+      projectName: project.name,
+      sourceVersion: versionData.version,
+      nextVersion: determineNextVersion(project.versions),
+      templatePath: versionData.templatePath,
+      data: versionData.data,
+      hint:
+        "Usa este `data` como punto de partida, pide al usuario las modificaciones " +
+        "y luego llama a action=generate con el mismo projectName para crear " +
+        "una nueva versión.",
+    });
+  } catch (error) {
+    return toResult({ error: `Error al precargar versión: ${(error as Error).message}` });
   }
 }
 

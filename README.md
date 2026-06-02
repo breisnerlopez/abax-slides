@@ -62,11 +62,22 @@ abax-slides/
 
 ### Iniciar el Agente
 
-```
-/presentacion
+```bash
+/presentacion                              # flujo conversacional clásico (3 fases)
+/presentacion --ayuda                      # ver opciones
+
+# Modo express (salta las 4 preguntas iniciales):
+/presentacion roadmap navy "migracion-cloud"
+/presentacion incidente graphite
+/presentacion comite
+
+# Gestionar presentaciones existentes:
+/presentacion list                         # listar todas
+/presentacion open <nombre> [version]      # devolver el file:// URL
+/presentacion edit <nombre> [version]      # editar y crear v+1
 ```
 
-El agente guiará a través de 3 fases:
+El agente guiará a través de 3 fases (en el flujo clásico):
 
 ### Fase 1: Selección de Plantilla
 
@@ -100,23 +111,26 @@ El agente lee la plantilla seleccionada y pregunta por cada placeholder:
 - **Porcentaje**: `[##.#] %`
 - **Semáforo**: `[Verde / Ámbar / Rojo]`
 
-### Fase 3: Generación
+Ver la tabla completa de tipos en [Placeholders](#placeholders).
+
+### Fase 3: Preview + Generación
 
 El agente:
 1. Confirma los datos ingresados
-2. Sugiere un nombre para el proyecto (kebab-case)
-3. Genera el HTML con los datos reales
-4. Guarda en `presentations/{nombre}-v{version}/`
+2. *(opcional)* Llama a `action=preview` para mostrar el resumen de placeholders y un fragmento del HTML antes de escribir
+3. Sugiere un nombre para el proyecto (kebab-case)
+4. Genera el HTML con los datos reales
+5. Guarda en `presentations/{nombre}-v{version}/` y devuelve el `file://` URL
 
 ---
 
 ## Tool: presentation
 
-La tool `presentation` soporta 4 acciones:
+La tool `presentation` soporta 7 acciones:
 
 ### generate
 
-Genera una nueva presentación.
+Genera una nueva presentación (incrementa la versión automáticamente si ya existe).
 
 ```
 presentation({
@@ -127,14 +141,18 @@ presentation({
 })
 ```
 
-**Resultado**:
-```json
-{
-  "success": true,
-  "projectName": "mi-proyecto",
-  "version": 1,
-  "path": "presentations/mi-proyecto-v1/presentation.html"
-}
+**Validaciones**: `projectName` debe ser kebab-case (1–50 chars `a-z`, `0-9`, `-`); `templatePath` debe estar dentro de `templates-pack/templates/`; `data` debe ser un objeto JSON.
+
+### preview
+
+Igual que `generate` pero **no escribe a disco**. Devuelve los primeros 4000 chars del HTML y la lista de placeholders faltantes. Útil para confirmar con el usuario antes de la versión final.
+
+```
+presentation({
+  action: "preview",
+  templatePath: "...",
+  data: "..."
+})
 ```
 
 ### list
@@ -147,10 +165,27 @@ presentation({ action: "list" })
 
 ### get
 
-Obtiene detalles de una presentación específica.
+Obtiene detalles completos (incluido el HTML) de una versión específica.
 
 ```
 presentation({ action: "get", projectName: "mi-proyecto", version: 1 })
+```
+
+### open
+
+Devuelve la ruta absoluta y el `file://` URL del HTML de una versión, listo para abrir en el navegador.
+
+```
+presentation({ action: "open", projectName: "mi-proyecto" })  // última versión
+presentation({ action: "open", projectName: "mi-proyecto", version: 2 })
+```
+
+### prefill
+
+Devuelve el `data` de una versión existente para usarlo como punto de partida y crear la siguiente versión (sustento de `/presentacion edit`).
+
+```
+presentation({ action: "prefill", projectName: "mi-proyecto" })
 ```
 
 ### diff
@@ -160,6 +195,14 @@ Compara datos entre versiones de un proyecto.
 ```
 presentation({ action: "diff", projectName: "mi-proyecto" })
 ```
+
+### Variables de entorno
+
+| Variable | Default | Uso |
+|---|---|---|
+| `SLIDEDECK_ROOT_DIR` | `process.cwd()` | Raíz del proyecto (de aquí cuelgan los defaults siguientes) |
+| `SLIDEDECK_PRESENTATIONS_DIR` | `<root>/presentations` | Dónde se guardan las presentaciones generadas |
+| `SLIDEDECK_TEMPLATES_DIR` | `<root>/templates-pack/templates` | Base canónica para validar `templatePath` |
 
 ---
 
@@ -286,8 +329,7 @@ Edita el `@import` en `templates-pack/shared/slide-deck.css` y actualiza `--font
 
 ## Restricciones V1
 
-- Sin edición de presentaciones existentes
-- Sin exportación directa a PDF/PPTX
+- Sin exportación directa a PDF/PPTX (se usa "imprimir como PDF" del navegador, ver arriba)
 - Sin colaboración multiusuario
 - Sin integración con sistemas externos
 - Sin plantillas personalizadas por usuario

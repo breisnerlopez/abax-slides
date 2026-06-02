@@ -19,20 +19,43 @@ Mostrar un resumen de todos los datos recopilados y pedir confirmación al usuar
 ### Determinar nombre
 Sugerir un nombre basado en el contenido de la presentación y pedir al usuario que confirme o proporcione uno alternativo.
 
-### Invocar tool
+### Preview (opcional, recomendado para presentaciones nuevas)
+Antes de escribir a disco, llamar a la tool con `action: "preview"`:
+
+```
+presentation({
+  action: "preview",
+  projectName: <nombre>,
+  templatePath: <ruta>,
+  data: <json-string>
+})
+```
+
+La respuesta incluye:
+- `placeholders.total / provided / missingCount`
+- `placeholders.missing` — claves sin valor (primeras 50)
+- `htmlPreview` — primeras ~4000 chars del HTML generado
+
+Mostrar al usuario el resumen y la lista de faltantes. Si hay faltantes críticos, ofrecer volver a Fase 2 para completarlos antes de generar.
+
+### Invocar tool (generate)
 Llamar a la tool `presentation` con la acción "generate" pasando:
-- `projectName`: nombre determinado
-- `templatePath`: ruta absoluta de la plantilla seleccionada (de templates-pack/templates/)
+- `projectName`: nombre determinado (kebab-case, 1–50 caracteres a–z 0–9 y `-`)
+- `templatePath`: ruta absoluta de la plantilla seleccionada (debe estar dentro de templates-pack/templates/)
 - `data`: JSON string con los datos recopilados, incluyendo:
   - `Tema` (con la clase CSS elegida, ej. `theme-navy`)
   - Placeholders obligatorios completados
   - Solo los placeholders con default que el usuario personalizó (el resto la tool los rellena con el default de la plantilla)
 
 ### Mostrar resumen
-Mostrar la ruta donde se generó la presentación, el número de versión y información básica sobre el resultado.
+Mostrar la ruta donde se generó la presentación, el número de versión y el `file://` URL para abrirla. Si la tool retornó error, mostrarlo y preguntar si reintentar.
 
 ### Preguntar ajustes
-Preguntar al usuario si desea realizar algún ajuste a los datos o si necesita generar otra versión.
+Preguntar al usuario si desea:
+- Hacer cambios y generar una nueva versión (puede usar `/presentacion edit <nombre>` después)
+- Comparar con la versión anterior (`action: "diff"`)
+- Abrir el HTML (`action: "open"`)
+- Crear otra presentación distinta
 
 ## Nombre del Proyecto
 
