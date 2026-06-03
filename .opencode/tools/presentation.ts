@@ -30,14 +30,16 @@ ensureHistoryFile();
 
 export default tool({
   description:
-    "Genera, lista, obtiene, compara, previsualiza y consulta el diccionario " +
-    "de placeholders de presentaciones ejecutivas. " +
+    "Genera, lista, obtiene, compara, previsualiza, valida y consulta el " +
+    "diccionario de placeholders de presentaciones ejecutivas. " +
     "action=generate requiere projectName, templatePath y data (JSON string). " +
     "action=preview es como generate pero no escribe a disco. " +
     "action=open devuelve la ruta absoluta al HTML de una versión. " +
     "action=prefill devuelve el data.json de una versión para editarla. " +
     "action=dictionary devuelve el diccionario de placeholders (concepto, " +
-    "tipo, ejemplos) de una plantilla.",
+    "tipo, ejemplos) de una plantilla. " +
+    "action=validate abre el HTML con un navegador headless y mide el " +
+    "overflow real de cada slide (más preciso que la heurística pero más lento).",
   args: {
     action: z
       .enum([
@@ -49,6 +51,7 @@ export default tool({
         "open",
         "prefill",
         "dictionary",
+        "validate",
       ])
       .describe("Acción a realizar"),
     projectName: z
@@ -87,6 +90,8 @@ export default tool({
         return handlePrefill({ projectName, version });
       case "dictionary":
         return handleDictionary({ templatePath });
+      case "validate":
+        return handleValidate({ projectName, version });
     }
   },
 });
@@ -246,6 +251,48 @@ function handleGet(params: { projectName?: string; version?: number }) {
     });
   } catch (error) {
     return toResult({ error: `Error al obtener presentación: ${(error as Error).message}` });
+  }
+}
+
+async function handleValidate(params: { projectName?: string; version?: number }) {
+  try {
+    if (!params.projectName) return toResult({ error: "Se requiere projectName" });
+    const history = loadHistory();
+    const project = history.projects[params.projectName];
+    if (!project) return toResult({ error: `Proyecto no encontrado: ${params.projectName}` });
+
+    const versionData =
+      params.version !== undefined
+        ? project.versions.find((v) => v.version === params.version)
+        : project.versions[project.versions.length - 1];
+
+    if (!versionData) {
+      return toResult({ error: `No hay versiones disponibles para ${params.projectName}` });
+    }
+
+    const { validateWithBrowser } = await import("../lib/presentation-validator");
+    const result = await validateWithBrowser(versionData.htmlPath);
+
+    if (!result.success) {
+      return toResult({
+        success: false,
+        error: result.error,
+        durationMs: result.durationMs,
+      });
+    }
+
+    return toResult({
+      success: true,
+      projectName: project.name,
+      version: versionData.version,
+      htmlPath: versionData.htmlPath,
+      totalSlides: result.totalSlides,
+      slidesWithOverflow: result.slidesWithOverflow,
+      overflowing: result.details.filter((d) => d.hasOverflow),
+      durationMs: result.durationMs,
+    });
+  } catch (error) {
+    return toResult({ error: `Error en validación: ${(error as Error).message}` });
   }
 }
 

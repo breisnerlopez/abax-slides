@@ -78,6 +78,7 @@ Una vez te familiarices, saltas el flujo conversacional:
 /presentacion open comite-q2-2026           # devuelve el file:// URL
 /presentacion open comite-q2-2026 2         # versión específica
 /presentacion edit comite-q2-2026           # editar y generar v+1
+/presentacion validate comite-q2-2026       # medir overflow real con chromium
 ```
 
 Sintaxis: `/presentacion <tipo> [tema] [nombre]`
@@ -177,7 +178,7 @@ Los placeholders en las plantillas siguen `[texto entre corchetes]`:
 </details>
 
 <details>
-<summary><b>Tool `presentation` — 8 acciones</b></summary>
+<summary><b>Tool `presentation` — 9 acciones</b></summary>
 
 ```ts
 presentation({ action: "generate",   projectName, templatePath, data })
@@ -188,16 +189,18 @@ presentation({ action: "open",       projectName, version? })
 presentation({ action: "prefill",    projectName, version? })
 presentation({ action: "diff",       projectName, version? })
 presentation({ action: "dictionary", templatePath })
+presentation({ action: "validate",   projectName, version? })
 ```
 
-- `generate` — crea presentación (autoincrement de versión). Valida `projectName` (kebab-case 1–50) y que `templatePath` esté dentro de `templates-pack/templates/`.
-- `preview` — igual que generate pero **no escribe**; devuelve primeros 4 KB del HTML y lista de placeholders faltantes.
+- `generate` — crea presentación (autoincrement de versión). Valida `projectName` (kebab-case 1–50) y que `templatePath` esté dentro de `templates-pack/templates/`. Devuelve `warnings[]` y `overflowRisk` (heurística rápida).
+- `preview` — igual que generate pero **no escribe**; devuelve primeros 4 KB del HTML, placeholders faltantes, `warnings` y `overflowRisk`.
 - `list` — lista todas las presentaciones.
 - `get` — detalles completos (incluye HTML) de una versión.
 - `open` — devuelve la ruta absoluta y el `file://` URL.
 - `prefill` — devuelve el `data` de una versión para usarlo como punto de partida (sustento de `/presentacion edit`).
 - `diff` — compara datos entre versiones.
 - `dictionary` — devuelve el `dictionary.json` de una plantilla: concepto, tipo y ejemplos de cada placeholder, más las preguntas amplias (`contextQuestions`) que usa el agente para inferir varios valores de golpe.
+- `validate` — abre el HTML con un navegador headless (puppeteer/chromium), mide la altura real de cada `.slide__body` y reporta overflow exacto. Más lento (~2–4 s) pero más preciso que la heurística `overflowRisk` que devuelven generate/preview.
 
 </details>
 

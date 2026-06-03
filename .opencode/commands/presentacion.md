@@ -24,6 +24,7 @@ Este comando inicia el agente `presentation` para crear, editar, listar y abrir 
 /presentacion list                                    # listar todas las presentaciones
 /presentacion open <nombre> [version]                 # abrir el HTML de una presentación
 /presentacion edit <nombre> [version]                 # editar una versión existente → genera v+1
+/presentacion validate <nombre> [version]             # render real + medir overflow por slide
 ```
 
 ## Argumentos

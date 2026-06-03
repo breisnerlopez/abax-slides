@@ -75,6 +75,15 @@ Llama a `presentation({ action: "open", projectName, version? })`. Entrega al us
 
 Si el proyecto no existe, sugiere `list` para ver los disponibles.
 
+### F. `/presentacion validate <nombre> [version]`
+
+Llama a `presentation({ action: "validate", projectName, version? })` que abre el HTML con un navegador headless y mide overflow real de cada slide. Tarda 2–4 s. Resultado:
+
+- Si `slidesWithOverflow === 0`: confirmar al usuario *"✅ Sin overflow visible"*.
+- Si hay slides con overflow: listarlos con su `label` y `overflowPx`, y proponer `/presentacion edit <nombre>` para acortar el contenido.
+
+Si el render falla (`success: false`), explicar el error textualmente; no es bloqueante para el resto del flujo.
+
 ### E. `/presentacion edit <nombre> [version]`
 
 1. Llama a `presentation({ action: "prefill", projectName, version? })`.

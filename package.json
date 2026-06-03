@@ -18,5 +18,8 @@
     "node-forge": "^1.4.0",
     "ts-jest": "^29.1.4",
     "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "puppeteer": "^25.1.0"
   }
 }
