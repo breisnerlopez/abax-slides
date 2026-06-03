@@ -14,7 +14,7 @@ import {
   getProjectHistory,
   determineNextVersion,
   createProjectDir,
-  generateHTML,
+  generateHTMLWithWarnings,
   validateHTML,
   isValidProjectName,
   isInsideDir,
@@ -141,7 +141,7 @@ function handleGenerate(params: { projectName?: string; templatePath?: string; d
       fs.cpSync(assetsDir, path.join(projectDir, "assets"), { recursive: true });
     }
 
-    const html = generateHTML(params.templatePath, parsedData);
+    const { html, warnings } = generateHTMLWithWarnings(params.templatePath, parsedData);
     if (!validateHTML(html)) return toResult({ error: "HTML generado no es válido" });
 
     const htmlPath = path.join(projectDir, "presentation.html");
@@ -171,6 +171,7 @@ function handleGenerate(params: { projectName?: string; templatePath?: string; d
       projectName: params.projectName,
       version: versionNumber,
       path: htmlPath,
+      warnings,
       dataPath,
       changelogPath,
     });
@@ -314,11 +315,29 @@ function handlePreview(params: { projectName?: string; templatePath?: string; da
     }
     const providedKeys = Object.keys(parsedData);
     const missing = [...allKeys].filter((k) => {
-      const v = parsedData[k];
-      return v === undefined || String(v).trim() === "";
+      const v = (parsedData as Record<string, unknown>)[k];
+      if (v === undefined || v === null) return true;
+      try {
+        return String(v).trim() === "";
+      } catch {
+        return true;
+      }
     });
 
-    const html = generateHTML(params.templatePath, parsedData);
+    let html: string;
+    let warnings: string[];
+    try {
+      const result = generateHTMLWithWarnings(params.templatePath, parsedData);
+      html = result.html;
+      warnings = result.warnings;
+    } catch (err) {
+      return toResult({
+        error: `Error al inyectar datos en la plantilla: ${(err as Error).message}`,
+        hint:
+          "Revisa que todos los valores en `data` sean string/número/boolean. " +
+          "Si algún campo viene como array u objeto, conviértelo antes de llamar a preview.",
+      });
+    }
     if (!validateHTML(html)) return toResult({ error: "HTML generado no es válido" });
 
     return toResult({
@@ -334,6 +353,7 @@ function handlePreview(params: { projectName?: string; templatePath?: string; da
         missingCount: missing.length,
         missing: missing.slice(0, 50),
       },
+      warnings,
     });
   } catch (error) {
     return toResult({ error: `Error al generar preview: ${(error as Error).message}` });

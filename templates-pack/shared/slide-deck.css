@@ -18,6 +18,14 @@ html, body {
   text-rendering: optimizeLegibility;
 }
 
+/* ---------- Reset tipográfico (evita márgenes default del navegador) ---------- */
+.slide h1, .slide h2, .slide h3, .slide h4, .slide h5, .slide h6,
+.slide p, .slide blockquote, .slide figure, .slide ul, .slide ol, .slide dl {
+  margin: 0;
+  padding: 0;
+}
+.slide ul, .slide ol { list-style-position: inside; }
+
 /* ---------- Deck container ---------- */
 .deck {
   display: flex;

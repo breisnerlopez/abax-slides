@@ -100,6 +100,26 @@ Aplicar según el `type` del placeholder en el diccionario:
 
 Si el formato es inválido, explicar el error con un ejemplo del diccionario y volver a preguntar.
 
+### Límites editoriales (`maxLength`)
+Si el placeholder declara `maxLength` en el diccionario, validar que el texto del usuario no lo exceda. Si lo excede:
+
+1. Mostrar el largo actual vs el recomendado: *"Tu título tiene 84 chars; el slide se ve mejor con ≤ 60. ¿Quieres acortarlo?"*
+2. Ofrecer 2-3 alternativas más cortas (mismo significado, menos palabras).
+3. Permitir aceptar el texto largo bajo confirmación explícita — `maxLength` es un *soft limit*, no un bloqueo.
+
+Cuando el placeholder NO declara `maxLength`, aplicar estos defaults por heurística según `type` y nombre:
+- Títulos de portada y `cover__title`: ≤ 60 chars
+- Subtítulos y eyebrows: ≤ 80 chars
+- Mensajes ejecutivos (`exec-message`): ≤ 280 chars
+- KPI value (`kpi__value`): ≤ 12 chars
+- Celdas de tabla cortas (`is-num`, `is-meta`): ≤ 30 chars
+- Otros `text`: sin límite duro
+
+### Normalización de tipos (post-recopilación)
+Antes de enviar el JSON a la tool, asegurar que cada valor sea **string** (la tool aplica `normalizeValue` igual, pero hacerlo aquí ayuda a detectar errores en la conversación):
+- Listas/arrays: unirlas con `, ` o reformularlas como texto
+- Objetos: nunca enviarlos; pedir al usuario que reformule
+
 ## Modo edición (con `prefillData`)
 Cuando `prefillData` viene del flujo `/presentacion edit`:
 

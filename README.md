@@ -239,6 +239,8 @@ Cada plantilla tiene un `dictionary.json` junto a su `index.html`. Estructura:
 - `concept` — qué información va aquí, en 1 línea.
 - `type` — uno de `text` | `date` | `number` | `percent` | `semaforo` | `enum`.
 - `examples` — valores reales extraídos de los 3 ejemplos de la plantilla. El agente los usa para inferir o como sugerencia.
+- `maxLength` *(opcional)* — soft limit de caracteres. El agente avisa si el texto del usuario lo excede y ofrece acortarlo (no bloquea).
+- `optional` — `true` si el placeholder tenía `|default` en la plantilla (no se pregunta si el usuario no lo personaliza).
 - `contextQuestions` — preguntas amplias que el agente hace **una vez** y cuyas respuestas se mapean a varios placeholders (vía `covers`).
 
 Si no existe el diccionario para una plantilla, el agente cae a modo legacy (pregunta por cada placeholder según su tipo primitivo).
@@ -332,13 +334,15 @@ abax-slides/
 <summary><b>Correr los tests</b></summary>
 
 ```bash
-npm install        # solo la primera vez
+npm install        # solo la primera vez (instala jest, ts-jest, etc.)
 npm test           # toda la suite (114 tests)
 npm run test:unit
 npm run test:integration
 npm run test:e2e
 npm run test:quality
 ```
+
+> Si ves "jest: command not found", usa `npx jest` o `npm test` — el binario `jest` vive en `node_modules/.bin/`, no en tu PATH global.
 
 </details>
 

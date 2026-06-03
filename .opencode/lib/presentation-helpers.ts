@@ -23,6 +23,38 @@ export function isValidProjectName(name: string): boolean {
   return PROJECT_NAME_RE.test(name);
 }
 
+/**
+ * Normaliza cualquier valor recibido del agente a una string segura para
+ * inyectar en el HTML. Captura los casos donde el agente entrega un tipo
+ * inesperado (null, array, objeto) en vez de fallar silenciosamente con
+ * "[object Object]" o "null".
+ *
+ * Retorna { value, warning? } — `warning` se llena si hubo coerción no
+ * trivial, para que el caller pueda reportar al usuario.
+ */
+export function normalizeValue(
+  raw: unknown
+): { value: string; warning?: string } {
+  if (raw === undefined || raw === null) return { value: "" };
+  if (typeof raw === "string") return { value: raw };
+  if (typeof raw === "number" || typeof raw === "boolean") {
+    return { value: String(raw) };
+  }
+  if (Array.isArray(raw)) {
+    return {
+      value: raw.map((x) => normalizeValue(x).value).join(", "),
+      warning: `valor era array de ${raw.length} elementos; se unió con ", "`,
+    };
+  }
+  if (typeof raw === "object") {
+    return {
+      value: JSON.stringify(raw),
+      warning: "valor era objeto; se serializó como JSON",
+    };
+  }
+  return { value: String(raw), warning: `tipo inesperado: ${typeof raw}` };
+}
+
 export function isInsideDir(child: string, parent: string): boolean {
   const c = path.resolve(child);
   const p = path.resolve(parent);
@@ -93,8 +125,24 @@ export function createProjectDir(projectName: string, version: number): string {
   return projectDir;
 }
 
-export function generateHTML(templatePath: string, data: PresentationData): string {
+export interface GenerateHTMLResult {
+  html: string;
+  warnings: string[];
+}
+
+export function generateHTML(
+  templatePath: string,
+  data: PresentationData
+): string {
+  return generateHTMLWithWarnings(templatePath, data).html;
+}
+
+export function generateHTMLWithWarnings(
+  templatePath: string,
+  data: PresentationData | Record<string, unknown>
+): GenerateHTMLResult {
   let template = fs.readFileSync(templatePath, "utf8");
+  const warnings: string[] = [];
 
   // Reemplazar TODOS los placeholders. Excluir atributos HTML como
   // [data-role="total"] y valores de JS como [idx]. Soporta sintaxis con default:
@@ -110,17 +158,25 @@ export function generateHTML(templatePath: string, data: PresentationData): stri
   });
 
   for (const placeholder of filtered) {
-    const inner = placeholder.slice(1, -1);
-    const pipeIdx = inner.indexOf("|");
-    const key = (pipeIdx >= 0 ? inner.slice(0, pipeIdx) : inner).trim();
-    const defaultValue = pipeIdx >= 0 ? inner.slice(pipeIdx + 1).trim() : "";
+    try {
+      const inner = placeholder.slice(1, -1);
+      const pipeIdx = inner.indexOf("|");
+      const key = (pipeIdx >= 0 ? inner.slice(0, pipeIdx) : inner).trim();
+      const defaultValue = pipeIdx >= 0 ? inner.slice(pipeIdx + 1).trim() : "";
 
-    const provided = data[key];
-    const hasValue = provided !== undefined && String(provided).trim() !== "";
-    const value = hasValue ? String(provided) : defaultValue;
+      const provided = (data as Record<string, unknown>)[key];
+      const norm = normalizeValue(provided);
+      if (norm.warning) warnings.push(`"${key}": ${norm.warning}`);
+      const hasValue = norm.value.trim() !== "";
+      const value = hasValue ? norm.value : defaultValue;
 
-    const escaped = placeholder.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    template = template.replace(new RegExp(escaped, "g"), value);
+      const escaped = placeholder.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      template = template.replace(new RegExp(escaped, "g"), value);
+    } catch (err) {
+      warnings.push(
+        `error procesando placeholder ${placeholder}: ${(err as Error).message}`
+      );
+    }
   }
 
   // Inlinear CSS
@@ -163,7 +219,7 @@ export function generateHTML(templatePath: string, data: PresentationData): stri
     /* ignore */
   }
 
-  return template;
+  return { html: template, warnings };
 }
 
 export function validateHTML(html: string): boolean {
