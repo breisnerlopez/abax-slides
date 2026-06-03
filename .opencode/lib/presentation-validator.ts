@@ -75,20 +75,36 @@ export async function validateWithBrowser(
     const details: SlideValidation[] = await page.evaluate(() => {
       const slides = Array.from(document.querySelectorAll(".slide"));
       return slides.map((slide, i) => {
+        const slideEl = slide as HTMLElement;
         const label =
-          (slide as HTMLElement).getAttribute("data-screen-label") ||
-          `slide ${i + 1}`;
+          slideEl.getAttribute("data-screen-label") || `slide ${i + 1}`;
         const body = slide.querySelector(".slide__body") as HTMLElement | null;
-        const bodyScrollHeight = body ? body.scrollHeight : 0;
-        const bodyClientHeight = body ? body.clientHeight : 0;
-        const overflowPx = Math.max(0, bodyScrollHeight - bodyClientHeight);
+
+        // Medir contra el lienzo del slide, no contra el body.
+        // Cuando .slide__body tiene overflow:visible (templates legacy),
+        // el body se expande para contener todo y scroll==clientHeight,
+        // ocultando el overflow real. El recorte verdadero ocurre en
+        // .slide (overflow:hidden, height:720).
+        const slideH = slideEl.getBoundingClientRect().height || 720;
+        const header = slide.querySelector(".slide__header") as HTMLElement | null;
+        const footer = slide.querySelector(".slide__footer") as HTMLElement | null;
+        const headerH = header ? header.offsetHeight : 0;
+        const footerH = footer ? footer.offsetHeight : 0;
+        const bodyMaxH = slideH - headerH - footerH;
+
+        // El "alto natural" del contenido del body. Si overflow es visible,
+        // body.scrollHeight ya es ese alto. Si overflow es auto/hidden,
+        // body.scrollHeight es el alto interno con scroll virtual.
+        const bodyNaturalH = body ? body.scrollHeight : 0;
+        const overflowPx = Math.max(0, bodyNaturalH - bodyMaxH);
+
         return {
           index: i + 1,
           label,
-          bodyScrollHeight,
-          bodyClientHeight,
-          overflowPx,
-          hasOverflow: overflowPx > 1, // tolerancia 1px por redondeo
+          bodyScrollHeight: bodyNaturalH,
+          bodyClientHeight: Math.round(bodyMaxH),
+          overflowPx: Math.round(overflowPx),
+          hasOverflow: overflowPx > 2, // tolerancia 2px (subpixel + borde)
         };
       });
     });

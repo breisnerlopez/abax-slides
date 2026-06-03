@@ -109,6 +109,22 @@ Para ver cómo lucen sin generarlas, abre cualquier archivo en `templates-pack/e
 
 ## Personalización rápida
 
+### Reducir densidad cuando un slide se desborda
+
+Si un slide tiene mucho contenido y el validador reporta overflow, tienes 3 modificadores CSS opcionales (los aplica el agente o tú a mano):
+
+```html
+<section class="slide slide--compact-1" ...>  <!-- ajuste ligero -->
+<section class="slide slide--compact-2" ...>  <!-- más agresivo -->
+<section class="slide slide--scroll" ...>     <!-- habilita scroll dentro del slide -->
+```
+
+- `slide--compact-1`: reduce `gap` (22→16px), padding vertical (36→24px), font-size de `title` (36→32px), `subtitle` (18→17px) y header/footer (10.5→10px).
+- `slide--compact-2`: más agresivo (gap 12px, padding 18px, title 28px, exec-table 12px).
+- `slide--scroll`: añade `overflow-y: auto` con scrollbar custom dentro del slide. **Evita en presentación o PDF** — solo útil para vista navegada.
+
+El agente sugiere `compact-1` primero; si no basta, propone `compact-2`. Como último recurso, sugiere editar el contenido con `/presentacion edit`.
+
 ### Cambiar el tema visual
 
 Tres temas listos. El agente te pregunta cuál usar en Fase 1, o pásalo como argumento (`navy` / `graphite` / `bronze`).

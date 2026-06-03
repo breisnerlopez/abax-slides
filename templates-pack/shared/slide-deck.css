@@ -99,6 +99,53 @@ body.deck-mode-present .slide__body { overflow-y: hidden; }
 /* Body sin gaps cuando un componente full-bleed lo necesite */
 .slide__body--flush { padding: 0; gap: 0; }
 
+/* ---------- Modificadores de densidad para slides con mucho contenido ----------
+   Aplicar como `<section class="slide slide--compact-1">` o `slide--compact-2`.
+   El agente los usa cuando el validador detecta overflow y se quiere mantener
+   todo el contenido en pantalla sin acortar texto. compact-1 es ajuste ligero,
+   compact-2 es más agresivo. */
+.slide.slide--compact-1 .slide__body,
+.slide.slide--compact-2 .slide__body { gap: 16px; padding-top: 24px; padding-bottom: 24px; }
+.slide.slide--compact-2 .slide__body { gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+
+.slide.slide--compact-1 .title { font-size: 32px; }
+.slide.slide--compact-2 .title { font-size: 28px; }
+.slide.slide--compact-1 .subtitle { font-size: 17px; }
+.slide.slide--compact-2 .subtitle { font-size: 16px; }
+.slide.slide--compact-1 .eyebrow,
+.slide.slide--compact-1 .slide__header,
+.slide.slide--compact-1 .slide__footer { font-size: 10px; }
+.slide.slide--compact-2 .eyebrow,
+.slide.slide--compact-2 .slide__header,
+.slide.slide--compact-2 .slide__footer { font-size: 9.5px; }
+.slide.slide--compact-1 .exec-table,
+.slide.slide--compact-2 .exec-table { font-size: 13px; }
+.slide.slide--compact-2 .exec-table { font-size: 12px; }
+
+/* Slide individual con scroll explícito (cuando no se quiere compactar
+   ni recortar). Útil para slides de detalle con tablas largas. */
+.slide.slide--scroll .slide__body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 50px;
+  scrollbar-width: thin;
+}
+.slide.slide--scroll .slide__body::-webkit-scrollbar { width: 10px; }
+.slide.slide--scroll .slide__body::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 999px;
+}
+.slide.slide--scroll .slide__body::-webkit-scrollbar-track { background: transparent; }
+
+/* Overrides para evitar margins residuales que se acumulan dentro de
+   componentes tipo blockquote y callout. Estos overrides van JUNTO al
+   reset tipográfico de arriba — el reset actúa sobre el tag, estos
+   sobre el componente. */
+.exec-message { margin: 0; }
+.callout__title { line-height: var(--lh-snug); margin: 0; }
+
 /* ---------- Slide titulares ---------- */
 .eyebrow {
   font-family: var(--font-mono);
