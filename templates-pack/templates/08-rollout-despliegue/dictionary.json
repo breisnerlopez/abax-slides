@@ -6,40 +6,73 @@
     {
       "id": "iniciativa-base",
       "question": "Cual es la iniciativa que se desplegara, que se libera, area responsable, fecha objetivo y clasificacion del documento?",
-      "covers": ["nombre-iniciativa", "titulo-presentacion", "subtitulo-presentacion", "area-jefatura", "area-responsable", "clasificacion-documento", "nombre-presentacion"]
+      "covers": [
+        "Área / Jefatura"
+      ]
     },
     {
       "id": "alcance-fases",
       "question": "Cual es el alcance del despliegue (usuarios, sistemas, ubicaciones, integraciones incluidas y excluidas) y como se divide en fases (piloto, ampliacion, despliegue general) con sus fechas, alcance y criterios para avanzar?",
-      "covers": ["funcionalidad-cambio", "alcance-resumen", "usuarios-incluidos", "usuarios-excluidos", "sistemas-incluidos", "sistemas-excluidos", "procesos-incluidos", "procesos-excluidos", "alcance-geografico", "fuera-alcance", "integraciones-incluidas", "integraciones-excluidas", "fase1-alcance", "fase1-criterio", "fase1-responsable", "fase2-alcance", "fase2-criterio", "fase2-responsable", "fase3-alcance", "fase3-criterio", "fase3-responsable"]
+      "covers": [
+        "Funcionalidad / cambio",
+        "Usuarios incluidos",
+        "Usuarios excluidos",
+        "Sistemas incluidos",
+        "Sistemas excluidos",
+        "Procesos incluidos",
+        "Procesos excluidos",
+        "Integraciones incluidas",
+        "Integraciones excluidas"
+      ]
     },
     {
       "id": "criterios-entrada-evidencias",
       "question": "Que evidencias respaldan los criterios de entrada (QA, validacion funcional, validacion tecnica, plan de rollback, monitoreo, comunicacion, soporte, ventana de pase) con sus numeros de ticket o enlaces?",
-      "covers": ["evidencia-qa", "link-qa", "evidencia-validacion-funcional", "link-validacion-funcional", "evidencia-validacion-tecnica", "link-validacion-tecnica", "evidencia-rollback", "link-rollback", "evidencia-monitoreo", "link-monitoreo", "evidencia-comunicacion", "link-comunicacion", "evidencia-soporte", "link-soporte", "evidencia-ventana", "link-ventana"]
+      "covers": []
     },
     {
       "id": "soporte-monitoreo",
       "question": "Como se organiza el soporte por niveles N1/N2/N3 y negocio (equipos, funciones, SLA, canal, horario) y que indicadores se monitorearan durante el despliegue (con herramienta, responsable, umbral, frecuencia)?",
-      "covers": ["n1-equipo", "n1-funcion", "n1-sla", "n1-canal", "n2-equipo", "n2-funcion", "n2-sla", "n2-canal", "n3-equipo", "n3-funcion", "n3-sla", "n3-canal", "negocio-equipo", "negocio-funcion", "negocio-horario", "negocio-canal", "indicador-disponibilidad", "indicador-latencia", "indicador-error-rate", "indicador-tickets", "indicador-adopcion", "herramienta-monitoreo", "responsable-monitoreo"]
+      "covers": []
     },
     {
       "id": "rollback-trigger",
       "question": "Cuales son los escenarios de rollback y sus acciones de reversa, responsables, tiempos de validacion y cual es el trigger general que dispara el rollback automatico?",
-      "covers": ["escenario-rollback-1", "accion-rollback-1", "responsable-rollback-1", "validacion-rollback-1", "escenario-rollback-2", "accion-rollback-2", "escenario-rollback-3", "escenario-rollback-4", "trigger-general-rollback"]
+      "covers": []
     },
     {
       "id": "comunicacion-stakeholders",
       "question": "Que audiencias deben recibir comunicacion (usuarios, lideres, soporte, comite, proveedores), con que mensaje, canal, responsable y fecha?",
-      "covers": ["audiencia-usuarios", "mensaje-usuarios", "canal-usuarios", "audiencia-lideres", "mensaje-lideres", "canal-lideres", "audiencia-soporte", "mensaje-soporte", "audiencia-cab", "audiencia-proveedores", "responsable-comunicacion"]
+      "covers": []
     },
     {
       "id": "cierre-criterios-exito",
       "question": "Cuales son los criterios de exito del despliegue (KPIs de estabilidad, performance, operacion, soporte, meta operativa) y el estado final esperado con incidentes, pendientes, validacion de negocio y retrospectiva?",
-      "covers": ["meta-estabilidad", "meta-performance", "meta-operativa", "indicador-operativo", "meta-soporte", "estado-final", "estado-final-detalle", "incidentes-registrados", "acciones-pendientes", "siguiente-paso", "validacion-negocio", "fecha-retrospectiva"]
+      "covers": [
+        "Indicador operativo",
+        "Estado final"
+      ]
     }
   ],
   "sections": [
+    {
+      "id": "criterios-entrada",
+      "title": "Criterios Entrada",
+      "placeholders": [
+        {
+          "key": "Link / nº",
+          "concept": "Referencia a la evidencia de cumplimiento de un criterio de entrada (link a ticket, nº de aprobación, etc.).",
+          "type": "text",
+          "examples": [
+            "TKT-12345",
+            "https://intranet/...",
+            "Acta-2026-08"
+          ],
+          "guidance": "URL corta, nº de ticket o referencia identificable.",
+          "optional": false
+        }
+      ]
+    },
     {
       "id": "slide-01-portada",
       "title": "Portada",
@@ -48,49 +81,77 @@
           "key": "Tema",
           "concept": "Tema visual del deck (navy, graphite o bronze).",
           "type": "enum",
-          "examples": ["theme-bronze", "theme-navy", "theme-graphite"],
+          "examples": [
+            "theme-bronze",
+            "theme-navy",
+            "theme-graphite"
+          ],
           "optional": true
         },
         {
-          "key": "Area / Jefatura",
+          "key": "Área / Jefatura",
           "concept": "Area o jefatura emisora del rollout.",
           "type": "text",
-          "examples": ["Tecnologia · Workplace", "Tecnologia · DBAs", "Tecnologia · POS"],
+          "examples": [
+            "Tecnologia · Workplace",
+            "Tecnologia · DBAs",
+            "Tecnologia · POS"
+          ],
           "optional": false
         },
         {
-          "key": "Titulo de la presentacion",
+          "key": "Título de la presentación",
           "concept": "Titulo principal del despliegue.",
           "type": "text",
-          "examples": ["Liberacion App Movil Corporativa", "Migracion BD Productiva", "Despliegue Nacional Nuevo POS"],
+          "examples": [
+            "Liberacion App Movil Corporativa",
+            "Migracion BD Productiva",
+            "Despliegue Nacional Nuevo POS"
+          ],
           "optional": false
         },
         {
-          "key": "Subtitulo descriptivo de la presentacion",
+          "key": "Subtítulo descriptivo de la presentación",
           "concept": "Subtitulo que sintetiza el alcance del rollout.",
           "type": "text",
-          "examples": ["Despliegue progresivo de la nueva app a 45.000 colaboradores.", "Migracion Oracle a PostgreSQL en ventana controlada de 6 horas.", "Reemplazo del POS en 142 sucursales · plan controlado por fases."],
+          "examples": [
+            "Despliegue progresivo de la nueva app a 45.000 colaboradores.",
+            "Migracion Oracle a PostgreSQL en ventana controlada de 6 horas.",
+            "Reemplazo del POS en 142 sucursales · plan controlado por fases."
+          ],
           "optional": false
         },
         {
           "key": "Nombre de iniciativa",
           "concept": "Nombre formal de la iniciativa/proyecto desplegado.",
           "type": "text",
-          "examples": ["App Corporativa v2.0", "BD Core · Oracle a PostgreSQL", "POS v3.0 · Despliegue nacional"],
+          "examples": [
+            "App Corporativa v2.0",
+            "BD Core · Oracle a PostgreSQL",
+            "POS v3.0 · Despliegue nacional"
+          ],
           "optional": false
         },
         {
-          "key": "Area / Equipo",
+          "key": "Área / Equipo",
           "concept": "Area o equipo responsable del despliegue.",
           "type": "text",
-          "examples": ["Tecnologia · Workplace Digital", "Tecnologia · DBAs + Plataforma", "Tecnologia · Plataforma POS"],
+          "examples": [
+            "Tecnologia · Workplace Digital",
+            "Tecnologia · DBAs + Plataforma",
+            "Tecnologia · Plataforma POS"
+          ],
           "optional": false
         },
         {
-          "key": "Clasificacion del documento",
+          "key": "Clasificación del documento",
           "concept": "Nivel de confidencialidad y audiencia del documento.",
           "type": "text",
-          "examples": ["Confidencial · Comite de change mgmt", "Confidencial · Comite de crisis", "Confidencial · Comite de cambios"],
+          "examples": [
+            "Confidencial · Comite de change mgmt",
+            "Confidencial · Comite de crisis",
+            "Confidencial · Comite de cambios"
+          ],
           "optional": false
         }
       ]
@@ -100,59 +161,87 @@
       "title": "Resumen del despliegue",
       "placeholders": [
         {
-          "key": "Nombre de presentacion",
+          "key": "Nombre de presentación",
           "concept": "Nombre corto que aparece en el header de cada slide.",
           "type": "text",
-          "examples": ["App v2.0", "BD Migration v1.0", "POS v3.0"],
+          "examples": [
+            "App v2.0",
+            "BD Migration v1.0",
+            "POS v3.0"
+          ],
           "optional": false
         },
         {
           "key": "Iniciativa",
           "concept": "Nombre corto de la iniciativa usado en headers y footers.",
           "type": "text",
-          "examples": ["App v2.0", "BD Migration v1.0", "POS v3.0"],
+          "examples": [
+            "App v2.0",
+            "BD Migration v1.0",
+            "POS v3.0"
+          ],
           "optional": false
         },
         {
           "key": "Eyebrow Slide 2",
           "concept": "Eyebrow superior del slide de resumen.",
           "type": "text",
-          "examples": ["02 · Resumen del despliegue"],
+          "examples": [
+            "02 · Resumen del despliegue"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 2",
+          "key": "Título Slide 2",
           "concept": "Titulo del slide de resumen.",
           "type": "text",
-          "examples": ["Resumen del despliegue"],
+          "examples": [
+            "Resumen del despliegue"
+          ],
           "optional": true
         },
         {
           "key": "Funcionalidad / cambio",
           "concept": "Que se va a desplegar exactamente (funcionalidad o cambio).",
           "type": "text",
-          "examples": ["Nueva app con SSO, comunicaciones y RH", "Migracion del motor BD productivo", "Nueva version POS (v3.0) en 142 sucursales"],
+          "examples": [
+            "Nueva app con SSO, comunicaciones y RH",
+            "Migracion del motor BD productivo",
+            "Nueva version POS (v3.0) en 142 sucursales"
+          ],
           "optional": false
         },
         {
           "key": "Usuarios / ubicaciones / sistemas",
           "concept": "Alcance resumido (usuarios, ubicaciones o sistemas).",
           "type": "text",
-          "examples": ["45.000 colaboradores · iOS + Android", "Todos los sistemas core · ventana 6h", "142 sucursales · ~1.800 cajeros"],
+          "examples": [
+            "45.000 colaboradores · iOS + Android",
+            "Todos los sistemas core · ventana 6h",
+            "142 sucursales · ~1.800 cajeros"
+          ],
           "optional": false
         },
         {
           "key": "Equipo responsable",
           "concept": "Equipo o equipos a cargo del despliegue.",
           "type": "text",
-          "examples": ["Workplace Digital + IT Service", "DBAs + Plataforma + SRE", "Plataforma POS + Operaciones"],
+          "examples": [
+            "Workplace Digital + IT Service",
+            "DBAs + Plataforma + SRE",
+            "Plataforma POS + Operaciones"
+          ],
           "optional": false
         },
         {
-          "key": "grupo / ubicacion",
+          "key": "grupo / ubicación",
           "concept": "Descripcion breve del grupo o ubicacion del alcance del KPI.",
           "type": "text",
-          "examples": ["45k colaboradores", "Todos los sistemas core", "142 sucursales · 18 regiones"],
+          "examples": [
+            "45k colaboradores",
+            "Todos los sistemas core",
+            "142 sucursales · 18 regiones"
+          ],
           "optional": false
         }
       ]
@@ -165,84 +254,129 @@
           "key": "Eyebrow Slide 3",
           "concept": "Eyebrow del slide de alcance.",
           "type": "text",
-          "examples": ["03 · Alcance"],
+          "examples": [
+            "03 · Alcance"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 3",
+          "key": "Título Slide 3",
           "concept": "Titulo del slide de alcance.",
           "type": "text",
-          "examples": ["Alcance", "Alcance del rollout"],
+          "examples": [
+            "Alcance",
+            "Alcance del rollout"
+          ],
           "optional": true
         },
         {
           "key": "Usuarios incluidos",
           "concept": "Usuarios que entran dentro del alcance del despliegue.",
           "type": "text",
-          "examples": ["Todos los colaboradores (45k)", "Sistemas core productivos", "Cajeros y supervisores de tienda"],
+          "examples": [
+            "Todos los colaboradores (45k)",
+            "Sistemas core productivos",
+            "Cajeros y supervisores de tienda"
+          ],
           "optional": false
         },
         {
           "key": "Usuarios excluidos",
           "concept": "Usuarios que quedan fuera del alcance.",
           "type": "text",
-          "examples": ["Terceros y contratistas", "BDs de reporteria (Fase 2)", "Personal administrativo central"],
+          "examples": [
+            "Terceros y contratistas",
+            "BDs de reporteria (Fase 2)",
+            "Personal administrativo central"
+          ],
           "optional": false
         },
         {
           "key": "Sistemas incluidos",
           "concept": "Sistemas/plataformas que se desplegaran.",
           "type": "text",
-          "examples": ["iOS 14+ y Android 11+", "8 BDs core (Oracle 12c)", "POS · impresoras termicas · lector codigos"],
+          "examples": [
+            "iOS 14+ y Android 11+",
+            "8 BDs core (Oracle 12c)",
+            "POS · impresoras termicas · lector codigos"
+          ],
           "optional": false
         },
         {
           "key": "Sistemas excluidos",
           "concept": "Sistemas que quedan fuera del despliegue.",
           "type": "text",
-          "examples": ["Equipos legacy (iOS < 14)", "Data lake · DWH", "Sistema de gift cards (Fase 2)"],
+          "examples": [
+            "Equipos legacy (iOS < 14)",
+            "Data lake · DWH",
+            "Sistema de gift cards (Fase 2)"
+          ],
           "optional": false
         },
         {
           "key": "Procesos incluidos",
           "concept": "Procesos de negocio cubiertos por el despliegue.",
           "type": "text",
-          "examples": ["Login SSO, comms, RH self-service", "OLTP transaccional", "Cobranza, devoluciones, cierres"],
+          "examples": [
+            "Login SSO, comms, RH self-service",
+            "OLTP transaccional",
+            "Cobranza, devoluciones, cierres"
+          ],
           "optional": false
         },
         {
           "key": "Procesos excluidos",
           "concept": "Procesos que no se modifican en este rollout.",
           "type": "text",
-          "examples": ["Reporteria ejecutiva (web)", "Procesos batch nocturnos (Fase 2)", "Reporteria gerencial (mantiene v2)"],
+          "examples": [
+            "Reporteria ejecutiva (web)",
+            "Procesos batch nocturnos (Fase 2)",
+            "Reporteria gerencial (mantiene v2)"
+          ],
           "optional": false
         },
         {
-          "key": "Alcance geografico / operativo",
+          "key": "Alcance geográfico / operativo",
           "concept": "Ubicaciones geograficas u operativas incluidas.",
           "type": "text",
-          "examples": ["12 paises de operacion", "Datacenter principal · DR-1", "142 sucursales nivel nacional"],
+          "examples": [
+            "12 paises de operacion",
+            "Datacenter principal · DR-1",
+            "142 sucursales nivel nacional"
+          ],
           "optional": false
         },
         {
           "key": "Fuera de alcance",
           "concept": "Ubicaciones fuera del alcance del despliegue.",
           "type": "text",
-          "examples": ["Filiales de socios", "Sandbox y QA", "Tiendas franquicia"],
+          "examples": [
+            "Filiales de socios",
+            "Sandbox y QA",
+            "Tiendas franquicia"
+          ],
           "optional": false
         },
         {
           "key": "Integraciones incluidas",
           "concept": "Integraciones con otros sistemas incluidas.",
           "type": "text",
-          "examples": ["IDP · RH · Comms", "CDC · replicas · integraciones core", "ERP · pagos · facturacion"],
+          "examples": [
+            "IDP · RH · Comms",
+            "CDC · replicas · integraciones core",
+            "ERP · pagos · facturacion"
+          ],
           "optional": false
         },
         {
           "key": "Integraciones excluidas",
           "concept": "Integraciones que no se tocan en este rollout.",
           "type": "text",
-          "examples": ["CRM", "Conectores BI", "Sistema de fidelizacion"],
+          "examples": [
+            "CRM",
+            "Conectores BI",
+            "Sistema de fidelizacion"
+          ],
           "optional": false
         }
       ]
@@ -255,77 +389,106 @@
           "key": "Eyebrow Slide 4",
           "concept": "Eyebrow del slide de criterios de entrada.",
           "type": "text",
-          "examples": ["04 · Criterios de entrada"],
+          "examples": [
+            "04 · Criterios de entrada"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 4",
+          "key": "Título Slide 4",
           "concept": "Titulo del slide de criterios de entrada.",
           "type": "text",
-          "examples": ["Criterios de entrada"],
+          "examples": [
+            "Criterios de entrada"
+          ],
           "optional": true
         },
         {
           "key": "Evidencia: reporte de pruebas firmado",
           "concept": "Evidencia del criterio QA aprobado.",
           "type": "text",
-          "examples": ["QA-2026-145 firmado", "TEST-MIG-091 firmado", "Reporte QA-2026-074 firmado"],
+          "examples": [
+            "QA-2026-145 firmado",
+            "TEST-MIG-091 firmado",
+            "Reporte QA-2026-074 firmado"
+          ],
           "optional": false
         },
         {
-          "key": "Evidencia: aprobacion de usuario clave",
+          "key": "Evidencia: aprobación de usuario clave",
           "concept": "Evidencia de validacion funcional por usuario clave.",
           "type": "text",
-          "examples": ["UAT-082 aprobado por CHRO", "UAT-MIG-022 aprobado", "UAT-018 aprobado por Lider Operacion"],
+          "examples": [
+            "UAT-082 aprobado por CHRO",
+            "UAT-MIG-022 aprobado",
+            "UAT-018 aprobado por Lider Operacion"
+          ],
           "optional": false
         },
         {
-          "key": "Evidencia: revision de infraestructura y seguridad",
+          "key": "Evidencia: revisión de infraestructura y seguridad",
           "concept": "Evidencia de validacion tecnica (infra/seguridad).",
           "type": "text",
-          "examples": ["Pen-test aprobado", "Sec-Review aprobado", "Revision arquitectura aprobada"],
+          "examples": [
+            "Pen-test aprobado",
+            "Sec-Review aprobado",
+            "Revision arquitectura aprobada"
+          ],
           "optional": false
         },
         {
           "key": "Evidencia: documento de reversa probado",
           "concept": "Evidencia del plan de rollback probado.",
           "type": "text",
-          "examples": ["RBACK-APP-002 probado", "PLAN-MIG-017 ensayado", "PLAN-RB-018 probado en pre-prod"],
+          "examples": [
+            "RBACK-APP-002 probado",
+            "PLAN-MIG-017 ensayado",
+            "PLAN-RB-018 probado en pre-prod"
+          ],
           "optional": false
         },
         {
           "key": "Evidencia: dashboards y alertas configuradas",
           "concept": "Evidencia de monitoreo definido y alertas activas.",
           "type": "text",
-          "examples": ["OBS-204 activos", "OBS-MIG-028 activos", "OBS-104 con alertas activas"],
+          "examples": [
+            "OBS-204 activos",
+            "OBS-MIG-028 activos",
+            "OBS-104 con alertas activas"
+          ],
           "optional": false
         },
         {
-          "key": "Evidencia: comunicacion a stakeholders y usuarios",
+          "key": "Evidencia: comunicación a stakeholders y usuarios",
           "concept": "Evidencia de comunicacion enviada a stakeholders.",
           "type": "text",
-          "examples": ["Email + intranet enviados", "Comite y areas notificadas", "Email + cartelera enviados"],
+          "examples": [
+            "Email + intranet enviados",
+            "Comite y areas notificadas",
+            "Email + cartelera enviados"
+          ],
           "optional": false
         },
         {
           "key": "Evidencia: runbook entregado a soporte N1/N2",
           "concept": "Evidencia de runbook entregado a soporte.",
           "type": "text",
-          "examples": ["RNB-2026-088 entregado", "RNB-MIG-2026 entregado", "RNB-2026-091 entregado"],
+          "examples": [
+            "RNB-2026-088 entregado",
+            "RNB-MIG-2026 entregado",
+            "RNB-2026-091 entregado"
+          ],
           "optional": false
         },
         {
-          "key": "Evidencia: aprobacion del comite de cambios",
+          "key": "Evidencia: aprobación del comité de cambios",
           "concept": "Evidencia de ventana de pase aprobada por CAB.",
           "type": "text",
-          "examples": ["CR-318 aprobado en CAB", "CR-MIG-415 aprobado", "CR-209 aprobado en CAB"],
-          "optional": false
-        },
-        {
-          "key": "Link / n",
-          "concept": "Numero o link de referencia de la evidencia listada.",
-          "type": "text",
-          "examples": ["QA-2026-145", "TEST-MIG-091", "CR-209"],
+          "examples": [
+            "CR-318 aprobado en CAB",
+            "CR-MIG-415 aprobado",
+            "CR-209 aprobado en CAB"
+          ],
           "optional": false
         }
       ]
@@ -338,63 +501,96 @@
           "key": "Eyebrow Slide 5",
           "concept": "Eyebrow del slide de estrategia.",
           "type": "text",
-          "examples": ["05 · Estrategia de despliegue"],
+          "examples": [
+            "05 · Estrategia de despliegue"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 5",
+          "key": "Título Slide 5",
           "concept": "Titulo del slide de estrategia de despliegue.",
           "type": "text",
-          "examples": ["Estrategia de despliegue", "Estrategia por fases"],
+          "examples": [
+            "Estrategia de despliegue",
+            "Estrategia por fases"
+          ],
           "optional": true
         },
         {
           "key": "Piloto controlado: usuarios / locales",
           "concept": "Alcance del piloto (Fase 1).",
           "type": "text",
-          "examples": ["500 colaboradores TI", "BD-aux01 (menor riesgo)", "8 sucursales · region Norte"],
+          "examples": [
+            "500 colaboradores TI",
+            "BD-aux01 (menor riesgo)",
+            "8 sucursales · region Norte"
+          ],
           "optional": false
         },
         {
           "key": "Criterio para avanzar a Fase 2",
           "concept": "Criterio que debe cumplirse para pasar del piloto a la ampliacion.",
           "type": "text",
-          "examples": ["Crash-free > 99.5% · NPS >= 8", "Validacion funcional + lag de replica < 5s", "Cero incidentes criticos en 5 dias"],
+          "examples": [
+            "Crash-free > 99.5% · NPS >= 8",
+            "Validacion funcional + lag de replica < 5s",
+            "Cero incidentes criticos en 5 dias"
+          ],
           "optional": false
         },
         {
           "key": "Responsable",
           "concept": "Responsable nombrado de la fase o actividad.",
           "type": "text",
-          "examples": ["Mauricio Brito", "DBA Senior", "Andrea Vega"],
+          "examples": [
+            "Mauricio Brito",
+            "DBA Senior",
+            "Andrea Vega"
+          ],
           "optional": false
         },
         {
-          "key": "Ampliacion parcial: usuarios / locales",
+          "key": "Ampliación parcial: usuarios / locales",
           "concept": "Alcance de la ampliacion parcial (Fase 2).",
           "type": "text",
-          "examples": ["12.000 colaboradores (HQ)", "BD-trx02, BD-acc03, BD-cards04", "60 sucursales · 6 regiones"],
+          "examples": [
+            "12.000 colaboradores (HQ)",
+            "BD-trx02, BD-acc03, BD-cards04",
+            "60 sucursales · 6 regiones"
+          ],
           "optional": false
         },
         {
           "key": "Criterio para avanzar a Fase 3",
           "concept": "Criterio para pasar de ampliacion a despliegue general.",
           "type": "text",
-          "examples": ["Adopcion > 80% en Fase 2", "Sin incidentes criticos en 48h", "NPS cajero >= 7.5 · MTTR < 4h"],
+          "examples": [
+            "Adopcion > 80% en Fase 2",
+            "Sin incidentes criticos en 48h",
+            "NPS cajero >= 7.5 · MTTR < 4h"
+          ],
           "optional": false
         },
         {
           "key": "Despliegue general",
           "concept": "Alcance del despliegue general (Fase 3).",
           "type": "text",
-          "examples": ["45.000 colaboradores", "BD-core01..04 (mas criticas)", "Resto: 76 sucursales"],
+          "examples": [
+            "45.000 colaboradores",
+            "BD-core01..04 (mas criticas)",
+            "Resto: 76 sucursales"
+          ],
           "optional": false
         },
         {
           "key": "Criterio de cierre",
           "concept": "Criterio para cerrar la Fase 3 / despliegue completo.",
           "type": "text",
-          "examples": ["Adopcion > 90% en 30 dias", "Estabilidad 7 dias · sign-off de areas", "Adopcion 100% · cierre de soporte directo"],
+          "examples": [
+            "Adopcion > 90% en 30 dias",
+            "Estabilidad 7 dias · sign-off de areas",
+            "Adopcion 100% · cierre de soporte directo"
+          ],
           "optional": false
         }
       ]
@@ -407,84 +603,128 @@
           "key": "Eyebrow Slide 6",
           "concept": "Eyebrow del slide de plan de soporte.",
           "type": "text",
-          "examples": ["06 · Plan de soporte"],
+          "examples": [
+            "06 · Plan de soporte"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 6",
+          "key": "Título Slide 6",
           "concept": "Titulo del slide de plan de soporte.",
           "type": "text",
-          "examples": ["Plan de soporte"],
+          "examples": [
+            "Plan de soporte"
+          ],
           "optional": true
         },
         {
           "key": "Equipo N1 / soporte inicial",
           "concept": "Equipo asignado al soporte de Nivel 1 (frontline).",
           "type": "text",
-          "examples": ["IT Service Desk", "Mesa de Crisis (war room)", "Mesa de Ayuda Retail"],
+          "examples": [
+            "IT Service Desk",
+            "Mesa de Crisis (war room)",
+            "Mesa de Ayuda Retail"
+          ],
           "optional": false
         },
         {
-          "key": "Registro / primer diagnostico",
+          "key": "Registro / primer diagnóstico",
           "concept": "Funcion del equipo de Nivel 1.",
           "type": "text",
-          "examples": ["Atencion y FAQ", "War room en sitio", "Registro y diagnostico inicial"],
+          "examples": [
+            "Atencion y FAQ",
+            "War room en sitio",
+            "Registro y diagnostico inicial"
+          ],
           "optional": false
         },
         {
           "key": "Canal",
           "concept": "Canal de atencion (sistema de tickets, telefono, etc.).",
           "type": "text",
-          "examples": ["Service Now", "War room presencial", "Hotline + Teams"],
+          "examples": [
+            "Service Now",
+            "War room presencial",
+            "Hotline + Teams"
+          ],
           "optional": false
         },
         {
           "key": "Equipo N2 / aplicaciones",
           "concept": "Equipo asignado al soporte de Nivel 2 (aplicaciones).",
           "type": "text",
-          "examples": ["Workplace Digital", "Equipos de aplicacion", "Plataforma POS"],
+          "examples": [
+            "Workplace Digital",
+            "Equipos de aplicacion",
+            "Plataforma POS"
+          ],
           "optional": false
         },
         {
-          "key": "Analisis / solucion",
+          "key": "Análisis / solución",
           "concept": "Funcion del equipo de Nivel 2.",
           "type": "text",
-          "examples": ["Analisis e investigacion", "Analisis y query-tuning", "Analisis tecnico y workarounds"],
+          "examples": [
+            "Analisis e investigacion",
+            "Analisis y query-tuning",
+            "Analisis tecnico y workarounds"
+          ],
           "optional": false
         },
         {
           "key": "Equipo N3 / desarrollo / proveedor",
           "concept": "Equipo asignado al soporte de Nivel 3 (desarrollo o proveedor).",
           "type": "text",
-          "examples": ["Equipo App + Proveedor SaaS", "DBAs + Proveedor Oracle/PG", "Desarrollo + Proveedor POS"],
+          "examples": [
+            "Equipo App + Proveedor SaaS",
+            "DBAs + Proveedor Oracle/PG",
+            "Desarrollo + Proveedor POS"
+          ],
           "optional": false
         },
         {
-          "key": "Correccion tecnica",
+          "key": "Corrección técnica",
           "concept": "Funcion del equipo de Nivel 3 (hotfix, patches).",
           "type": "text",
-          "examples": ["Hotfix y patches", "Reparacion / replay", "Fixes y patches"],
+          "examples": [
+            "Hotfix y patches",
+            "Reparacion / replay",
+            "Fixes y patches"
+          ],
           "optional": false
         },
         {
-          "key": "Usuario clave / area funcional",
+          "key": "Usuario clave / área funcional",
           "concept": "Usuario clave o area funcional para validar el negocio.",
           "type": "text",
-          "examples": ["Coordinadores de change", "Lideres de negocio", "Lider operacion nacional"],
+          "examples": [
+            "Coordinadores de change",
+            "Lideres de negocio",
+            "Lider operacion nacional"
+          ],
           "optional": false
         },
         {
-          "key": "Validacion funcional",
+          "key": "Validación funcional",
           "concept": "Funcion del equipo de negocio en el soporte.",
           "type": "text",
-          "examples": ["Validacion funcional", "Validacion funcional por area", "Validacion funcional en sucursal"],
+          "examples": [
+            "Validacion funcional",
+            "Validacion funcional por area",
+            "Validacion funcional en sucursal"
+          ],
           "optional": false
         },
         {
           "key": "HH-HH",
           "concept": "Horario de atencion del equipo de negocio.",
           "type": "text",
-          "examples": ["08:00-18:00", "00:00-06:00", "07:00-22:00"],
+          "examples": [
+            "08:00-18:00",
+            "00:00-06:00",
+            "07:00-22:00"
+          ],
           "optional": false
         }
       ]
@@ -497,56 +737,83 @@
           "key": "Eyebrow Slide 7",
           "concept": "Eyebrow del slide de monitoreo.",
           "type": "text",
-          "examples": ["07 · Monitoreo durante el despliegue"],
+          "examples": [
+            "07 · Monitoreo durante el despliegue"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 7",
+          "key": "Título Slide 7",
           "concept": "Titulo del slide de monitoreo.",
           "type": "text",
-          "examples": ["Monitoreo durante el despliegue"],
+          "examples": [
+            "Monitoreo durante el despliegue"
+          ],
           "optional": true
         },
         {
           "key": "Disponibilidad",
           "concept": "Nombre del indicador de disponibilidad monitoreado.",
           "type": "text",
-          "examples": ["Crash-free users", "Disponibilidad BD", "Disponibilidad POS"],
+          "examples": [
+            "Crash-free users",
+            "Disponibilidad BD",
+            "Disponibilidad POS"
+          ],
           "optional": false
         },
         {
           "key": "Herramienta",
           "concept": "Herramienta o fuente desde la que se monitorea el indicador.",
           "type": "text",
-          "examples": ["Firebase · App Center", "pg_stat + Datadog", "Datadog · ServiceNow"],
+          "examples": [
+            "Firebase · App Center",
+            "pg_stat + Datadog",
+            "Datadog · ServiceNow"
+          ],
           "optional": false
         },
         {
           "key": "Latencia p95",
           "concept": "Nombre del indicador de latencia monitoreado.",
           "type": "text",
-          "examples": ["Tiempo de carga", "Latencia OLTP", "Latencia transaccion"],
+          "examples": [
+            "Tiempo de carga",
+            "Latencia OLTP",
+            "Latencia transaccion"
+          ],
           "optional": false
         },
         {
           "key": "Error rate",
           "concept": "Nombre del indicador de tasa de errores.",
           "type": "text",
-          "examples": ["Error rate", "Errores aplicacion"],
+          "examples": [
+            "Error rate",
+            "Errores aplicacion"
+          ],
           "optional": false
         },
         {
           "key": "Tickets soporte",
           "concept": "Nombre del indicador de tickets de soporte.",
           "type": "text",
-          "examples": ["Tickets/colab", "Tickets/aplicacion", "Tickets/sucursal"],
+          "examples": [
+            "Tickets/colab",
+            "Tickets/aplicacion",
+            "Tickets/sucursal"
+          ],
           "optional": false
         },
         {
-          "key": "Adopcion usuario",
+          "key": "Adopción usuario",
           "concept": "Nombre del indicador de adopcion del usuario.",
           "type": "text",
-          "examples": ["Adopcion app", "Lag de replica", "Adopcion cajero"],
+          "examples": [
+            "Adopcion app",
+            "Lag de replica",
+            "Adopcion cajero"
+          ],
           "optional": false
         }
       ]
@@ -559,63 +826,95 @@
           "key": "Eyebrow Slide 8",
           "concept": "Eyebrow del slide de plan de rollback.",
           "type": "text",
-          "examples": ["08 · Plan de rollback"],
+          "examples": [
+            "08 · Plan de rollback"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 8",
+          "key": "Título Slide 8",
           "concept": "Titulo del slide de plan de rollback.",
           "type": "text",
-          "examples": ["Plan de rollback"],
+          "examples": [
+            "Plan de rollback"
+          ],
           "optional": true
         },
         {
-          "key": "Caida total",
+          "key": "Caída total",
           "concept": "Escenario de rollback por caida total del servicio.",
           "type": "text",
-          "examples": ["Crashloop al abrir", "BD no levanta tras migracion", "Caida total del POS"],
+          "examples": [
+            "Crashloop al abrir",
+            "BD no levanta tras migracion",
+            "Caida total del POS"
+          ],
           "optional": false
         },
         {
-          "key": "Accion de rollback",
+          "key": "Acción de rollback",
           "concept": "Accion concreta para revertir el cambio.",
           "type": "text",
-          "examples": ["Halt de despliegue staged + revert", "Revertir a Oracle desde snapshot", "Rollback a v2.8 via script remoto"],
+          "examples": [
+            "Halt de despliegue staged + revert",
+            "Revertir a Oracle desde snapshot",
+            "Rollback a v2.8 via script remoto"
+          ],
           "optional": false
         },
         {
-          "key": "Validacion post-rollback",
+          "key": "Validación post-rollback",
           "concept": "Validacion a ejecutar tras un rollback exitoso.",
           "type": "text",
-          "examples": ["Validacion login + comms", "Smoke tests por area", "Validacion de 3 transacciones de prueba"],
+          "examples": [
+            "Validacion login + comms",
+            "Smoke tests por area",
+            "Validacion de 3 transacciones de prueba"
+          ],
           "optional": false
         },
         {
-          "key": "Caida parcial",
+          "key": "Caída parcial",
           "concept": "Escenario de rollback por caida parcial.",
           "type": "text",
-          "examples": ["Crashes en modulo especifico", "Inconsistencia en una BD", "Caida parcial (1 sucursal)"],
+          "examples": [
+            "Crashes en modulo especifico",
+            "Inconsistencia en una BD",
+            "Caida parcial (1 sucursal)"
+          ],
           "optional": false
         },
         {
-          "key": "Lentitud critica",
+          "key": "Lentitud crítica",
           "concept": "Escenario de rollback por lentitud o degradacion critica.",
           "type": "text",
-          "examples": ["Tiempo de carga > 8s", "Latencia > 200ms p95", "Lentitud > 8s"],
+          "examples": [
+            "Tiempo de carga > 8s",
+            "Latencia > 200ms p95",
+            "Lentitud > 8s"
+          ],
           "optional": false
         },
         {
           "key": "Error funcional",
           "concept": "Escenario de rollback por error funcional especifico.",
           "type": "text",
-          "examples": ["SSO no funciona", "Datos corruptos detectados", "Error en cierre de caja"],
+          "examples": [
+            "SSO no funciona",
+            "Datos corruptos detectados",
+            "Error en cierre de caja"
+          ],
           "optional": false
         },
         {
-          "key": "Condicion que dispara rollback automatico - metrica, tiempo, severidad.",
+          "key": "Condición que dispara rollback automático — métrica, tiempo, severidad.",
           "concept": "Trigger general que dispara el rollback automatico (metrica + tiempo + severidad).",
           "type": "text",
-          "examples": ["Crash-free < 98% por 2h sostenido en cualquier region.", "Inconsistencia detectada en validacion + sin posibilidad de fix-forward en 90 min.", "Disponibilidad < 80% sostenida 15 min en cualquier sucursal piloto."],
+          "examples": [
+            "Crash-free < 98% por 2h sostenido en cualquier region.",
+            "Inconsistencia detectada en validacion + sin posibilidad de fix-forward en 90 min.",
+            "Disponibilidad < 80% sostenida 15 min en cualquier sucursal piloto."
+          ],
           "optional": false
         }
       ]
@@ -628,91 +927,133 @@
           "key": "Eyebrow Slide 9",
           "concept": "Eyebrow del slide de plan de comunicacion.",
           "type": "text",
-          "examples": ["09 · Plan de comunicacion"],
+          "examples": [
+            "09 · Plan de comunicacion"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 9",
+          "key": "Título Slide 9",
           "concept": "Titulo del slide de plan de comunicacion.",
           "type": "text",
-          "examples": ["Plan de comunicacion"],
+          "examples": [
+            "Plan de comunicacion"
+          ],
           "optional": true
         },
         {
           "key": "Usuarios finales",
           "concept": "Audiencia de usuarios finales del despliegue.",
           "type": "text",
-          "examples": ["Todos los colaboradores", "Lideres de negocio", "Cajeros y supervisores"],
+          "examples": [
+            "Todos los colaboradores",
+            "Lideres de negocio",
+            "Cajeros y supervisores"
+          ],
           "optional": false
         },
         {
           "key": "Mensaje",
           "concept": "Mensaje a comunicar a la audiencia.",
           "type": "text",
-          "examples": ["Aviso y guia de uso", "Ventana de servicio y plan", "Calendario y plan de soporte"],
+          "examples": [
+            "Aviso y guia de uso",
+            "Ventana de servicio y plan",
+            "Calendario y plan de soporte"
+          ],
           "optional": false
         },
         {
           "key": "Email / app / cartelera",
           "concept": "Canal de comunicacion a usuarios finales.",
           "type": "text",
-          "examples": ["Email + Intranet", "Email + intranet", "Email + Teams"],
+          "examples": [
+            "Email + Intranet",
+            "Email + intranet",
+            "Email + Teams"
+          ],
           "optional": false
         },
         {
-          "key": "Lideres operacion",
+          "key": "Líderes operación",
           "concept": "Audiencia de lideres de operacion o area.",
           "type": "text",
-          "examples": ["Lideres de area", "Lideres de tienda"],
+          "examples": [
+            "Lideres de area",
+            "Lideres de tienda"
+          ],
           "optional": false
         },
         {
-          "key": "Reunion / email",
+          "key": "Reunión / email",
           "concept": "Canal de comunicacion para lideres de operacion.",
           "type": "text",
-          "examples": ["Town hall", "Comite", "Sesion + email"],
+          "examples": [
+            "Town hall",
+            "Comite",
+            "Sesion + email"
+          ],
           "optional": false
         },
         {
           "key": "Soporte N1/N2",
           "concept": "Audiencia del equipo de soporte (N1/N2).",
           "type": "text",
-          "examples": ["IT Service Desk + Workplace", "War room", "Mesa de Ayuda Retail + N2"],
+          "examples": [
+            "IT Service Desk + Workplace",
+            "War room",
+            "Mesa de Ayuda Retail + N2"
+          ],
           "optional": false
         },
         {
-          "key": "Runbook / sesion",
+          "key": "Runbook / sesión",
           "concept": "Canal/entregable para preparar al equipo de soporte.",
           "type": "text",
-          "examples": ["Runbook + sesion", "Runbook + ensayo"],
+          "examples": [
+            "Runbook + sesion",
+            "Runbook + ensayo"
+          ],
           "optional": false
         },
         {
-          "key": "Comite de cambios",
+          "key": "Comité de cambios",
           "concept": "Nombre del comite de cambios o gobierno.",
           "type": "text",
-          "examples": ["CAB", "Comite de cambios"],
+          "examples": [
+            "CAB",
+            "Comite de cambios"
+          ],
           "optional": false
         },
         {
-          "key": "Reunion",
+          "key": "Reunión",
           "concept": "Canal usado para presentar al comite.",
           "type": "text",
-          "examples": ["CAB", "Comite"],
+          "examples": [
+            "CAB",
+            "Comite"
+          ],
           "optional": false
         },
         {
           "key": "Proveedores",
           "concept": "Audiencia de proveedores externos involucrados.",
           "type": "text",
-          "examples": ["Proveedor SaaS app", "Oracle + EnterpriseDB", "Proveedor POS"],
+          "examples": [
+            "Proveedor SaaS app",
+            "Oracle + EnterpriseDB",
+            "Proveedor POS"
+          ],
           "optional": false
         },
         {
           "key": "Email",
           "concept": "Canal usado con los proveedores.",
           "type": "text",
-          "examples": ["Email"],
+          "examples": [
+            "Email"
+          ],
           "optional": false
         }
       ]
@@ -725,28 +1066,40 @@
           "key": "Eyebrow Slide 10",
           "concept": "Eyebrow del slide de criterios de exito.",
           "type": "text",
-          "examples": ["10 · Criterios de exito"],
+          "examples": [
+            "10 · Criterios de exito"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 10",
+          "key": "Título Slide 10",
           "concept": "Titulo del slide de criterios de exito.",
           "type": "text",
-          "examples": ["Criterios de exito"],
+          "examples": [
+            "Criterios de exito"
+          ],
           "optional": true
         },
         {
           "key": "Meta",
           "concept": "Meta operativa numerica o textual del despliegue.",
           "type": "text",
-          "examples": ["> 99.5%", "< 30s lag", "NPS >= 7.5"],
+          "examples": [
+            "> 99.5%",
+            "< 30s lag",
+            "NPS >= 7.5"
+          ],
           "optional": false
         },
         {
           "key": "Indicador operativo",
           "concept": "Descripcion del indicador operativo monitoreado para exito.",
           "type": "text",
-          "examples": ["Tickets/colab/dia", "Latencia p95", "Tickets/sucursal/dia"],
+          "examples": [
+            "Tickets/colab/dia",
+            "Latencia p95",
+            "Tickets/sucursal/dia"
+          ],
           "optional": false
         }
       ]
@@ -759,64 +1112,129 @@
           "key": "Eyebrow Slide 11",
           "concept": "Eyebrow del slide de cierre del despliegue.",
           "type": "text",
-          "examples": ["11 · Cierre del despliegue"],
+          "examples": [
+            "11 · Cierre del despliegue"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 11",
+          "key": "Título Slide 11",
           "concept": "Titulo del slide de cierre del despliegue.",
           "type": "text",
-          "examples": ["Cierre del despliegue"],
+          "examples": [
+            "Cierre del despliegue"
+          ],
           "optional": true
         },
         {
           "key": "Exitoso / parcial / con observaciones",
           "concept": "Detalle complementario del estado final del despliegue.",
           "type": "text",
-          "examples": ["Pre-rollout", "T-7 · simulacro OK", "Pre-despliegue · listo para Fase 1"],
+          "examples": [
+            "Pre-rollout",
+            "T-7 · simulacro OK",
+            "Pre-despliegue · listo para Fase 1"
+          ],
           "optional": false
         },
         {
           "key": "Cantidad",
           "concept": "Cantidad de incidentes registrados en el despliegue.",
           "type": "text",
-          "examples": ["0", "0", "0"],
+          "examples": [
+            "0",
+            "0",
+            "0"
+          ],
           "optional": false
         },
         {
           "key": "Resumen",
           "concept": "Resumen breve de los incidentes registrados.",
           "type": "text",
-          "examples": ["sin incidentes en QA", "simulacro sin incidentes"],
+          "examples": [
+            "sin incidentes en QA",
+            "simulacro sin incidentes"
+          ],
           "optional": false
         },
         {
           "key": "Acciones",
           "concept": "Detalle de acciones pendientes tras el despliegue.",
           "type": "text",
-          "examples": ["1 pendiente · contenidos de onboarding", "3 pendientes · script de rollback final", "2 pendientes · plan de rollback en revision"],
+          "examples": [
+            "1 pendiente · contenidos de onboarding",
+            "3 pendientes · script de rollback final",
+            "2 pendientes · plan de rollback en revision"
+          ],
           "optional": false
         },
         {
-          "key": "Proxima accion",
+          "key": "Próxima acción",
           "concept": "Siguiente accion concreta tras el cierre.",
           "type": "text",
-          "examples": ["Confirmar fecha Fase 1 (12/08)", "Ejecutar ensayo final el 12/09", "Confirmar fecha Fase 1 (15/08)"],
+          "examples": [
+            "Confirmar fecha Fase 1 (12/08)",
+            "Ejecutar ensayo final el 12/09",
+            "Confirmar fecha Fase 1 (15/08)"
+          ],
           "optional": false
         },
         {
           "key": "Aprobada por",
           "concept": "Rol/persona del negocio que valida el cierre.",
           "type": "text",
-          "examples": ["CHRO", "CTO + Riesgo Tecnologico", "Lider Operacion Nacional"],
+          "examples": [
+            "CHRO",
+            "CTO + Riesgo Tecnologico",
+            "Lider Operacion Nacional"
+          ],
           "optional": false
         },
         {
           "key": "Estado final",
           "concept": "Estado final del despliegue mencionado en el mensaje ejecutivo.",
           "type": "text",
-          "examples": ["Pre-rollout", "T-7 · simulacro OK", "Pre-despliegue"],
+          "examples": [
+            "Pre-rollout",
+            "T-7 · simulacro OK",
+            "Pre-despliegue"
+          ],
           "optional": false
+        }
+      ]
+    },
+    {
+      "id": "branding",
+      "title": "Branding y meta",
+      "placeholders": [
+        {
+          "key": "Título navegador",
+          "concept": "Texto del <title> del HTML — aparece en la pestaña del navegador y como nombre al guardar como PDF.",
+          "type": "text",
+          "examples": [
+            "Rollout · Despliegue"
+          ],
+          "optional": true,
+          "guidance": "Si no se personaliza, usa el tipo de presentación (default de la plantilla)."
+        },
+        {
+          "key": "Eyebrow portada",
+          "concept": "Texto pequeño sobre el título principal de la portada. Suele indicar tipo de presentación, contexto o destinatario.",
+          "type": "text",
+          "examples": [
+            "Rollout · Despliegue"
+          ],
+          "optional": true,
+          "guidance": "Mantén 2–4 palabras. Si no se personaliza, usa el tipo (ej. 'Comité ejecutivo')."
+        },
+        {
+          "key": "Pie del documento",
+          "concept": "Texto institucional del footer del slide de portada (suele ir junto a la clasificación del documento).",
+          "type": "text",
+          "examples": [],
+          "optional": true,
+          "guidance": "Default 'Documento ejecutivo interno'. Cambiar solo si hay un nombre oficial."
         }
       ]
     },
@@ -825,17 +1243,24 @@
       "title": "Express · Plan",
       "placeholders": [
         {
-          "key": "Titulo Slide 13",
+          "key": "Título Slide 13",
           "concept": "Titulo del slide express de resumen/plan.",
           "type": "text",
-          "examples": ["Resumen del despliegue", "Estrategia y criterios"],
+          "examples": [
+            "Resumen del despliegue",
+            "Estrategia y criterios"
+          ],
           "optional": true
         },
         {
           "key": "Link",
           "concept": "Numero o link de evidencia (version express).",
           "type": "text",
-          "examples": ["QA-2026-145", "TEST-MIG-091", "QA-2026-074"],
+          "examples": [
+            "QA-2026-145",
+            "TEST-MIG-091",
+            "QA-2026-074"
+          ],
           "optional": false
         }
       ]
@@ -845,17 +1270,24 @@
       "title": "Express · Criterios",
       "placeholders": [
         {
-          "key": "Titulo Slide 14",
+          "key": "Título Slide 14",
           "concept": "Titulo del slide express de criterios de exito y rollback.",
           "type": "text",
-          "examples": ["Decision de pase", "Criterios de exito y rollback"],
+          "examples": [
+            "Decision de pase",
+            "Criterios de exito y rollback"
+          ],
           "optional": true
         },
         {
-          "key": "Condicion que dispara rollback automatico.",
+          "key": "Condición que dispara rollback automático.",
           "concept": "Trigger sintetico de rollback en la version express.",
           "type": "text",
-          "examples": ["Crash-free <98% por 2h sostenido · halt y revert", "Inconsistencia detectada · sin fix-forward en 90 min", "Disponibilidad <80% sostenida 15 min · escenario critico"],
+          "examples": [
+            "Crash-free <98% por 2h sostenido · halt y revert",
+            "Inconsistencia detectada · sin fix-forward en 90 min",
+            "Disponibilidad <80% sostenida 15 min · escenario critico"
+          ],
           "optional": false
         }
       ]

@@ -6,73 +6,170 @@
     {
       "id": "incidente-identidad",
       "question": "Identifica el incidente: titulo / codigo, subtitulo descriptivo, sistema o aplicacion afectada, area o jefatura responsable y fecha del incidente.",
-      "covers": ["Titulo de la presentacion", "Subtitulo descriptivo de la presentacion", "Sistema / Aplicacion", "Area / Jefatura", "Nombre de presentacion", "Sistema", "Clasificacion del documento"]
+      "covers": [
+        "Título de la presentación",
+        "Subtítulo descriptivo de la presentación",
+        "Sistema / Aplicación",
+        "Área / Jefatura",
+        "Nombre de presentación",
+        "Sistema",
+        "Clasificación del documento"
+      ]
     },
     {
       "id": "resumen-y-cronologia",
       "question": "Describe que ocurrio en 1-2 lineas sin jerga, causa preliminar, estado actual, accion principal, hora de inicio, duracion total, impacto resumido y eventos clave (deteccion, diagnostico, escalamiento, mitigacion, cierre) con sus responsables.",
-      "covers": ["Descripcion breve del incidente, en una o dos lineas, sin jerga tecnica.", "Causa resumida", "Resuelto / mitigado / en seguimiento", "Accion ejecutada", "Impacto operativo / negocio", "Descripcion breve", "Canal / origen", "Equipo", "Accion", "Responsable", "Detalle del evento"]
+      "covers": [
+        "Descripción breve del incidente, en una o dos líneas, sin jerga técnica.",
+        "Causa resumida",
+        "Resuelto / mitigado / en seguimiento",
+        "Acción ejecutada",
+        "Impacto operativo / negocio",
+        "Descripción breve",
+        "Canal / origen",
+        "Equipo",
+        "Acción",
+        "Responsable",
+        "Detalle del evento"
+      ]
     },
     {
       "id": "impacto-operativo",
       "question": "Cuantifica el impacto: usuarios y procesos afectados, alcance geografico/operativo, impacto de negocio, canal afectado, tipo de error, ventana, cumplimiento SLA y accion de reposicion. Lista 4 procesos con su detalle de afectacion.",
-      "covers": ["Cantidad / grupo", "Proceso 1, 2", "Alcance", "Geografico / operativo", "Impacto", "Estimacion", "Proceso 1", "Proceso 2", "Proceso 3", "Proceso 4", "Detalle de afectacion", "Web / app / API / batch", "Caida total / parcial / lentitud", "Cumplido / no cumplido", "Accion tomada para reponer"]
+      "covers": [
+        "Cantidad / grupo",
+        "Proceso 1, 2",
+        "Alcance",
+        "Geográfico / operativo",
+        "Impacto",
+        "Estimación",
+        "Proceso 1",
+        "Proceso 2",
+        "Proceso 3",
+        "Proceso 4",
+        "Detalle de afectación",
+        "Web / app / API / batch",
+        "Caída total / parcial / lentitud",
+        "Cumplido / no cumplido",
+        "Acción tomada para reponer"
+      ]
     },
     {
       "id": "causa-raiz",
       "question": "Detalla las cuatro dimensiones de la causa raiz: tecnica (componente afectado), operativa (equipo), proceso (control faltante) y monitoreo (alerta faltante). Cierra con una sintesis final de causa raiz.",
-      "covers": ["Causa tecnica identificada", "Componente afectado", "Causa operativa identificada", "Brecha de proceso o gobierno", "Control faltante", "Brecha de alerta / trazabilidad", "Alerta faltante", "Sintesis final de la causa raiz", "Causa final"]
+      "covers": [
+        "Componente afectado",
+        "Control faltante",
+        "Alerta faltante",
+        "Causa final"
+      ]
     },
     {
       "id": "acciones-y-seguimiento",
       "question": "Lista 5 acciones ejecutadas con responsable y resultado, mas 5 acciones correctivas/preventivas con tipo, responsable, fecha compromiso, evidencia esperada y estado. Agrega 3 acciones pendientes para el plan de seguimiento y la proxima revision (fecha y foro).",
-      "covers": ["Accion 1", "Accion 2", "Accion 3", "Accion 4", "Accion 5", "Resultado", "Evidencia", "Accion pendiente 1", "Accion pendiente 2", "Accion pendiente 3", "Foro / comite"]
+      "covers": [
+        "Acción 1",
+        "Acción 2",
+        "Acción 3",
+        "Acción 4",
+        "Acción 5",
+        "Resultado",
+        "Evidencia",
+        "Acción pendiente 1",
+        "Acción pendiente 2",
+        "Acción pendiente 3",
+        "Foro / comité"
+      ]
     },
     {
       "id": "lecciones-y-cierre",
       "question": "Comparte 5 lecciones aprendidas (monitoreo, despliegue, soporte, comunicacion, validacion) y el cierre ejecutivo: estado actual, 3 brechas identificadas y riesgo residual que queda en seguimiento.",
-      "covers": ["Leccion relacionada a alertas", "Leccion relacionada a pases", "Leccion relacionada a atencion inicial", "Leccion relacionada a coordinacion", "Leccion relacionada a QA", "Estado actual", "Brecha 1", "Brecha 2", "Brecha 3", "Riesgo que queda en seguimiento"]
+      "covers": [
+        "Estado actual",
+        "Brecha 1",
+        "Brecha 2",
+        "Brecha 3",
+        "Riesgo que queda en seguimiento"
+      ]
     }
   ],
   "sections": [
+    {
+      "id": "cierre",
+      "title": "Cierre",
+      "placeholders": [
+        {
+          "key": "Sistema",
+          "concept": "Nombre corto del sistema afectado (footer de cada slide).",
+          "type": "text",
+          "examples": [
+            "Pagos Online",
+            "POS Sucursales",
+            "Core BD"
+          ],
+          "guidance": "Mismo nombre que en portada, abreviado si es necesario.",
+          "optional": false
+        }
+      ]
+    },
     {
       "id": "01-portada",
       "title": "Portada",
       "placeholders": [
         {
-          "key": "Area / Jefatura",
+          "key": "Área / Jefatura",
           "concept": "Area, gerencia o jefatura duena del incidente (marca superior izquierda).",
           "type": "text",
-          "examples": ["Tecnologia · Plataforma de Pagos", "Tecnologia · POS", "Tecnologia · DBAs"],
+          "examples": [
+            "Tecnologia · Plataforma de Pagos",
+            "Tecnologia · POS",
+            "Tecnologia · DBAs"
+          ],
           "optional": false
         },
         {
-          "key": "Titulo de la presentacion",
+          "key": "Título de la presentación",
           "concept": "Titulo principal del post mortem; suele incluir codigo de incidente.",
           "type": "text",
-          "examples": ["Caida de Pagos Online · INC-2026-118", "Lentitud Sistema de Cajas · INC-2026-094", "Perdida de Conexion BD Productiva · INC-2026-201"],
+          "examples": [
+            "Caida de Pagos Online · INC-2026-118",
+            "Lentitud Sistema de Cajas · INC-2026-094",
+            "Perdida de Conexion BD Productiva · INC-2026-201"
+          ],
           "guidance": "Usa <br/> para cortar la linea en HTML si el titulo es largo.",
           "optional": false
         },
         {
-          "key": "Subtitulo descriptivo de la presentacion",
+          "key": "Subtítulo descriptivo de la presentación",
           "concept": "Frase corta que contextualiza el incidente.",
           "type": "text",
-          "examples": ["Analisis del incidente de pagos en e-commerce — pre-Black Friday.", "Lentitud generalizada del POS en 142 sucursales — 3h12.", "Perdida total de conexion a BD critica durante 4h08."],
+          "examples": [
+            "Analisis del incidente de pagos en e-commerce — pre-Black Friday.",
+            "Lentitud generalizada del POS en 142 sucursales — 3h12.",
+            "Perdida total de conexion a BD critica durante 4h08."
+          ],
           "optional": false
         },
         {
-          "key": "Sistema / Aplicacion",
+          "key": "Sistema / Aplicación",
           "concept": "Nombre del sistema o aplicacion afectada (forma extensa).",
           "type": "text",
-          "examples": ["E-commerce · Plataforma de Pagos", "POS · Sistema de Punto de Venta", "Plataforma Operativa · BD Central"],
+          "examples": [
+            "E-commerce · Plataforma de Pagos",
+            "POS · Sistema de Punto de Venta",
+            "Plataforma Operativa · BD Central"
+          ],
           "optional": false
         },
         {
-          "key": "Clasificacion del documento",
+          "key": "Clasificación del documento",
           "concept": "Etiqueta de confidencialidad o audiencia del documento.",
           "type": "text",
-          "examples": ["Confidencial · Post Mortem", "Confidencial · Operaciones", "Confidencial · Comite de crisis"],
+          "examples": [
+            "Confidencial · Post Mortem",
+            "Confidencial · Operaciones",
+            "Confidencial · Comite de crisis"
+          ],
           "optional": false
         }
       ]
@@ -82,60 +179,87 @@
       "title": "Resumen ejecutivo",
       "placeholders": [
         {
-          "key": "Nombre de presentacion",
+          "key": "Nombre de presentación",
           "concept": "Forma corta del titulo/codigo del incidente para encabezados.",
           "type": "text",
-          "examples": ["INC-2026-118 · Pagos online", "INC-2026-094 · POS", "INC-2026-201 · BD Central"],
+          "examples": [
+            "INC-2026-118 · Pagos online",
+            "INC-2026-094 · POS",
+            "INC-2026-201 · BD Central"
+          ],
           "optional": false
         },
         {
           "key": "Eyebrow Slide 2",
           "concept": "Eyebrow del slide; default '02 · Resumen ejecutivo'.",
           "type": "text",
-          "examples": ["02 · Resumen ejecutivo"],
+          "examples": [
+            "02 · Resumen ejecutivo"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 2",
+          "key": "Título Slide 2",
           "concept": "Titulo del slide; default 'Resumen ejecutivo'.",
           "type": "text",
-          "examples": ["Resumen del incidente"],
+          "examples": [
+            "Resumen del incidente"
+          ],
           "optional": true
         },
         {
-          "key": "Descripcion breve del incidente, en una o dos lineas, sin jerga tecnica.",
+          "key": "Descripción breve del incidente, en una o dos líneas, sin jerga técnica.",
           "concept": "Que ocurrio, descrito de forma ejecutiva sin tecnicismos.",
           "type": "text",
-          "examples": ["Caida total del checkout de pagos durante 1h47 en horario nocturno. Tarjetas y wallets afectadas.", "Lentitud generalizada del POS en 142 sucursales: transacciones de 2s a 18s. Sin caida total.", "Perdida total de conexion a BD central por failover de storage. Toda la operativa caida por 4h08."],
+          "examples": [
+            "Caida total del checkout de pagos durante 1h47 en horario nocturno. Tarjetas y wallets afectadas.",
+            "Lentitud generalizada del POS en 142 sucursales: transacciones de 2s a 18s. Sin caida total.",
+            "Perdida total de conexion a BD central por failover de storage. Toda la operativa caida por 4h08."
+          ],
           "optional": false
         },
         {
           "key": "Causa resumida",
           "concept": "Causa preliminar resumida en una frase.",
           "type": "text",
-          "examples": ["Saturacion de pool de conexiones en gateway", "Tabla de logs sin indice en BD central", "Failover de storage con corrupcion de replica"],
+          "examples": [
+            "Saturacion de pool de conexiones en gateway",
+            "Tabla de logs sin indice en BD central",
+            "Failover de storage con corrupcion de replica"
+          ],
           "optional": false
         },
         {
           "key": "Resuelto / mitigado / en seguimiento",
           "concept": "Estado actual del incidente.",
           "type": "enum",
-          "examples": ["Resuelto", "Resuelto · seguimiento abierto"],
+          "examples": [
+            "Resuelto",
+            "Resuelto · seguimiento abierto"
+          ],
           "guidance": "Valores tipicos: Resuelto, Mitigado, En seguimiento.",
           "optional": false
         },
         {
-          "key": "Accion ejecutada",
+          "key": "Acción ejecutada",
           "concept": "Accion principal que mitigo o resolvio el incidente.",
           "type": "text",
-          "examples": ["Reinicio escalonado del gateway + ampliacion de pool", "Creacion de indice + purga de logs antiguos", "Promocion de replica de DR + restore de ultimos 12 min"],
+          "examples": [
+            "Reinicio escalonado del gateway + ampliacion de pool",
+            "Creacion de indice + purga de logs antiguos",
+            "Promocion de replica de DR + restore de ultimos 12 min"
+          ],
           "optional": false
         },
         {
           "key": "Impacto operativo / negocio",
           "concept": "Impacto cuantificado o cualificado del incidente para negocio.",
           "type": "text",
-          "examples": ["Perdida estimada de S/ 480.000 en ventas. 14.200 carritos abandonados.", "Filas en sucursales · NPS -12 puntos en el dia · sin perdida directa", "Operativa caida a nivel nacional · estimacion S/ 1.2M en impacto · auditoria regulatoria abierta"],
+          "examples": [
+            "Perdida estimada de S/ 480.000 en ventas. 14.200 carritos abandonados.",
+            "Filas en sucursales · NPS -12 puntos en el dia · sin perdida directa",
+            "Operativa caida a nivel nacional · estimacion S/ 1.2M en impacto · auditoria regulatoria abierta"
+          ],
           "optional": false
         }
       ]
@@ -148,56 +272,84 @@
           "key": "Eyebrow Slide 3",
           "concept": "Eyebrow del slide; default '03 · Linea de tiempo'.",
           "type": "text",
-          "examples": ["03 · Linea de tiempo"],
+          "examples": [
+            "03 · Linea de tiempo"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 3",
+          "key": "Título Slide 3",
           "concept": "Titulo del slide; default 'Linea de tiempo'.",
           "type": "text",
-          "examples": ["Cronologia del incidente"],
+          "examples": [
+            "Cronologia del incidente"
+          ],
           "optional": true
         },
         {
-          "key": "Descripcion breve",
+          "key": "Descripción breve",
           "concept": "Descripcion breve del hito 'Inicio de afectacion' en la timeline.",
           "type": "text",
-          "examples": ["Caida total checkout de pagos · 1h47", "Lentitud POS 142 sucursales · 3h12", "Perdida total BD productiva · 4h08"],
+          "examples": [
+            "Caida total checkout de pagos · 1h47",
+            "Lentitud POS 142 sucursales · 3h12",
+            "Perdida total BD productiva · 4h08"
+          ],
           "optional": false
         },
         {
           "key": "Canal / origen",
           "concept": "Canal u origen del primer reporte/alerta.",
           "type": "text",
-          "examples": ["Monitoreo automatico", "Reporte desde sucursales", "Monitor 24/7"],
+          "examples": [
+            "Monitoreo automatico",
+            "Reporte desde sucursales",
+            "Monitor 24/7"
+          ],
           "optional": false
         },
         {
           "key": "Equipo",
           "concept": "Equipo al que se escalo el incidente.",
           "type": "text",
-          "examples": ["Equipo Pagos", "Equipo POS", "Equipo DBA + Storage"],
+          "examples": [
+            "Equipo Pagos",
+            "Equipo POS",
+            "Equipo DBA + Storage"
+          ],
           "optional": false
         },
         {
-          "key": "Accion",
+          "key": "Acción",
           "concept": "Accion de mitigacion ejecutada en la timeline.",
           "type": "text",
-          "examples": ["Reinicio escalonado + ampliacion pool", "Crear indice + purga de logs", "Promocion de DR + restore de WAL"],
+          "examples": [
+            "Reinicio escalonado + ampliacion pool",
+            "Crear indice + purga de logs",
+            "Promocion de DR + restore de WAL"
+          ],
           "optional": false
         },
         {
           "key": "Responsable",
           "concept": "Persona o rol responsable (validador, ejecutor, owner).",
           "type": "text",
-          "examples": ["SRE Pagos", "Operaciones POS", "Monitor 24/7"],
+          "examples": [
+            "SRE Pagos",
+            "Operaciones POS",
+            "Monitor 24/7"
+          ],
           "optional": false
         },
         {
           "key": "Detalle del evento",
           "concept": "Detalle del evento de la tabla cronologica (deteccion, diagnostico, comunicacion, mitigacion, cierre).",
           "type": "text",
-          "examples": ["Anomalia detectada en metricas de gateway", "Reportes desde sucursales", "Perdida de heartbeat de BD primaria"],
+          "examples": [
+            "Anomalia detectada en metricas de gateway",
+            "Reportes desde sucursales",
+            "Perdida de heartbeat de BD primaria"
+          ],
           "optional": false
         }
       ]
@@ -210,105 +362,160 @@
           "key": "Eyebrow Slide 4",
           "concept": "Eyebrow del slide; default '04 · Impacto operativo'.",
           "type": "text",
-          "examples": ["04 · Impacto operativo"],
+          "examples": [
+            "04 · Impacto operativo"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 4",
+          "key": "Título Slide 4",
           "concept": "Titulo del slide; default 'Impacto operativo'.",
           "type": "text",
-          "examples": ["Alcance e impacto"],
+          "examples": [
+            "Alcance e impacto"
+          ],
           "optional": true
         },
         {
           "key": "Cantidad / grupo",
           "concept": "Detalle complementario sobre los usuarios afectados.",
           "type": "text",
-          "examples": ["~14.200 carritos", "142 sucursales · ~80k tx lentas", "Toda la operacion · ~280k usuarios"],
+          "examples": [
+            "~14.200 carritos",
+            "142 sucursales · ~80k tx lentas",
+            "Toda la operacion · ~280k usuarios"
+          ],
           "optional": false
         },
         {
           "key": "Proceso 1, 2",
           "concept": "Detalle resumido de los procesos afectados (KPI).",
           "type": "text",
-          "examples": ["Checkout · Wallets", "Cobranza · validacion medios", "Operativa transaccional · integracion"],
+          "examples": [
+            "Checkout · Wallets",
+            "Cobranza · validacion medios",
+            "Operativa transaccional · integracion"
+          ],
           "optional": false
         },
         {
           "key": "Alcance",
           "concept": "Alcance del incidente (geografico u operativo).",
           "type": "text",
-          "examples": ["Web + App + API", "Nacional · sucursales", "Nacional · todos los canales"],
+          "examples": [
+            "Web + App + API",
+            "Nacional · sucursales",
+            "Nacional · todos los canales"
+          ],
           "optional": false
         },
         {
-          "key": "Geografico / operativo",
+          "key": "Geográfico / operativo",
           "concept": "Detalle del alcance.",
           "type": "text",
-          "examples": ["Toda la operacion e-commerce", "Nivel nacional", "Nacional"],
+          "examples": [
+            "Toda la operacion e-commerce",
+            "Nivel nacional",
+            "Nacional"
+          ],
           "optional": false
         },
         {
           "key": "Impacto",
           "concept": "Impacto principal de negocio en el KPI.",
           "type": "text",
-          "examples": ["Perdida estimada en ventas", "NPS −12 puntos del dia", "Operativa caida a nivel pais"],
+          "examples": [
+            "Perdida estimada en ventas",
+            "NPS −12 puntos del dia",
+            "Operativa caida a nivel pais"
+          ],
           "optional": false
         },
         {
-          "key": "Estimacion",
+          "key": "Estimación",
           "concept": "Estimacion monetaria o complemento del impacto.",
           "type": "text",
-          "examples": ["S/ 480k", "Sin perdida directa", "S/ 1.2M · multa potencial"],
+          "examples": [
+            "S/ 480k",
+            "Sin perdida directa",
+            "S/ 1.2M · multa potencial"
+          ],
           "optional": false
         },
         {
           "key": "Proceso 1",
           "concept": "Nombre del primer proceso afectado (lista checklist).",
           "type": "text",
-          "examples": ["Checkout tarjetas", "Cobranza POS", "Operativa transaccional"],
+          "examples": [
+            "Checkout tarjetas",
+            "Cobranza POS",
+            "Operativa transaccional"
+          ],
           "optional": false
         },
         {
           "key": "Proceso 2",
           "concept": "Nombre del segundo proceso afectado.",
           "type": "text",
-          "examples": ["Wallets digitales", "Validacion medios de pago", "Reporting interno"],
+          "examples": [
+            "Wallets digitales",
+            "Validacion medios de pago",
+            "Reporting interno"
+          ],
           "optional": false
         },
         {
           "key": "Proceso 3",
           "concept": "Nombre del tercer proceso afectado.",
           "type": "text",
-          "examples": ["Recurrentes / suscripciones", "Sincronizacion inventario", "Integracion con socios"],
+          "examples": [
+            "Recurrentes / suscripciones",
+            "Sincronizacion inventario",
+            "Integracion con socios"
+          ],
           "optional": false
         },
         {
           "key": "Proceso 4",
           "concept": "Nombre del cuarto proceso (tipicamente sin afectacion).",
           "type": "text",
-          "examples": ["Pagos en efectivo offline", "Cierres de caja", "Procesos batch nocturnos"],
+          "examples": [
+            "Pagos en efectivo offline",
+            "Cierres de caja",
+            "Procesos batch nocturnos"
+          ],
           "optional": false
         },
         {
-          "key": "Detalle de afectacion",
+          "key": "Detalle de afectación",
           "concept": "Detalle corto de como afecto a cada proceso.",
           "type": "text",
-          "examples": ["Sin respuesta del gateway", "Latencia de 2s a 18s", "Caida total"],
+          "examples": [
+            "Sin respuesta del gateway",
+            "Latencia de 2s a 18s",
+            "Caida total"
+          ],
           "optional": false
         },
         {
           "key": "Web / app / API / batch",
           "concept": "Canal especifico afectado.",
           "type": "text",
-          "examples": ["Web + App + API", "POS fisico + API", "Todos los canales"],
+          "examples": [
+            "Web + App + API",
+            "POS fisico + API",
+            "Todos los canales"
+          ],
           "optional": false
         },
         {
-          "key": "Caida total / parcial / lentitud",
+          "key": "Caída total / parcial / lentitud",
           "concept": "Tipo de error o degradacion observada.",
           "type": "enum",
-          "examples": ["Caida total", "Lentitud"],
+          "examples": [
+            "Caida total",
+            "Lentitud"
+          ],
           "guidance": "Valores tipicos: Caida total, Caida parcial, Lentitud, Degradacion.",
           "optional": false
         },
@@ -316,14 +523,22 @@
           "key": "Cumplido / no cumplido",
           "concept": "Estado de cumplimiento del SLA contractual.",
           "type": "enum",
-          "examples": ["No cumplido (SLA 99.9%)", "No cumplido (SLA latencia)", "No cumplido (RTO 1h)"],
+          "examples": [
+            "No cumplido (SLA 99.9%)",
+            "No cumplido (SLA latencia)",
+            "No cumplido (RTO 1h)"
+          ],
           "optional": false
         },
         {
-          "key": "Accion tomada para reponer",
+          "key": "Acción tomada para reponer",
           "concept": "Como se reposicionaron transacciones u operacion tras el incidente.",
           "type": "text",
-          "examples": ["Re-procesamiento batch a las 06:00 del dia siguiente", "N/A — transacciones se completaron", "Restore de transacciones desde logs binarios"],
+          "examples": [
+            "Re-procesamiento batch a las 06:00 del dia siguiente",
+            "N/A — transacciones se completaron",
+            "Restore de transacciones desde logs binarios"
+          ],
           "optional": false
         }
       ]
@@ -336,70 +551,106 @@
           "key": "Eyebrow Slide 5",
           "concept": "Eyebrow del slide; default '05 · Causa raiz'.",
           "type": "text",
-          "examples": ["05 · Causa raiz"],
+          "examples": [
+            "05 · Causa raiz"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 5",
+          "key": "Título Slide 5",
           "concept": "Titulo del slide; default 'Causa raiz'.",
           "type": "text",
-          "examples": ["Analisis de causa raiz"],
+          "examples": [
+            "Analisis de causa raiz"
+          ],
           "optional": true
         },
         {
-          "key": "Causa tecnica identificada — descripcion detallada de la falla en el sistema.",
+          "key": "Causa técnica identificada — descripción detallada de la falla en el sistema.",
           "concept": "Descripcion tecnica detallada de la falla principal.",
           "type": "text",
-          "examples": ["Pool de conexiones del gateway de pagos saturado por leak en handler de timeouts. Sin liberacion de sockets.", "Tabla de logs (50M registros) sin indice en query critica de POS. Locks de tabla en cada transaccion.", "Failover automatico de storage SAN con corrupcion de bloques en replica primaria. Inconsistencia de WAL."],
+          "examples": [
+            "Pool de conexiones del gateway de pagos saturado por leak en handler de timeouts. Sin liberacion de sockets.",
+            "Tabla de logs (50M registros) sin indice en query critica de POS. Locks de tabla en cada transaccion.",
+            "Failover automatico de storage SAN con corrupcion de bloques en replica primaria. Inconsistencia de WAL."
+          ],
           "optional": false
         },
         {
           "key": "Componente afectado",
           "concept": "Componente tecnico afectado (servicio, version, host).",
           "type": "text",
-          "examples": ["gateway-pagos-svc · v2.14", "pos-transactions · BD postgres", "oracle-prod-01 · SAN-A"],
+          "examples": [
+            "gateway-pagos-svc · v2.14",
+            "pos-transactions · BD postgres",
+            "oracle-prod-01 · SAN-A"
+          ],
           "optional": false
         },
         {
-          "key": "Causa operativa identificada — proceso, ejecucion manual, error humano, etc.",
+          "key": "Causa operativa identificada — proceso, ejecución manual, error humano, etc.",
           "concept": "Causa operativa contribuyente (proceso humano, ejecucion).",
           "type": "text",
-          "examples": ["Sin alertas de saturacion de pool. El runbook nocturno no incluia este escenario.", "Sin proceso de mantenimiento periodico de tablas operativas. Sin politica de retencion.", "DR no se ejecutaba en simulacro real desde hace 14 meses. Procedimiento desactualizado."],
+          "examples": [
+            "Sin alertas de saturacion de pool. El runbook nocturno no incluia este escenario.",
+            "Sin proceso de mantenimiento periodico de tablas operativas. Sin politica de retencion.",
+            "DR no se ejecutaba en simulacro real desde hace 14 meses. Procedimiento desactualizado."
+          ],
           "optional": false
         },
         {
           "key": "Brecha de proceso o gobierno — controles ausentes, revisiones omitidas.",
           "concept": "Brecha de proceso o gobierno detectada.",
           "type": "text",
-          "examples": ["Sin gate de carga obligatorio antes de pre-temporada. Cambio merged sin revision.", "Cambios en schema sin revision de DBA. Politica de purga no aplicada.", "Politica de DRP exigia simulacro semestral. No se cumplio."],
+          "examples": [
+            "Sin gate de carga obligatorio antes de pre-temporada. Cambio merged sin revision.",
+            "Cambios en schema sin revision de DBA. Politica de purga no aplicada.",
+            "Politica de DRP exigia simulacro semestral. No se cumplio."
+          ],
           "optional": false
         },
         {
           "key": "Control faltante",
           "concept": "Control especifico que falto en el proceso.",
           "type": "text",
-          "examples": ["Code review obligatorio", "Politica de retencion de datos", "Simulacro DR semestral"],
+          "examples": [
+            "Code review obligatorio",
+            "Politica de retencion de datos",
+            "Simulacro DR semestral"
+          ],
           "optional": false
         },
         {
-          "key": "Brecha de alerta / trazabilidad — metricas no configuradas, alertas no disparadas.",
+          "key": "Brecha de alerta / trazabilidad — métricas no configuradas, alertas no disparadas.",
           "concept": "Brecha de monitoreo/observabilidad detectada.",
           "type": "text",
-          "examples": ["Metricas de pool no enviadas a Datadog. Trazas sin correlacion end-to-end.", "Latencia de POS sin alerta. Solo se monitoreaba disponibilidad.", "Alerta de salud de replica desactivada hace 8 meses por ruido."],
+          "examples": [
+            "Metricas de pool no enviadas a Datadog. Trazas sin correlacion end-to-end.",
+            "Latencia de POS sin alerta. Solo se monitoreaba disponibilidad.",
+            "Alerta de salud de replica desactivada hace 8 meses por ruido."
+          ],
           "optional": false
         },
         {
           "key": "Alerta faltante",
           "concept": "Alerta o metrica especifica que falto.",
           "type": "text",
-          "examples": ["Connection pool > 80%", "Latencia POS p95 > 5s", "Lag de replica > 30s"],
+          "examples": [
+            "Connection pool > 80%",
+            "Latencia POS p95 > 5s",
+            "Lag de replica > 30s"
+          ],
           "optional": false
         },
         {
-          "key": "Sintesis final de la causa raiz — una frase que cierra el analisis.",
+          "key": "Síntesis final de la causa raíz — una frase que cierra el análisis.",
           "concept": "Sintesis final de la causa raiz en una frase ejecutiva.",
           "type": "text",
-          "examples": ["Leak de sockets en handler de timeouts + ausencia de alertas de saturacion = caida sin deteccion temprana.", "Crecimiento descontrolado de tabla de logs + ausencia de indice = degradacion de performance del POS.", "Falla de storage + DR sin probar + alerta de replica desactivada = recuperacion mas lenta de lo esperado."],
+          "examples": [
+            "Leak de sockets en handler de timeouts + ausencia de alertas de saturacion = caida sin deteccion temprana.",
+            "Crecimiento descontrolado de tabla de logs + ausencia de indice = degradacion de performance del POS.",
+            "Falla de storage + DR sin probar + alerta de replica desactivada = recuperacion mas lenta de lo esperado."
+          ],
           "optional": false
         }
       ]
@@ -412,56 +663,82 @@
           "key": "Eyebrow Slide 6",
           "concept": "Eyebrow del slide; default '06 · Acciones ejecutadas'.",
           "type": "text",
-          "examples": ["06 · Acciones ejecutadas"],
+          "examples": [
+            "06 · Acciones ejecutadas"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 6",
+          "key": "Título Slide 6",
           "concept": "Titulo del slide; default 'Acciones ejecutadas'.",
           "type": "text",
-          "examples": ["Acciones ejecutadas"],
+          "examples": [
+            "Acciones ejecutadas"
+          ],
           "optional": true
         },
         {
-          "key": "Accion 1",
+          "key": "Acción 1",
           "concept": "Primera accion ejecutada durante la respuesta al incidente.",
           "type": "text",
-          "examples": ["Confirmar caida en monitoreo y abrir war room", "Identificar sucursales afectadas", "Confirmar caida y abrir war room nivel 1"],
+          "examples": [
+            "Confirmar caida en monitoreo y abrir war room",
+            "Identificar sucursales afectadas",
+            "Confirmar caida y abrir war room nivel 1"
+          ],
           "optional": false
         },
         {
-          "key": "Accion 2",
+          "key": "Acción 2",
           "concept": "Segunda accion ejecutada.",
           "type": "text",
-          "examples": ["Identificar pool saturado en gateway", "Analizar logs y queries lentas", "Diagnosticar storage y descartar replica primaria"],
+          "examples": [
+            "Identificar pool saturado en gateway",
+            "Analizar logs y queries lentas",
+            "Diagnosticar storage y descartar replica primaria"
+          ],
           "optional": false
         },
         {
-          "key": "Accion 3",
+          "key": "Acción 3",
           "concept": "Tercera accion ejecutada.",
           "type": "text",
-          "examples": ["Reiniciar gateway en modo escalonado", "Crear indice en tabla de logs (online)", "Iniciar procedimiento DR — promocion de DR"],
+          "examples": [
+            "Reiniciar gateway en modo escalonado",
+            "Crear indice en tabla de logs (online)",
+            "Iniciar procedimiento DR — promocion de DR"
+          ],
           "optional": false
         },
         {
-          "key": "Accion 4",
+          "key": "Acción 4",
           "concept": "Cuarta accion ejecutada.",
           "type": "text",
-          "examples": ["Ampliar pool de conexiones (200 → 500)", "Purgar logs > 90 dias", "Validar consistencia y restore de WAL"],
+          "examples": [
+            "Ampliar pool de conexiones (200 → 500)",
+            "Purgar logs > 90 dias",
+            "Validar consistencia y restore de WAL"
+          ],
           "optional": false
         },
         {
-          "key": "Accion 5",
+          "key": "Acción 5",
           "concept": "Quinta accion ejecutada.",
           "type": "text",
-          "examples": ["Validar restablecimiento y comunicar a negocio", "Validar latencia restablecida", "Restablecer servicios por capas"],
+          "examples": [
+            "Validar restablecimiento y comunicar a negocio",
+            "Validar latencia restablecida",
+            "Restablecer servicios por capas"
+          ],
           "optional": false
         },
         {
           "key": "Resultado",
           "concept": "Resultado obtenido por la accion (OK, error, parcial).",
           "type": "text",
-          "examples": ["OK"],
+          "examples": [
+            "OK"
+          ],
           "optional": false
         }
       ]
@@ -474,21 +751,29 @@
           "key": "Eyebrow Slide 7",
           "concept": "Eyebrow del slide; default '07 · Acciones correctivas y preventivas'.",
           "type": "text",
-          "examples": ["07 · Acciones correctivas y preventivas"],
+          "examples": [
+            "07 · Acciones correctivas y preventivas"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 7",
+          "key": "Título Slide 7",
           "concept": "Titulo del slide; default 'Acciones correctivas y preventivas'.",
           "type": "text",
-          "examples": ["Acciones correctivas y preventivas"],
+          "examples": [
+            "Acciones correctivas y preventivas"
+          ],
           "optional": true
         },
         {
           "key": "Evidencia",
           "concept": "Evidencia esperada para cerrar la accion (ticket, acta, metricas).",
           "type": "text",
-          "examples": ["Ticket JIRA + metricas", "Plan de mantenimiento + ticket", "Acta + simulacro firmado"],
+          "examples": [
+            "Ticket JIRA + metricas",
+            "Plan de mantenimiento + ticket",
+            "Acta + simulacro firmado"
+          ],
           "optional": false
         }
       ]
@@ -501,49 +786,73 @@
           "key": "Eyebrow Slide 8",
           "concept": "Eyebrow del slide; default '08 · Lecciones aprendidas'.",
           "type": "text",
-          "examples": ["08 · Lecciones aprendidas"],
+          "examples": [
+            "08 · Lecciones aprendidas"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 8",
+          "key": "Título Slide 8",
           "concept": "Titulo del slide; default 'Lecciones aprendidas'.",
           "type": "text",
-          "examples": ["Lecciones aprendidas"],
+          "examples": [
+            "Lecciones aprendidas"
+          ],
           "optional": true
         },
         {
-          "key": "Leccion relacionada a alertas / metricas faltantes o mal calibradas.",
+          "key": "Lección relacionada a alertas / métricas faltantes o mal calibradas.",
           "concept": "Leccion aprendida en el eje de Monitoreo.",
           "type": "text",
-          "examples": ["Falta alerta sobre saturacion de pool de conexiones.", "Latencia POS sin alerta — solo se monitoreaba disponibilidad.", "Alerta de replica desactivada — sin governance sobre alertas mute."],
+          "examples": [
+            "Falta alerta sobre saturacion de pool de conexiones.",
+            "Latencia POS sin alerta — solo se monitoreaba disponibilidad.",
+            "Alerta de replica desactivada — sin governance sobre alertas mute."
+          ],
           "optional": false
         },
         {
-          "key": "Leccion relacionada a pases / gates de release / validaciones previas.",
+          "key": "Lección relacionada a pases / gates de release / validaciones previas.",
           "concept": "Leccion aprendida en el eje de Despliegue.",
           "type": "text",
-          "examples": ["Cambios sensibles sin code review obligatorio antes de prod.", "Cambios de schema sin revision obligatoria de DBA.", "Sin gate de validacion de DR antes de upgrade de storage."],
+          "examples": [
+            "Cambios sensibles sin code review obligatorio antes de prod.",
+            "Cambios de schema sin revision obligatoria de DBA.",
+            "Sin gate de validacion de DR antes de upgrade de storage."
+          ],
           "optional": false
         },
         {
-          "key": "Leccion relacionada a atencion inicial, escalamiento, runbooks.",
+          "key": "Lección relacionada a atención inicial, escalamiento, runbooks.",
           "concept": "Leccion aprendida en el eje de Soporte.",
           "type": "text",
-          "examples": ["War room demoro 18 min en activarse — falta tarjeta de escalamiento clara.", "Sucursales reportaron por chat, no por ticket. Atencion fragmentada.", "Runbook de DR sin probar desde 14 meses. Ejecucion improvisada en 30%."],
+          "examples": [
+            "War room demoro 18 min en activarse — falta tarjeta de escalamiento clara.",
+            "Sucursales reportaron por chat, no por ticket. Atencion fragmentada.",
+            "Runbook de DR sin probar desde 14 meses. Ejecucion improvisada en 30%."
+          ],
           "optional": false
         },
         {
-          "key": "Leccion relacionada a coordinacion entre equipos y stakeholders.",
+          "key": "Lección relacionada a coordinación entre equipos y stakeholders.",
           "concept": "Leccion aprendida en el eje de Comunicacion.",
           "type": "text",
-          "examples": ["Negocio se entero por redes sociales antes que soporte.", "Operaciones se entero 40 min despues que TI.", "Comunicacion a regulador demoro 1h45 — fuera de objetivo SBS."],
+          "examples": [
+            "Negocio se entero por redes sociales antes que soporte.",
+            "Operaciones se entero 40 min despues que TI.",
+            "Comunicacion a regulador demoro 1h45 — fuera de objetivo SBS."
+          ],
           "optional": false
         },
         {
-          "key": "Leccion relacionada a QA / pruebas / cobertura.",
+          "key": "Lección relacionada a QA / pruebas / cobertura.",
           "concept": "Leccion aprendida en el eje de Validacion / QA.",
           "type": "text",
-          "examples": ["Pruebas de carga no cubrian leaks de larga duracion.", "Sin pruebas con volumen real de logs historicos.", "No hay testing periodico de RTO/RPO reales."],
+          "examples": [
+            "Pruebas de carga no cubrian leaks de larga duracion.",
+            "Sin pruebas con volumen real de logs historicos.",
+            "No hay testing periodico de RTO/RPO reales."
+          ],
           "optional": false
         }
       ]
@@ -556,42 +865,62 @@
           "key": "Eyebrow Slide 9",
           "concept": "Eyebrow del slide; default '09 · Plan de seguimiento'.",
           "type": "text",
-          "examples": ["09 · Plan de seguimiento"],
+          "examples": [
+            "09 · Plan de seguimiento"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 9",
+          "key": "Título Slide 9",
           "concept": "Titulo del slide; default 'Plan de seguimiento'.",
           "type": "text",
-          "examples": ["Plan de seguimiento"],
+          "examples": [
+            "Plan de seguimiento"
+          ],
           "optional": true
         },
         {
-          "key": "Accion pendiente 1",
+          "key": "Acción pendiente 1",
           "concept": "Primera accion pendiente del plan de seguimiento.",
           "type": "text",
-          "examples": ["Instrumentar pools en todos los servicios", "Politica de retencion global", "Simulacro DR ejecutado y firmado"],
+          "examples": [
+            "Instrumentar pools en todos los servicios",
+            "Politica de retencion global",
+            "Simulacro DR ejecutado y firmado"
+          ],
           "optional": false
         },
         {
-          "key": "Accion pendiente 2",
+          "key": "Acción pendiente 2",
           "concept": "Segunda accion pendiente del plan de seguimiento.",
           "type": "text",
-          "examples": ["Implementar code review obligatorio", "Revision DBA obligatoria", "Governance de alertas (revision de mute)"],
+          "examples": [
+            "Implementar code review obligatorio",
+            "Revision DBA obligatoria",
+            "Governance de alertas (revision de mute)"
+          ],
           "optional": false
         },
         {
-          "key": "Accion pendiente 3",
+          "key": "Acción pendiente 3",
           "concept": "Tercera accion pendiente del plan de seguimiento.",
           "type": "text",
-          "examples": ["Refactor handler de timeouts", "Alertas de latencia por servicio", "Auditoria SBS pendiente de cierre"],
+          "examples": [
+            "Refactor handler de timeouts",
+            "Alertas de latencia por servicio",
+            "Auditoria SBS pendiente de cierre"
+          ],
           "optional": false
         },
         {
-          "key": "Foro / comite",
+          "key": "Foro / comité",
           "concept": "Foro o comite donde se hara la proxima revision.",
           "type": "text",
-          "examples": ["Comite Severidad Alta", "Comite de operacion retail", "Comite de Crisis"],
+          "examples": [
+            "Comite Severidad Alta",
+            "Comite de operacion retail",
+            "Comite de Crisis"
+          ],
           "optional": false
         }
       ]
@@ -604,50 +933,107 @@
           "key": "Eyebrow Slide 10",
           "concept": "Eyebrow del slide; default '10 · Cierre ejecutivo'.",
           "type": "text",
-          "examples": ["10 · Cierre ejecutivo"],
+          "examples": [
+            "10 · Cierre ejecutivo"
+          ],
           "optional": true
         },
         {
-          "key": "Titulo Slide 10",
+          "key": "Título Slide 10",
           "concept": "Titulo del slide; default 'Cierre ejecutivo'.",
           "type": "text",
-          "examples": ["Cierre ejecutivo"],
+          "examples": [
+            "Cierre ejecutivo"
+          ],
           "optional": true
         },
         {
           "key": "Estado actual",
           "concept": "Estado actual del incidente para el mensaje ejecutivo de cierre.",
           "type": "enum",
-          "examples": ["Resuelto", "Resuelto, seguimiento abierto"],
+          "examples": [
+            "Resuelto",
+            "Resuelto, seguimiento abierto"
+          ],
           "optional": false
         },
         {
           "key": "Brecha 1",
           "concept": "Primera brecha identificada (citada en el mensaje ejecutivo).",
           "type": "text",
-          "examples": ["monitoreo de pool", "monitoreo de latencia", "governance de alertas"],
+          "examples": [
+            "monitoreo de pool",
+            "monitoreo de latencia",
+            "governance de alertas"
+          ],
           "optional": false
         },
         {
           "key": "Brecha 2",
           "concept": "Segunda brecha identificada.",
           "type": "text",
-          "examples": ["code review", "politica de retencion", "cumplimiento DRP"],
+          "examples": [
+            "code review",
+            "politica de retencion",
+            "cumplimiento DRP"
+          ],
           "optional": false
         },
         {
           "key": "Brecha 3",
           "concept": "Tercera brecha identificada.",
           "type": "text",
-          "examples": ["comunicacion a negocio", "comunicacion con operacion", "comunicacion al regulador"],
+          "examples": [
+            "comunicacion a negocio",
+            "comunicacion con operacion",
+            "comunicacion al regulador"
+          ],
           "optional": false
         },
         {
           "key": "Riesgo que queda en seguimiento",
           "concept": "Riesgo residual que queda abierto tras el cierre.",
           "type": "text",
-          "examples": ["Otros pools sin instrumentar", "Otras tablas criticas sin politica", "Otras replicas con alertas en mute"],
+          "examples": [
+            "Otros pools sin instrumentar",
+            "Otras tablas criticas sin politica",
+            "Otras replicas con alertas en mute"
+          ],
           "optional": false
+        }
+      ]
+    },
+    {
+      "id": "branding",
+      "title": "Branding y meta",
+      "placeholders": [
+        {
+          "key": "Título navegador",
+          "concept": "Texto del <title> del HTML — aparece en la pestaña del navegador y como nombre al guardar como PDF.",
+          "type": "text",
+          "examples": [
+            "Post mortem"
+          ],
+          "optional": true,
+          "guidance": "Si no se personaliza, usa el tipo de presentación (default de la plantilla)."
+        },
+        {
+          "key": "Eyebrow portada",
+          "concept": "Texto pequeño sobre el título principal de la portada. Suele indicar tipo de presentación, contexto o destinatario.",
+          "type": "text",
+          "examples": [
+            "Post mortem"
+          ],
+          "optional": true,
+          "guidance": "Mantén 2–4 palabras. Si no se personaliza, usa el tipo (ej. 'Comité ejecutivo')."
+        },
+        {
+          "key": "Pie del documento",
+          "concept": "Texto institucional del footer del slide de portada (suele ir junto a la clasificación del documento).",
+          "type": "text",
+          "examples": [],
+          "optional": true,
+          "guidance": "Default 'Documento ejecutivo interno'. Cambiar solo si hay un nombre oficial."
         }
       ]
     },
@@ -661,24 +1047,34 @@
       "title": "Express · Resumen",
       "placeholders": [
         {
-          "key": "Titulo Slide 12",
+          "key": "Título Slide 12",
           "concept": "Titulo del slide express de resumen; default 'Resumen del incidente'.",
           "type": "text",
-          "examples": ["Que paso, en una vista"],
+          "examples": [
+            "Que paso, en una vista"
+          ],
           "optional": true
         },
         {
           "key": "Causa final",
           "concept": "Causa raiz resumida para el KPI de la version express.",
           "type": "text",
-          "examples": ["Leak de pool en gateway", "Tabla sin indice + sin purga", "Failover + DR no probado"],
+          "examples": [
+            "Leak de pool en gateway",
+            "Tabla sin indice + sin purga",
+            "Failover + DR no probado"
+          ],
           "optional": false
         },
         {
-          "key": "Sintesis final — descripcion breve de la causa raiz.",
+          "key": "Síntesis final — descripción breve de la causa raíz.",
           "concept": "Sintesis breve de la causa raiz en el callout express.",
           "type": "text",
-          "examples": ["Leak de sockets en handler + alertas faltantes en pool de conexiones.", "Tabla de logs crecida sin politica y sin indice en query critica.", "Falla de storage + DR sin simulacro real + alertas desactivadas."],
+          "examples": [
+            "Leak de sockets en handler + alertas faltantes en pool de conexiones.",
+            "Tabla de logs crecida sin politica y sin indice en query critica.",
+            "Falla de storage + DR sin simulacro real + alertas desactivadas."
+          ],
           "optional": false
         }
       ]
@@ -688,10 +1084,12 @@
       "title": "Express · Proximos pasos",
       "placeholders": [
         {
-          "key": "Titulo Slide 13",
+          "key": "Título Slide 13",
           "concept": "Titulo del slide express de proximos pasos; default 'Acciones inmediatas'.",
           "type": "text",
-          "examples": ["Acciones correctivas y proximos pasos"],
+          "examples": [
+            "Acciones correctivas y proximos pasos"
+          ],
           "optional": true
         }
       ]

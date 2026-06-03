@@ -85,7 +85,6 @@
         "Decisión 1",
         "Decisión 2",
         "Contexto breve sobre por qué se requiere esta decisión y qué implica no decidir.",
-        "Contexto breve. Riesgo de no decidir: [riesgo]. Fecha límite sugerida: [DD/MM/AAAA].",
         "Contexto breve.",
         "Opción A",
         "Opción B",
@@ -673,6 +672,27 @@
             "Contrato con courier externo para hora pico",
             "Presupuesto adicional para reportes MINSA"
           ]
+        },
+        {
+          "key": "Riesgo de no decidir",
+          "concept": "Riesgo específico que se materializa si la decisión se posterga.",
+          "type": "text",
+          "examples": [
+            "pérdida de ventana de mercado",
+            "exposición a multa regulatoria"
+          ],
+          "guidance": "Frase corta, máx 1 línea.",
+          "optional": false
+        },
+        {
+          "key": "Contexto decisión 2",
+          "concept": "Contexto breve que precede la frase 'Riesgo de no decidir: ...' en la segunda decisión solicitada.",
+          "type": "text",
+          "examples": [
+            "Aprobación necesaria antes del cierre del trimestre."
+          ],
+          "optional": true,
+          "guidance": "Texto opcional; si no se personaliza, queda 'Contexto breve.' como default."
         }
       ]
     },
@@ -872,6 +892,40 @@
             "Aprobación de autoscaling y logística externa",
             "Alcance y presupuesto Fase 2"
           ]
+        }
+      ]
+    },
+    {
+      "id": "branding",
+      "title": "Branding y meta",
+      "placeholders": [
+        {
+          "key": "Título navegador",
+          "concept": "Texto del <title> del HTML — aparece en la pestaña del navegador y como nombre al guardar como PDF.",
+          "type": "text",
+          "examples": [
+            "Comité ejecutivo"
+          ],
+          "optional": true,
+          "guidance": "Si no se personaliza, usa el tipo de presentación (default de la plantilla)."
+        },
+        {
+          "key": "Eyebrow portada",
+          "concept": "Texto pequeño sobre el título principal de la portada. Suele indicar tipo de presentación, contexto o destinatario.",
+          "type": "text",
+          "examples": [
+            "Comité ejecutivo"
+          ],
+          "optional": true,
+          "guidance": "Mantén 2–4 palabras. Si no se personaliza, usa el tipo (ej. 'Comité ejecutivo')."
+        },
+        {
+          "key": "Pie del documento",
+          "concept": "Texto institucional del footer del slide de portada (suele ir junto a la clasificación del documento).",
+          "type": "text",
+          "examples": [],
+          "optional": true,
+          "guidance": "Default 'Documento ejecutivo interno'. Cambiar solo si hay un nombre oficial."
         }
       ]
     },

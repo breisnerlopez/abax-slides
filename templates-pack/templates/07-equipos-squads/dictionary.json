@@ -5,448 +5,875 @@
   "contextQuestions": [
     {
       "id": "contexto-general",
-      "question": "Cual es el nombre de la presentacion, el area/jefatura responsable, el periodo evaluado y la clasificacion del documento?",
-      "covers": ["titulo-presentacion", "subtitulo-presentacion", "area-jefatura", "periodo-evaluado", "clasificacion-documento", "nombre-presentacion"]
+      "question": "¿Cuál es el contexto general de la presentación? Nombre, área/jefatura responsable, periodo evaluado, título y subtítulo, clasificación y tema visual.",
+      "covers": [
+        "Título navegador",
+        "Eyebrow portada",
+        "Título de la presentación",
+        "Subtítulo descriptivo de la presentación",
+        "Periodo evaluado",
+        "Periodo",
+        "Área / Jefatura",
+        "Responsable",
+        "Nombre de presentación",
+        "Clasificación del documento",
+        "Pie del documento",
+        "Área"
+      ]
     },
     {
-      "id": "inventario-squads",
-      "question": "Cuales son los 6 equipos/squads a reportar, su foco principal, lead/coordinador, numero de miembros y semaforo de estado?",
-      "covers": ["equipo-nombre", "foco-squad", "responsable-lead", "miembros-squad"]
+      "id": "equipos-y-vista-general",
+      "question": "¿Cuáles son los 6 equipos/squads? Para cada uno: nombre, foco principal del periodo, lead/responsable y número de miembros.",
+      "covers": [
+        "Equipo 1",
+        "Equipo 2",
+        "Equipo 3",
+        "Equipo 4",
+        "Equipo 5",
+        "Equipo 6",
+        "Foco principal del squad este periodo",
+        "Responsable",
+        "Foco"
+      ]
     },
     {
       "id": "objetivos-avances",
-      "question": "Para cada equipo: que objetivo persigue este periodo, que resultado medible espera, que avance relevante logro y cual fue el impacto operativo o de negocio?",
-      "covers": ["objetivo-periodo", "resultado-esperado", "avance-relevante", "impacto-avance"]
+      "question": "¿Cuáles son los objetivos del periodo, resultados esperados/medibles y avances relevantes por equipo, con su impacto operativo o de negocio?",
+      "covers": [
+        "Objetivo del periodo",
+        "Resultado esperado",
+        "Resultado medible",
+        "Avance relevante del periodo",
+        "Impacto operativo o de negocio",
+        "Siguiente foco"
+      ]
     },
     {
-      "id": "bloqueos-areas",
-      "question": "Que bloqueos estan activos hoy, en que area involucrada residen, que accion se requiere para destrabarlos y cuantos dias llevan abiertos?",
-      "covers": ["bloqueo-identificado", "area-involucrada", "accion-requerida", "dias-abierto-bloqueo"]
+      "id": "bloqueos-capacidad",
+      "question": "¿Qué bloqueos activos enfrenta cada equipo (área involucrada, acción requerida, días abierto) y cuál es la observación de riesgo/capacidad para los squads con sobrecarga o holgura?",
+      "covers": [
+        "Bloqueo identificado",
+        "Área / equipo",
+        "Área involucrada",
+        "Acción",
+        "Sin observaciones",
+        "Sobrecarga — riesgo de burnout",
+        "Holgura para nuevas iniciativas",
+        "Requiere refuerzo de capacidad",
+        "Reprior. necesaria",
+        "Bloqueo 1",
+        "Bloqueo 2",
+        "Bloqueo 3",
+        "Equipo"
+      ]
     },
     {
-      "id": "capacidad-foco",
-      "question": "Cual es la observacion de riesgo de carga por equipo, cual es el siguiente foco con fecha objetivo y cual es el resultado esperado del proximo ciclo?",
-      "covers": ["observacion-riesgo", "siguiente-foco", "resultado-esperado-proximo"]
+      "id": "necesidades-soporte",
+      "question": "¿Qué necesidades de soporte requieren los equipos (persona, herramienta o acceso), con justificación, acción esperada y sponsor responsable?",
+      "covers": [
+        "Necesidad: persona / herramienta / acceso",
+        "Necesidad",
+        "Justificación",
+        "Acción esperada",
+        "Sponsor"
+      ]
     },
     {
-      "id": "necesidades-mensaje",
-      "question": "Que necesidades de soporte (personas, herramientas, accesos) requiere cada equipo con su justificacion y sponsor, y cual es el mensaje clave del periodo para el comite?",
-      "covers": ["necesidad-soporte", "justificacion-necesidad", "accion-esperada", "sponsor-necesidad", "mensaje-equipos-estables", "mensaje-equipos-riesgo", "mensaje-bloqueos-principales", "mensaje-apoyos", "mensaje-foco-siguiente", "apoyo-solicitado"]
+      "id": "mensajes-clave",
+      "question": "¿Cuáles son los mensajes clave del periodo: equipos estables, en riesgo, bloqueos principales, apoyos requeridos, foco siguiente y el apoyo concreto solicitado a jefatura?",
+      "covers": [
+        "Equipos",
+        "Bloqueos principales",
+        "Apoyos",
+        "Foco",
+        "Apoyo solicitado"
+      ]
     }
   ],
   "sections": [
     {
-      "id": "slide-01-portada",
-      "title": "Portada",
+      "id": "meta-global",
+      "title": "Metadatos globales y tema",
       "placeholders": [
         {
-          "key": "area-jefatura",
-          "concept": "Area o jefatura responsable del seguimiento de los squads.",
+          "key": "Título navegador",
+          "concept": "Título HTML del documento (pestaña del navegador)",
           "type": "text",
-          "examples": ["Tecnologia · Tribu Banca Digital", "Tecnologia · Tribu Marketplace", "Tecnologia · Operaciones de Servicio"],
-          "optional": false
-        },
-        {
-          "key": "titulo-presentacion",
-          "concept": "Titulo principal de la presentacion de seguimiento de squads.",
-          "type": "text",
-          "examples": ["Seguimiento de Squads · Banca Digital", "Seguimiento de Squads · Marketplace", "Seguimiento de Soporte N1 · N2 · N3"],
-          "optional": false
-        },
-        {
-          "key": "subtitulo-presentacion",
-          "concept": "Subtitulo descriptivo que resume el alcance del seguimiento.",
-          "type": "text",
-          "examples": ["Estado, foco y bloqueos de los 6 squads del tribu Banca Digital.", "Avance, capacidad y bloqueos de los squads del marketplace.", "Equipos de soporte tier 1, 2 y 3 y areas funcionales."],
-          "optional": false
-        },
-        {
-          "key": "periodo-evaluado",
-          "concept": "Periodo o sprint evaluado en la presentacion.",
-          "type": "text",
-          "examples": ["Sprint 14 · mayo 2026", "Sprint 22 · junio 2026", "Mes 5 · 2026"],
-          "optional": false
-        },
-        {
-          "key": "clasificacion-documento",
-          "concept": "Etiqueta de clasificacion o confidencialidad del documento.",
-          "type": "text",
-          "examples": ["Confidencial · Comite de tribu", "Confidencial · Comite de producto", "Confidencial · Comite operaciones"],
-          "optional": false
-        }
-      ]
-    },
-    {
-      "id": "slide-02-vista-general",
-      "title": "Vista general de equipos",
-      "placeholders": [
-        {
-          "key": "nombre-presentacion",
-          "concept": "Nombre corto de la presentacion usado en el encabezado de slides interiores.",
-          "type": "text",
-          "examples": ["Squads Banca Digital", "Squads Marketplace", "Equipos Soporte"],
-          "optional": false
-        },
-        {
-          "key": "eyebrow-vista-general",
-          "concept": "Eyebrow superior de la slide de vista general.",
-          "type": "text",
-          "examples": ["02 · Vista general"],
+          "examples": [
+            "Ejemplo · Equipos — Banca Digital",
+            "Ejemplo · Equipos — Marketplace",
+            "Ejemplo · Equipos — Soporte Multi-nivel"
+          ],
           "optional": true
         },
         {
-          "key": "titulo-vista-general",
-          "concept": "Titulo de la slide de vista general.",
+          "key": "Eyebrow portada",
+          "concept": "Eyebrow corto sobre el título de portada",
           "type": "text",
-          "examples": ["Vista general de los equipos"],
+          "examples": [
+            "Ejemplo · Banca · Comité de tribu",
+            "Ejemplo · Marketplace · Comité producto",
+            "Ejemplo · Soporte · Comité ops"
+          ],
           "optional": true
         },
         {
-          "key": "equipo-nombre",
-          "concept": "Nombre del squad o equipo reportado en cada panel.",
+          "key": "Pie del documento",
+          "concept": "Texto del pie de portada (clasificación/descriptor secundario)",
           "type": "text",
-          "examples": ["Squad Cuentas", "Squad Catalogo", "Mesa de Ayuda N1"],
-          "optional": false
-        },
-        {
-          "key": "foco-squad",
-          "concept": "Foco principal o iniciativa del squad este periodo.",
-          "type": "text",
-          "examples": ["Refactor del flujo de apertura y mejoras de UX", "Mejora del PDP y comparador", "Reducir backlog de tickets N1"],
-          "optional": false
-        },
-        {
-          "key": "responsable-lead",
-          "concept": "Lead o coordinador responsable del squad.",
-          "type": "text",
-          "examples": ["Andrea Vega", "Diego Salas", "Patricia Loayza"],
-          "optional": false
-        },
-        {
-          "key": "miembros-squad",
-          "concept": "Tamano del squad en personas (sin sufijo unidad).",
-          "type": "text",
-          "examples": ["8 personas", "10 personas", "7 personas (24/7)"],
-          "optional": false
-        }
-      ]
-    },
-    {
-      "id": "slide-03-objetivos-por-equipo",
-      "title": "Objetivos por equipo",
-      "placeholders": [
-        {
-          "key": "eyebrow-objetivos",
-          "concept": "Eyebrow superior de la slide de objetivos.",
-          "type": "text",
-          "examples": ["03 · Objetivos por equipo"],
-          "optional": true
-        },
-        {
-          "key": "titulo-objetivos",
-          "concept": "Titulo de la slide de objetivos por equipo.",
-          "type": "text",
-          "examples": ["Objetivos por equipo"],
-          "optional": true
-        },
-        {
-          "key": "objetivo-periodo",
-          "concept": "Objetivo actual que persigue el squad en el periodo.",
-          "type": "text",
-          "examples": ["Reducir tiempo de apertura de 12 a 3 min", "Reducir bounce rate en PDP", "Reducir backlog de 3.500 a 1.500"],
-          "optional": false
-        },
-        {
-          "key": "resultado-esperado",
-          "concept": "Resultado medible esperado al cumplir el objetivo.",
-          "type": "text",
-          "examples": ["-75% tiempo apertura", "Bounce -18%", "Backlog menor o igual a 1.500"],
-          "optional": false
-        }
-      ]
-    },
-    {
-      "id": "slide-04-avances-relevantes",
-      "title": "Avances relevantes",
-      "placeholders": [
-        {
-          "key": "eyebrow-avances",
-          "concept": "Eyebrow superior de la slide de avances relevantes.",
-          "type": "text",
-          "examples": ["04 · Avances relevantes"],
-          "optional": true
-        },
-        {
-          "key": "titulo-avances",
-          "concept": "Titulo de la slide de avances relevantes.",
-          "type": "text",
-          "examples": ["Avances relevantes"],
-          "optional": true
-        },
-        {
-          "key": "avance-relevante",
-          "concept": "Avance concreto logrado por el squad en el periodo.",
-          "type": "text",
-          "examples": ["Wireframes finales aprobados", "Nuevo PDP en QA", "MTTR mejorado 6h a 4.5h"],
-          "optional": false
-        },
-        {
-          "key": "impacto-avance",
-          "concept": "Impacto operativo o de negocio del avance reportado.",
-          "type": "text",
-          "examples": ["Reduccion carga de back office", "+15% conversion PDP", "Menor impacto en operacion"],
-          "optional": false
-        }
-      ]
-    },
-    {
-      "id": "slide-05-bloqueos",
-      "title": "Bloqueos activos",
-      "placeholders": [
-        {
-          "key": "eyebrow-bloqueos",
-          "concept": "Eyebrow superior de la slide de bloqueos.",
-          "type": "text",
-          "examples": ["05 · Bloqueos"],
-          "optional": true
-        },
-        {
-          "key": "titulo-bloqueos",
-          "concept": "Titulo de la slide de bloqueos activos.",
-          "type": "text",
-          "examples": ["Bloqueos"],
-          "optional": true
-        },
-        {
-          "key": "bloqueo-identificado",
-          "concept": "Descripcion breve del bloqueo que detiene al squad.",
-          "type": "text",
-          "examples": ["Esperando confirmacion proveedor tarjetas", "Validacion legal de contratos seller", "Volumen de tickets mayor a capacidad N1"],
-          "optional": false
-        },
-        {
-          "key": "area-involucrada",
-          "concept": "Area o equipo externo que mantiene el bloqueo abierto.",
-          "type": "text",
-          "examples": ["Proveedor externo", "Legal", "HR + Desarrollo"],
-          "optional": false
-        },
-        {
-          "key": "accion-requerida",
-          "concept": "Accion concreta requerida para destrabar el bloqueo.",
-          "type": "text",
-          "examples": ["Escalar a comercial proveedor", "Acelerar revision legal", "Aprobar +4 personas + IA piloto"],
-          "optional": false
-        }
-      ]
-    },
-    {
-      "id": "slide-06-capacidad-y-carga",
-      "title": "Capacidad y carga",
-      "placeholders": [
-        {
-          "key": "eyebrow-capacidad",
-          "concept": "Eyebrow superior de la slide de capacidad y carga.",
-          "type": "text",
-          "examples": ["06 · Capacidad y carga"],
-          "optional": true
-        },
-        {
-          "key": "titulo-capacidad",
-          "concept": "Titulo de la slide de capacidad y carga.",
-          "type": "text",
-          "examples": ["Capacidad y carga"],
-          "optional": true
-        },
-        {
-          "key": "observacion-riesgo",
-          "concept": "Observacion o riesgo sobre la carga del equipo (burnout, holgura, etc.).",
-          "type": "text",
-          "examples": ["Sin observaciones", "Sobrecarga · burnout", "Refuerzo urgente"],
-          "optional": false
-        }
-      ]
-    },
-    {
-      "id": "slide-07-proximos-focos",
-      "title": "Proximos focos",
-      "placeholders": [
-        {
-          "key": "eyebrow-proximos-focos",
-          "concept": "Eyebrow superior de la slide de proximos focos.",
-          "type": "text",
-          "examples": ["07 · Proximos focos"],
-          "optional": true
-        },
-        {
-          "key": "titulo-proximos-focos",
-          "concept": "Titulo de la slide de proximos focos.",
-          "type": "text",
-          "examples": ["Proximos focos"],
-          "optional": true
-        },
-        {
-          "key": "siguiente-foco",
-          "concept": "Siguiente foco o iniciativa que abordara el squad.",
-          "type": "text",
-          "examples": ["Pase a produccion y metricas", "Pase PDP y comparador", "Piloto asistente IA"],
-          "optional": false
-        },
-        {
-          "key": "resultado-esperado-proximo",
-          "concept": "Resultado esperado al cerrar el proximo foco del squad.",
-          "type": "text",
-          "examples": ["-75% tiempo apertura", "Bounce -18%", "Backlog menor o igual a 1.500"],
-          "optional": false
-        }
-      ]
-    },
-    {
-      "id": "slide-08-necesidades-soporte",
-      "title": "Necesidades de soporte",
-      "placeholders": [
-        {
-          "key": "eyebrow-necesidades",
-          "concept": "Eyebrow superior de la slide de necesidades de soporte.",
-          "type": "text",
-          "examples": ["08 · Necesidades de soporte"],
-          "optional": true
-        },
-        {
-          "key": "titulo-necesidades",
-          "concept": "Titulo de la slide de necesidades de soporte.",
-          "type": "text",
-          "examples": ["Necesidades de soporte"],
-          "optional": true
-        },
-        {
-          "key": "necesidad-soporte",
-          "concept": "Necesidad concreta del squad: persona, herramienta o acceso.",
-          "type": "text",
-          "examples": ["+2 ingenieros senior", "+3 personas atencion", "+4 personas N1 + IA"],
-          "optional": false
-        },
-        {
-          "key": "justificacion-necesidad",
-          "concept": "Justificacion que sustenta la necesidad solicitada.",
-          "type": "text",
-          "examples": ["Bloqueo critico de roadmap", "Backlog inmanejable pre-BF", "Rotacion 30% ultimo ano"],
-          "optional": false
-        },
-        {
-          "key": "accion-esperada",
-          "concept": "Accion esperada del sponsor para resolver la necesidad.",
-          "type": "text",
-          "examples": ["Aprobar contratacion", "Aprobar refuerzo", "Comite de priorizacion"],
-          "optional": false
-        },
-        {
-          "key": "sponsor-necesidad",
-          "concept": "Sponsor o ejecutivo responsable de aprobar la necesidad.",
-          "type": "text",
-          "examples": ["CTO", "COO", "CHRO"],
-          "optional": false
-        }
-      ]
-    },
-    {
-      "id": "slide-09-mensajes-clave",
-      "title": "Mensajes clave",
-      "placeholders": [
-        {
-          "key": "eyebrow-mensajes",
-          "concept": "Eyebrow superior de la slide de mensajes clave.",
-          "type": "text",
-          "examples": ["09 · Mensajes clave"],
-          "optional": true
-        },
-        {
-          "key": "titulo-mensajes",
-          "concept": "Titulo de la slide de mensajes clave del periodo.",
-          "type": "text",
-          "examples": ["Mensajes clave del periodo"],
-          "optional": true
-        },
-        {
-          "key": "mensaje-equipos-estables",
-          "concept": "Lista corta de equipos con desempeno estable.",
-          "type": "text",
-          "examples": ["Cuentas, Onboarding, Inversiones", "Catalogo, Checkout, Logistica", "NOC, N2 Apps, Soporte Negocio"],
-          "optional": false
-        },
-        {
-          "key": "mensaje-equipos-riesgo",
-          "concept": "Lista corta de equipos en riesgo durante el periodo.",
-          "type": "text",
-          "examples": ["Cuentas, Onboarding, Inversiones", "Catalogo, Checkout, Logistica", "NOC, N2 Apps, Soporte Negocio"],
-          "optional": false
-        },
-        {
-          "key": "mensaje-bloqueos-principales",
-          "concept": "Resumen de los bloqueos principales del periodo.",
-          "type": "text",
-          "examples": ["Tarjetas (incidente proveedor), Creditos (motor riesgo)", "Sellers, Atencion (volumen), Catalogo externo", "Volumen N1, deuda tecnica, rotacion N3"],
-          "optional": false
-        },
-        {
-          "key": "mensaje-apoyos",
-          "concept": "Apoyos requeridos al comite o jefatura.",
-          "type": "text",
-          "examples": ["+2 ingenieros para Creditos · partner motor riesgo", "+3 personas en Atencion · partner logistica externa", "+4 personas en N1 · piloto IA · plan de retencion N3"],
-          "optional": false
-        },
-        {
-          "key": "mensaje-foco-siguiente",
-          "concept": "Foco prioritario del proximo periodo.",
-          "type": "text",
-          "examples": ["Onboarding 100% digital · cierre Q2", "Preparacion temporada alta · BF 2026", "Reducir backlog y MTTR"],
-          "optional": false
-        },
-        {
-          "key": "area-bloqueos-resumen",
-          "concept": "Area o equipo donde se concentran los bloqueos del periodo.",
-          "type": "text",
-          "examples": ["Creditos", "Sellers y Atencion", "N1 y N3"],
-          "optional": false
-        },
-        {
-          "key": "apoyo-solicitado",
-          "concept": "Apoyo especifico que se solicita a la jefatura.",
-          "type": "text",
-          "examples": ["partner externo motor de riesgo", "Refuerzo de Atencion y firma de contrato logistica", "Refuerzo N1 y plan retencion N3"],
-          "optional": false
-        }
-      ]
-    },
-    {
-      "id": "slide-11-express-estado",
-      "title": "Express · Estado",
-      "placeholders": [
-        {
-          "key": "titulo-express-estado",
-          "concept": "Titulo de la slide express de estado de los squads.",
-          "type": "text",
-          "examples": ["Estado de los squads"],
+          "examples": [
+            "Confidencial · Comité de tribu",
+            "Confidencial · Comité de producto",
+            "Confidencial · Comité operaciones"
+          ],
           "optional": true
         }
       ]
     },
     {
-      "id": "slide-12-express-necesidades",
-      "title": "Express · Bloqueos y necesidades",
+      "id": "portada",
+      "title": "Slide 1 — Portada",
       "placeholders": [
         {
-          "key": "titulo-express-necesidades",
-          "concept": "Titulo de la slide express de bloqueos y necesidades.",
+          "key": "Área / Jefatura",
+          "concept": "Área, jefatura o tribu responsable de la presentación",
           "type": "text",
-          "examples": ["Bloqueos y necesidades"],
+          "examples": [
+            "Tecnología · Tribu Banca Digital",
+            "Tecnología · Tribu Marketplace",
+            "Tecnología · Operaciones de Servicio"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Título de la presentación",
+          "concept": "Título principal de la presentación de seguimiento",
+          "type": "text",
+          "examples": [
+            "Seguimiento de Squads · Banca Digital",
+            "Seguimiento de Squads · Marketplace",
+            "Seguimiento de Soporte N1 · N2 · N3"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Subtítulo descriptivo de la presentación",
+          "concept": "Subtítulo que describe el alcance del seguimiento de squads",
+          "type": "text",
+          "examples": [
+            "Estado, foco y bloqueos de los 6 squads del tribu Banca Digital.",
+            "Avance, capacidad y bloqueos de los squads del marketplace.",
+            "Equipos de soporte tier 1, 2 y 3 y áreas funcionales."
+          ],
+          "optional": false
+        },
+        {
+          "key": "Periodo evaluado",
+          "concept": "Periodo (sprint, mes, trimestre) cubierto por el seguimiento",
+          "type": "text",
+          "examples": [
+            "Sprint 14 · mayo 2026",
+            "Sprint 22 · junio 2026",
+            "Mes 5 · 2026"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Clasificación del documento",
+          "concept": "Nivel de confidencialidad o audiencia del documento",
+          "type": "text",
+          "examples": [
+            "Confidencial · Comité de tribu",
+            "Confidencial · Comité de producto",
+            "Confidencial · Comité operaciones"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "vista-general",
+      "title": "Slide 2 — Vista general de equipos",
+      "placeholders": [
+        {
+          "key": "Nombre de presentación",
+          "concept": "Nombre corto/abreviado que aparece en el header de slides interiores",
+          "type": "text",
+          "examples": [
+            "Squads Banca Digital",
+            "Squads Marketplace",
+            "Equipos Soporte"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Periodo",
+          "concept": "Periodo corto que acompaña el nombre en el header",
+          "type": "text",
+          "examples": [
+            "Sprint 14",
+            "Sprint 22",
+            "Mes 5"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Eyebrow Slide 2",
+          "concept": "Eyebrow superior de la slide de vista general",
+          "type": "text",
+          "examples": [
+            "02 · Vista general"
+          ],
           "optional": true
         },
         {
-          "key": "bloqueo-express",
-          "concept": "Etiqueta corta de bloqueo abierto en la vista express.",
+          "key": "Título Slide 2",
+          "concept": "Título visible de la slide de vista general",
           "type": "text",
-          "examples": ["Proveedor tarjetas", "Validacion legal sellers", "Volumen N1"],
+          "examples": [
+            "Vista general de los equipos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Equipo 1",
+          "concept": "Nombre del primer squad/equipo",
+          "type": "text",
+          "examples": [
+            "Squad Cuentas",
+            "Squad Catálogo",
+            "Mesa de Ayuda N1"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Equipo 2",
+          "concept": "Nombre del segundo squad/equipo",
+          "type": "text",
+          "examples": [
+            "Squad Tarjetas",
+            "Squad Búsqueda",
+            "Soporte N2 Aplicaciones"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Equipo 3",
+          "concept": "Nombre del tercer squad/equipo",
+          "type": "text",
+          "examples": [
+            "Squad Onboarding",
+            "Squad Checkout",
+            "Soporte N2 Infraestructura"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Equipo 4",
+          "concept": "Nombre del cuarto squad/equipo",
+          "type": "text",
+          "examples": [
+            "Squad Inversiones",
+            "Squad Sellers",
+            "Soporte N3 Desarrollo"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Equipo 5",
+          "concept": "Nombre del quinto squad/equipo",
+          "type": "text",
+          "examples": [
+            "Squad Créditos",
+            "Squad Logística",
+            "Operaciones 24/7 NOC"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Equipo 6",
+          "concept": "Nombre del sexto squad/equipo",
+          "type": "text",
+          "examples": [
+            "Squad Seguros",
+            "Squad Atención",
+            "Soporte Negocio"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Foco principal del squad este periodo",
+          "concept": "Descripción breve del foco u objetivo principal del squad en el periodo",
+          "type": "text",
+          "examples": [
+            "Refactor del flujo de apertura y mejoras de UX",
+            "Mejora del PDP y comparador",
+            "Reducir backlog de tickets N1"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Responsable",
+          "concept": "Lead o coordinador del squad",
+          "type": "text",
+          "examples": [
+            "Andrea Vega",
+            "Diego Salas",
+            "Patricia Loayza"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "objetivos-por-equipo",
+      "title": "Slide 3 — Objetivos por equipo",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 3",
+          "concept": "Eyebrow superior de la slide de objetivos por equipo",
+          "type": "text",
+          "examples": [
+            "03 · Objetivos por equipo"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 3",
+          "concept": "Título visible de la slide de objetivos por equipo",
+          "type": "text",
+          "examples": [
+            "Objetivos por equipo"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Objetivo del periodo",
+          "concept": "Objetivo concreto del squad para el periodo evaluado",
+          "type": "text",
+          "examples": [
+            "Reducir tiempo de apertura de 12 a 3 min",
+            "Reducir bounce rate en PDP",
+            "Reducir backlog de 3.500 a 1.500"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Resultado medible",
+          "concept": "Resultado esperado expresado en métrica medible",
+          "type": "text",
+          "examples": [
+            "−75% tiempo apertura",
+            "Bounce −18%",
+            "Backlog ≤ 1.500"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "avances-relevantes",
+      "title": "Slide 4 — Avances relevantes",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 4",
+          "concept": "Eyebrow superior de la slide de avances relevantes",
+          "type": "text",
+          "examples": [
+            "04 · Avances relevantes"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 4",
+          "concept": "Título visible de la slide de avances relevantes",
+          "type": "text",
+          "examples": [
+            "Avances relevantes"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Avance relevante del periodo",
+          "concept": "Hito o avance concreto logrado por el squad en el periodo",
+          "type": "text",
+          "examples": [
+            "Wireframes finales aprobados",
+            "Nuevo PDP en QA",
+            "Backlog en 2.800"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Impacto operativo o de negocio",
+          "concept": "Impacto operativo o de negocio asociado al avance",
+          "type": "text",
+          "examples": [
+            "Reducción carga de back office",
+            "+15% conversión PDP",
+            "Atención más rápida"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "bloqueos",
+      "title": "Slide 5 — Bloqueos activos",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 5",
+          "concept": "Eyebrow superior de la slide de bloqueos",
+          "type": "text",
+          "examples": [
+            "05 · Bloqueos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 5",
+          "concept": "Título visible de la slide de bloqueos",
+          "type": "text",
+          "examples": [
+            "Bloqueos activos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Bloqueo identificado",
+          "concept": "Descripción del bloqueo concreto que afecta al squad",
+          "type": "text",
+          "examples": [
+            "Esperando confirmación proveedor tarjetas",
+            "Validación legal de contratos seller",
+            "Volumen de tickets > capacidad N1"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Área / equipo",
+          "concept": "Área o equipo externo involucrado en el bloqueo",
+          "type": "text",
+          "examples": [
+            "Proveedor externo",
+            "Legal",
+            "Atención"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Acción",
+          "concept": "Acción requerida para destrabar el bloqueo",
+          "type": "text",
+          "examples": [
+            "Escalar a comercial proveedor",
+            "Acelerar revisión legal",
+            "Aprobar +4 personas + IA piloto"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "capacidad-y-carga",
+      "title": "Slide 6 — Capacidad y carga",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 6",
+          "concept": "Eyebrow superior de la slide de capacidad y carga",
+          "type": "text",
+          "examples": [
+            "06 · Capacidad y carga"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 6",
+          "concept": "Título visible de la slide de capacidad y carga",
+          "type": "text",
+          "examples": [
+            "Capacidad y carga"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Sin observaciones",
+          "concept": "Texto cuando no hay observaciones de riesgo para el squad",
+          "type": "text",
+          "examples": [
+            "Sin observaciones"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Sobrecarga — riesgo de burnout",
+          "concept": "Observación cuando el squad presenta sobrecarga con riesgo de burnout",
+          "type": "text",
+          "examples": [
+            "Sobrecarga · burnout",
+            "Sobrecarga crítica"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Holgura para nuevas iniciativas",
+          "concept": "Observación cuando el squad tiene holgura disponible",
+          "type": "text",
+          "examples": [
+            "Holgura disponible",
+            "Holgura razonable"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Requiere refuerzo de capacidad",
+          "concept": "Observación cuando el squad necesita refuerzo de capacidad",
+          "type": "text",
+          "examples": [
+            "Necesita refuerzo",
+            "Refuerzo urgente"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Reprior. necesaria",
+          "concept": "Observación cuando se requiere repriorizar la carga del squad",
+          "type": "text",
+          "examples": [
+            "Repriorizar carga",
+            "Repriorizar",
+            "Reasignar tickets"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "proximos-focos",
+      "title": "Slide 7 — Próximos focos",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 7",
+          "concept": "Eyebrow superior de la slide de próximos focos",
+          "type": "text",
+          "examples": [
+            "07 · Próximos focos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 7",
+          "concept": "Título visible de la slide de próximos focos",
+          "type": "text",
+          "examples": [
+            "Próximos focos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Siguiente foco",
+          "concept": "Próximo foco u entregable principal del squad",
+          "type": "text",
+          "examples": [
+            "Pase a producción y métricas",
+            "Pase PDP y comparador",
+            "Piloto asistente IA"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Resultado esperado",
+          "concept": "Resultado esperado del próximo foco del squad",
+          "type": "text",
+          "examples": [
+            "−75% tiempo apertura",
+            "Bounce −18%",
+            "Backlog ≤1.500"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "necesidades-soporte",
+      "title": "Slide 8 — Necesidades de soporte",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 8",
+          "concept": "Eyebrow superior de la slide de necesidades de soporte",
+          "type": "text",
+          "examples": [
+            "08 · Necesidades de soporte"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 8",
+          "concept": "Título visible de la slide de necesidades de soporte",
+          "type": "text",
+          "examples": [
+            "Necesidades de soporte"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Necesidad: persona / herramienta / acceso",
+          "concept": "Necesidad específica que tiene el squad (persona, herramienta, acceso, contrato)",
+          "type": "text",
+          "examples": [
+            "+2 ingenieros senior",
+            "+3 personas atención",
+            "+4 personas N1 + IA"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Justificación",
+          "concept": "Justificación de negocio o técnica de la necesidad",
+          "type": "text",
+          "examples": [
+            "Bloqueo crítico de roadmap",
+            "Backlog inmanejable pre-BF",
+            "Backlog inmanejable"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Acción esperada",
+          "concept": "Acción concreta esperada del sponsor para resolver la necesidad",
+          "type": "text",
+          "examples": [
+            "Aprobar contratación",
+            "Aprobar refuerzo",
+            "Aprobar refuerzo y POC IA"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Sponsor",
+          "concept": "Sponsor ejecutivo (rol o persona) responsable de aprobar la necesidad",
+          "type": "text",
+          "examples": [
+            "CTO",
+            "COO",
+            "CHRO"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "mensajes-clave",
+      "title": "Slide 9 — Mensajes clave",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 9",
+          "concept": "Eyebrow superior de la slide de mensajes clave",
+          "type": "text",
+          "examples": [
+            "09 · Mensajes clave"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 9",
+          "concept": "Título visible de la slide de mensajes clave",
+          "type": "text",
+          "examples": [
+            "Mensajes clave del periodo"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Equipos",
+          "concept": "Listado breve de equipos estables o en riesgo (callouts verde/ámbar)",
+          "type": "text",
+          "examples": [
+            "Cuentas, Onboarding, Inversiones",
+            "Catálogo, Checkout, Logística",
+            "NOC, N2 Apps, Soporte Negocio"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Bloqueos principales",
+          "concept": "Resumen corto de los bloqueos principales del periodo",
+          "type": "text",
+          "examples": [
+            "Tarjetas (incidente proveedor), Créditos (motor riesgo)",
+            "Sellers, Atención (volumen), Catálogo externo",
+            "Volumen N1, deuda técnica, rotación N3"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Apoyos",
+          "concept": "Resumen corto de los apoyos requeridos a jefatura",
+          "type": "text",
+          "examples": [
+            "+2 ingenieros para Créditos · partner motor riesgo",
+            "+3 personas en Atención · partner logística externa",
+            "+4 personas en N1 · piloto IA · plan de retención N3"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Foco",
+          "concept": "Foco principal del siguiente periodo (callout marca)",
+          "type": "text",
+          "examples": [
+            "Onboarding 100% digital · cierre Q2",
+            "Preparación temporada alta · BF 2026",
+            "Reducir backlog y MTTR"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Área",
+          "concept": "Área donde se concentran los bloqueos o referencia corta de área en footers express",
+          "type": "text",
+          "examples": [
+            "Créditos",
+            "Sellers y Atención",
+            "N1 y N3"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Apoyo solicitado",
+          "concept": "Apoyo específico solicitado a jefatura en el mensaje ejecutivo de cierre",
+          "type": "text",
+          "examples": [
+            "partner externo motor de riesgo",
+            "Refuerzo de Atención y firma de contrato logística",
+            "Refuerzo N1 y plan retención N3"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "branding",
+      "title": "Branding y meta",
+      "placeholders": [
+        {
+          "key": "Título navegador",
+          "concept": "Texto del <title> del HTML — aparece en la pestaña del navegador y como nombre al guardar como PDF.",
+          "type": "text",
+          "examples": [
+            "Seguimiento de equipos"
+          ],
+          "optional": true,
+          "guidance": "Si no se personaliza, usa el tipo de presentación (default de la plantilla)."
+        },
+        {
+          "key": "Eyebrow portada",
+          "concept": "Texto pequeño sobre el título principal de la portada.",
+          "type": "text",
+          "examples": [
+            "Seguimiento de equipos"
+          ],
+          "optional": true,
+          "guidance": "Mantén 2–4 palabras."
+        },
+        {
+          "key": "Pie del documento",
+          "concept": "Texto institucional del footer del slide de portada.",
+          "type": "text",
+          "examples": [
+            "Documento ejecutivo interno"
+          ],
+          "optional": true,
+          "guidance": "Default 'Documento ejecutivo interno'."
+        }
+      ]
+    },
+    {
+      "id": "express-bloqueos",
+      "title": "Slides 11-12 — Versión express (estado y necesidades)",
+      "placeholders": [
+        {
+          "key": "Título Slide 11",
+          "concept": "Título de la slide express de estado de los equipos",
+          "type": "text",
+          "examples": [
+            "Estado de los squads"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 12",
+          "concept": "Título de la slide express de bloqueos y necesidades",
+          "type": "text",
+          "examples": [
+            "Bloqueos y necesidades"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Bloqueo 1",
+          "concept": "Primer bloqueo abierto destacado en la versión express",
+          "type": "text",
+          "examples": [
+            "Proveedor tarjetas",
+            "Validación legal sellers",
+            "Volumen N1"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Bloqueo 2",
+          "concept": "Segundo bloqueo abierto destacado en la versión express",
+          "type": "text",
+          "examples": [
+            "Motor de riesgo",
+            "Backlog atención",
+            "Deuda técnica"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Bloqueo 3",
+          "concept": "Tercer bloqueo abierto destacado en la versión express",
+          "type": "text",
+          "examples": [
+            "Legal seguros",
+            "Catálogo externo",
+            "Rotación N3"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Equipo",
+          "concept": "Equipo asociado al bloqueo en el listado express",
+          "type": "text",
+          "examples": [
+            "Squads Banca",
+            "Squads Marketplace",
+            "Equipos Soporte"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Área involucrada",
+          "concept": "Área involucrada en el bloqueo express",
+          "type": "text",
+          "examples": [
+            "Proveedor tarjetas",
+            "Legal",
+            "Atención"
+          ],
+          "optional": false
+        },
+        {
+          "key": "Necesidad",
+          "concept": "Necesidad de soporte resumida en la versión express",
+          "type": "text",
+          "examples": [
+            "+2 ingenieros senior",
+            "+3 personas atención",
+            "+4 personas N1 + IA"
+          ],
           "optional": false
         }
       ]
