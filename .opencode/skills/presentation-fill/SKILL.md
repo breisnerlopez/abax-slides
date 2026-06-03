@@ -1,134 +1,125 @@
 ---
 name: presentation-fill
-description: Skill para recopilar datos estructurados según plantilla seleccionada
+description: Skill para entender qué se va a presentar y rellenar la plantilla guiado por el diccionario de placeholders
 ---
 
-# Skill: Recopilación de Datos
+# Skill: Recopilación de Datos (guiada por diccionario)
 
 ## Propósito
-Recopilar información estructurada del usuario para rellenar los placeholders de una plantilla seleccionada, organizando las preguntas por secciones y validando los formatos de datos.
+Entender el contenido que el usuario quiere presentar y rellenar los placeholders de la plantilla seleccionada **agrupando** preguntas mediante el diccionario de la plantilla. El objetivo es bajar de "una pregunta por placeholder" a "10–15 confirmaciones" para una presentación típica.
 
-## Ubicación de Plantillas
-Las plantillas están ubicadas en: `/workspace/abax-slides/templates-pack/templates/`
-
-Cada plantilla sigue la estructura:
-- `01-ejecutivo-comite/index.html`
-- `02-roadmap/index.html`
-- `03-incidente-post-mortem/index.html`
-- `04-propuesta-business-case/index.html`
-- `05-arquitectura/index.html`
-- `06-riesgos/index.html`
-- `07-equipos-squads/index.html`
-- `08-rollout-despliegue/index.html`
+## Entradas
+- `templatePath`: ruta absoluta de la plantilla (de la skill `presentation-select`)
+- `tema`: clase CSS del tema (`theme-navy` | `theme-graphite` | `theme-bronze`)
+- *(opcional)* `prefillData`: objeto JSON con datos previos (usado en flujo de edición); cuando viene, todos los valores se proponen como defaults editables.
 
 ## Flujo
 
-### Leer plantilla
-Leer el archivo HTML de la plantilla seleccionada para identificar placeholders.
+### Paso 1 — Cargar diccionario
+Invocar la tool:
 
-### Identificar placeholders
-Extraer todos los placeholders usando la sintaxis [contenido] y clasificarlos por tipo.
+```
+presentation({ action: "dictionary", templatePath })
+```
 
-### Agrupar por secciones
-Organizar los placeholders en secciones lógicas basadas en su posición en la plantilla o patrones reconocibles.
+Devuelve un objeto con:
+- `description`: para qué sirve la plantilla
+- `contextQuestions`: 4–7 preguntas amplias agrupadoras
+- `sections`: lista de secciones, cada una con sus placeholders detallados (`key`, `concept`, `type`, `examples`, `guidance`, `optional`)
 
-### Preguntar por sección
-Para cada sección, mostrar su descripción y preguntar por cada placeholder de esa sección.
+Si la tool retorna error (no hay diccionario para esta plantilla), caer al modo legacy: preguntar placeholder por placeholder según los tipos primitivos.
 
-### Validar completitud
-Verificar que todos los placeholders obligatorios tengan valores y que los formatos sean correctos.
+### Paso 2 — Contexto inicial
+Antes de preguntar nada, decir:
 
-## Tipos de Placeholders
+> "Voy a hacerte 4–6 preguntas amplias sobre tu presentación. Con eso completo gran parte de los datos; al final solo confirmamos detalles."
 
-Los placeholders siguen estos patrones según la documentación del templates-pack:
+Hacer las `contextQuestions` **una por una**. Cada respuesta queda guardada como contexto general — NO se asigna aún a placeholders.
 
-| Pattern | Tipo | Ejemplo | Descripción |
-|---------|------|---------|-------------|
-| [Texto entre corchetes] | Texto libre obligatorio | [Nombre del Proyecto] | Cualquier texto — se PREGUNTA |
-| [Clave \| valor por defecto] | Texto opcional con default | [Título Slide 2 \| Resumen ejecutivo] | Si el usuario no personaliza, se inyecta el default — NO se pregunta uno a uno |
-| [DD/MM/AAAA] | Fecha | [01/01/2026] | Formato de fecha europeo |
-| [DD/MM HH:MM] | Fecha + hora | [14/05 09:23] | Timestamps de incidente |
-| [HH:MM] | Hora | [09:23] | Hora del día (24h) |
-| [##] | Número entero | [25] | Número sin decimales |
-| [##] % | Porcentaje entero | [85] % | Número entero seguido de % |
-| [##.#] % | Porcentaje con decimal | [85.5] % | Número con un decimal seguido de % |
-| [Verde / Ámbar / Rojo] | Semáforo | Verde | Valor debe ser uno de los opciones separados por / |
-| [Tema \| theme-navy] | Tema visual (placeholder fijo) | theme-navy | `theme-navy` (default) \| `theme-graphite` \| `theme-bronze` |
+### Paso 3 — Inferir valores
+Con el contexto recopilado, recorrer `sections` → `placeholders` y, para cada placeholder:
 
-### Detección de defaults
-Un placeholder con un `|` dentro del corchete tiene la forma `[clave | valor por defecto]`:
-- La **clave** (parte antes del `|`) es lo que va al JSON de salida.
-- El **default** se aplicará automáticamente si la clave no aparece en el JSON (o tiene valor vacío).
-- La tool de generación inyecta el default sin necesidad de incluir la clave en el JSON.
+1. **Si `key` aparece en `covers` de alguna contextQuestion respondida**: proponer un valor derivado del contexto. Ejemplo:
+   - Pregunta: "¿Qué sistema reportas?" → respuesta: "Core Bancario"
+   - Placeholder `[Sistema / Aplicación]` → propuesta: `Core Bancario`
+   - Placeholder `[Ámbito]` → propuesta: `Core Bancario` (o variante)
+2. **Si no se puede inferir** pero hay `examples` en el diccionario: mostrar los ejemplos y pedir el valor.
+3. **Si es `optional: true` (tenía `|default`)**: NO preguntar; usar el default de la plantilla salvo que el usuario pida personalizar (ver Paso 5).
+4. Validar el `type` según las reglas de "Validación de Formatos" más abajo.
 
-## Agrupación por Secciones
+### Paso 4 — Confirmación por sección
+Recorrer `sections` agrupando la salida así:
 
-Los placeholders se agrupan naturalmente por:
-- Proximidad en el HTML (placeholders cercanos pertenecen a la misma sección)
-- Títulos o encabezados cercanos
-- Comentarios HTML que indiquen secciones
-- Patrones de nomenclatura similares
+```
+📋 Sección "Resumen ejecutivo" (4 datos)
+  • Estado general: Ámbar          (inferido)
+  • Mensaje 1: <falta>             (texto libre, 1-2 líneas)
+  • Foco del periodo: Plataforma   (inferido)
+  • Riesgos críticos: 3            (número)
 
-## Validación
+¿Esto está bien? (S/n / qué cambiar)
+```
 
-### Validación de Obligatorios
-Todos los placeholders se consideran obligatorios a menos que la plantilla indique lo contrario (mediante comentarios o convenciones).
+El usuario puede:
+- Confirmar todo (`s`, `ok`, enter)
+- Pedir cambios puntuales (`Mensaje 1 = ...`)
+- Pedir re-inferir (`vuelve a proponer`)
 
-### Validación de Formatos
-- **Texto**: cualquier valor no vacío
-- **Fecha `[DD/MM/AAAA]`**:
-  1. Debe coincidir con regex `/^\d{2}\/\d{2}\/\d{4}$/`
-  2. Además debe ser una **fecha real**: construir `new Date(año, mes-1, día)` y verificar que `getDate()`, `getMonth()+1` y `getFullYear()` coincidan con los valores parseados (rechaza `30/02/2026`, `31/04/2026`, etc.)
-- **Fecha + hora `[DD/MM HH:MM]`**: regex `/^\d{2}\/\d{2}\s\d{2}:\d{2}$/` + validación de día/mes (mismo método) + horas 0–23 + minutos 0–59
-- **Hora `[HH:MM]`**: regex `/^\d{2}:\d{2}$/` + horas 0–23 + minutos 0–59
-- **Número entero**: regex `/^\d+$/`
-- **Porcentaje**: regex `/^\d+(\.\d+)?$/` (acepta entero `85` o decimal `85.5`) y valor entre 0 y 100
-- **Semáforo**: debe coincidir exactamente con una de las opciones (case-insensitive)
-- **Tema** (cuando aplica): debe ser `theme-navy`, `theme-graphite` o `theme-bronze`
+### Paso 5 — Placeholders opcionales (con default)
+Después de cubrir los obligatorios, mostrar el conteo de opcionales y ofrecer:
 
-### Validación de Completitud
-Después de recopilar todos los datos, verificar que no queden placeholders sin llenar.
+> "Detecté N títulos personalizables (eyebrows, títulos de slide). Por defecto uso los que trae la plantilla. ¿Quieres revisar/cambiar alguno?"
 
-## Flujo de Implementación
+- Si "no": omitir todas estas claves del JSON → la tool inyecta los defaults.
+- Si "sí": listar `key` + `default` y permitir personalización selectiva.
 
-1. Recibir ruta de plantilla seleccionada y el `tema` ya elegido en la skill anterior
-2. Leer contenido HTML de la plantilla
-3. Extraer todos los placeholders con sus posiciones, separándolos en dos grupos:
-   - **Obligatorios**: `[clave]` sin `|` — se PREGUNTA siempre
-   - **Opcionales con default**: `[clave | default]` — NO se pregunta uno a uno
-4. Para los opcionales con default:
-   - Contar cuántos son y anunciar: *"Detecté N títulos personalizables; por defecto usaré los textos sugeridos por la plantilla. ¿Quieres personalizar alguno?"*
-   - Si el usuario dice **no** (o nada): no incluir esas claves en el JSON, la tool inyectará los defaults.
-   - Si el usuario dice **sí**: listar las claves con sus defaults y permitir personalización selectiva (`Título Slide 3 = "Estado por frente Q2"`).
-5. Para los obligatorios, agrupar por secciones (heurística de proximidad / estructura)
-6. Para cada sección de obligatorios:
-   - Mostrar título/sección (si se puede identificar)
-   - Para cada placeholder en la sección:
-     - Mostrar el placeholder y su tipo
-     - Preguntar al usuario por el valor
-     - Validar el formato según el tipo
-     - Repetir pregunta si el formato es inválido
-7. Incluir `Tema` en el JSON de salida con el valor recibido (`theme-navy` / `theme-graphite` / `theme-bronze`)
-8. Mostrar resumen de todos los valores recopilados (omitir defaults aceptados)
-9. Pedir confirmación de que los datos son correctos
-10. Retornar objeto JSON con los datos recopilados (clave = placeholder sin brackets ni default, valor = dato proporcionado)
+### Paso 6 — Resumen final
+Mostrar todos los valores recopilados (excluyendo defaults aceptados). Pedir confirmación final.
+
+### Paso 7 — Salida
+Retornar `{ data }` como objeto JSON con:
+- `Tema`: la clase CSS elegida
+- Todas las claves obligatorias completadas
+- Solo las claves opcionales que el usuario personalizó
+
+Listo para que `presentation-generate` lo envíe a `action=generate` (o haga primero `action=preview`).
+
+## Validación de Formatos
+Aplicar según el `type` del placeholder en el diccionario:
+
+| Type | Reglas |
+|---|---|
+| `text` | No vacío |
+| `date` | Regex `/^\d{2}\/\d{2}\/\d{4}$/` **+** `new Date(año, mes-1, día)` valida que día/mes/año coincidan (rechaza `30/02/2026`) |
+| `datetime` | `[DD/MM HH:MM]`: regex + validación de día/mes + horas 0-23 + minutos 0-59 |
+| `time` | `[HH:MM]`: horas 0-23 + minutos 0-59 |
+| `number` | Regex `/^\d+$/` |
+| `percent` | Regex `/^\d+(\.\d+)?$/` y valor entre 0 y 100 |
+| `semaforo` | Uno de `Verde`, `Ámbar`, `Rojo` (case-insensitive) |
+| `enum` | Debe coincidir con uno de los `examples` del diccionario (case-insensitive) |
+
+Si el formato es inválido, explicar el error con un ejemplo del diccionario y volver a preguntar.
+
+## Modo edición (con `prefillData`)
+Cuando `prefillData` viene del flujo `/presentacion edit`:
+
+1. Saltar paso 2 (contexto): ya se tiene la información en `prefillData`.
+2. Para cada sección, mostrar valor actual como default y preguntar: *"¿Cambiar algo de esta sección? (enter = no, o `clave = nuevo valor`)"*.
+3. Skipear secciones donde el usuario no quiere cambios.
+4. Retornar el JSON modificado.
 
 ## Manejo de Errores
-- Si el usuario proporciona formato inválido, explicar el formato esperado y volver a preguntar
-- Si el usuario quiere saltar un placeholder no obligatorio, permitirlo solo si la plantilla lo indica explícitamente
-- Si el usuario se niega a continuar, retornar error controlado
+- Si el usuario quiere abandonar, terminar graciosamente y no llamar a `generate`.
+- Si una validación falla 3 veces seguidas para el mismo placeholder, ofrecer dejarlo en blanco (queda visible como `[Placeholder]` en el HTML, recordatorio para edición manual).
+- Si el diccionario no existe para la plantilla, avisar al usuario y caer al modo legacy.
 
-## Placeholders Esperados en Entrada
-- `templatePath`: Ruta absoluta al archivo HTML de la plantilla seleccionada
-- `tema`: Clase CSS del tema visual elegido en la skill anterior (`theme-navy` | `theme-graphite` | `theme-bronze`)
-
-## Placeholders en Salida
-JSON con formato:
+## Salida
 ```json
 {
   "Tema": "theme-navy",
-  "NOMBRE_PLACEHOLDER_OBLIGATORIO": "valor_proporcionado",
-  "Título Slide N": "valor_personalizado_opcional"
+  "Sistema / Aplicación": "Core Bancario",
+  "Periodo evaluado": "Q2 2026 · abr–jun",
+  "Estado general": "Ámbar",
+  "...": "..."
 }
 ```
-Las claves con default que el usuario NO personalizó **se omiten** — la tool inyecta el default desde la plantilla.

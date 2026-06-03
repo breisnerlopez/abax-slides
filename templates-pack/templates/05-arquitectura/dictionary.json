@@ -1,0 +1,1390 @@
+{
+  "template": "05-arquitectura",
+  "templatePath": "templates-pack/templates/05-arquitectura/index.html",
+  "description": "Plantilla ejecutiva para presentar una arquitectura o solucion tecnica (contexto, diagrama actual y propuesto, componentes, flujos, seguridad, observabilidad, riesgos y recomendacion).",
+  "contextQuestions": [
+    {
+      "id": "sistema-y-objetivo",
+      "question": "Que sistema/iniciativa es, quien la patrocina y cual es el objetivo de arquitectura medible?",
+      "covers": [
+        "areaJefatura",
+        "tituloPresentacion",
+        "subtituloPresentacion",
+        "sistemaIniciativa",
+        "versionSistema",
+        "fechaPresentacion",
+        "autorArquitecto",
+        "clasificacionDocumento",
+        "necesidad",
+        "objetivoArquitectura",
+        "audienciaContexto"
+      ]
+    },
+    {
+      "id": "situacion-actual",
+      "question": "Como es la arquitectura actual, que componentes la conforman y que limitaciones tiene?",
+      "covers": [
+        "situacionActual",
+        "problemaTecnico",
+        "restricciones",
+        "actualCanalUsuario",
+        "actualCanalMeta",
+        "actualAplicacionNombre",
+        "actualAplicacionStack",
+        "actualServicioNombre",
+        "actualServicioProtocolo",
+        "actualDatosNombre",
+        "actualDatosMotor",
+        "componenteActual1",
+        "componenteActual2",
+        "componenteActual3",
+        "componenteActual4",
+        "funcionComponenteActual",
+        "observacionComponenteActual",
+        "limitacion1",
+        "limitacion2",
+        "limitacion3",
+        "limitacion4",
+        "limitacion5",
+        "impactoLimitacion"
+      ]
+    },
+    {
+      "id": "arquitectura-propuesta-y-stack",
+      "question": "Que arquitectura propones (capas, servicios, datos) y que stack/tecnologias usaras?",
+      "covers": [
+        "hipotesisArquitectura",
+        "propuestaCanalUsuario",
+        "propuestaCanalMeta",
+        "propuestaFrontend",
+        "propuestaFrontendStack",
+        "propuestaApiGateway",
+        "propuestaApiGatewayMeta",
+        "propuestaServicioA",
+        "propuestaServicioADominio",
+        "propuestaServicioB",
+        "propuestaServicioBDominio",
+        "propuestaServicioC",
+        "propuestaServicioCDominio",
+        "propuestaBaseDatos",
+        "propuestaBaseDatosMotor",
+        "propuestaEventosCola",
+        "propuestaEventosBroker",
+        "propuestaIntegraciones",
+        "propuestaIntegracionesSistemas",
+        "propuestaObservabilidad",
+        "propuestaObservabilidadHerramientas"
+      ]
+    },
+    {
+      "id": "componentes-y-flujos",
+      "question": "Cuales son los componentes principales con su responsable y cuales son los 3 flujos clave (sincrono, asincrono, batch)?",
+      "covers": [
+        "componenteApiGateway",
+        "rolApiGateway",
+        "responsableApiGateway",
+        "componenteServicioA",
+        "rolServicioA",
+        "componenteServicioB",
+        "rolServicioB",
+        "componenteColaEventos",
+        "rolColaEventos",
+        "componenteBaseDatos",
+        "rolBaseDatos",
+        "componenteObservabilidad",
+        "rolObservabilidad",
+        "flujo1Nombre",
+        "flujo1Descripcion",
+        "flujo1Paso1",
+        "flujo1Paso2",
+        "flujo1Paso3",
+        "flujo1Paso4",
+        "flujo2Nombre",
+        "flujo2Descripcion",
+        "flujo2Paso1",
+        "flujo2Paso2",
+        "flujo2Paso3",
+        "flujo2Paso4",
+        "flujo3Nombre",
+        "flujo3Descripcion",
+        "flujo3Paso1",
+        "flujo3Paso2",
+        "flujo3Paso3",
+        "flujo3Paso4"
+      ]
+    },
+    {
+      "id": "seguridad-y-observabilidad",
+      "question": "Que controles de seguridad aplicas (auth, auditoria, datos sensibles) y como mediras observabilidad (logs, metricas, alertas, trazabilidad)?",
+      "covers": [
+        "metodoAutenticacion",
+        "modeloAutorizacion",
+        "estrategiaAuditoria",
+        "controlDatosSensibles",
+        "controlAccesos",
+        "responsableSeguridad",
+        "herramientaLogs",
+        "retencionLogs",
+        "herramientaMetricas",
+        "granularidadMetricas",
+        "herramientaAlertas",
+        "canalesAlertas",
+        "estrategiaTrazabilidad",
+        "dashboardsHerramienta",
+        "audienciaDashboards",
+        "definicionLatencia",
+        "definicionErrorRate",
+        "definicionDisponibilidad",
+        "definicionSaturacion",
+        "responsableMetrica"
+      ]
+    },
+    {
+      "id": "riesgos-y-decision",
+      "question": "Cuales son los riesgos tecnicos con su mitigacion y cual es la recomendacion final (beneficio, dependencias, siguiente paso)?",
+      "covers": [
+        "riesgoTecnico1",
+        "riesgoTecnico2",
+        "riesgoTecnico3",
+        "riesgoTecnico4",
+        "impactoRiesgo",
+        "mitigacionRiesgo",
+        "responsableRiesgo",
+        "justificacionRecomendacion",
+        "arquitecturaRecomendada",
+        "beneficioTecnico",
+        "dependenciasClave",
+        "siguientePaso",
+        "fechaObjetivoAprobacion"
+      ]
+    },
+    {
+      "id": "tema-visual",
+      "question": "Que tema visual prefieres (theme-navy default, theme-graphite, theme-bronze)?",
+      "covers": [
+        "temaVisual"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "slide-1-portada",
+      "title": "Portada",
+      "placeholders": [
+        {
+          "key": "areaJefatura",
+          "concept": "Area o jefatura tecnica que presenta",
+          "type": "text",
+          "examples": ["Tecnologia · Plataforma", "Tecnologia · Data y ML", "Tecnologia · Datos y Plataforma"],
+          "optional": false
+        },
+        {
+          "key": "tituloPresentacion",
+          "concept": "Titulo principal de la arquitectura (puede llevar <br/>)",
+          "type": "text",
+          "examples": ["API Gateway<br/>para Fintech", "Motor de<br/>Recomendaciones", "Plataforma de<br/>Eventos en Tiempo Real"],
+          "optional": false
+        },
+        {
+          "key": "subtituloPresentacion",
+          "concept": "Subtitulo descriptivo de la solucion",
+          "type": "text",
+          "examples": [
+            "Arquitectura para exponer APIs a socios y cumplir Open Finance.",
+            "Arquitectura propuesta para recomendaciones personalizadas en e-commerce.",
+            "Event-driven architecture para integraciones internas y analitica."
+          ],
+          "optional": false
+        },
+        {
+          "key": "sistemaIniciativa",
+          "concept": "Nombre del sistema o iniciativa",
+          "type": "text",
+          "examples": ["open-api · Plataforma Pagos", "reco-engine · E-commerce", "event-platform · Corporativo"],
+          "optional": false
+        },
+        {
+          "key": "fechaPresentacion",
+          "concept": "Fecha de la presentacion (portada)",
+          "type": "date",
+          "examples": ["15/07/2026", "10/07/2026", "10/12/2026"],
+          "optional": false
+        },
+        {
+          "key": "autorArquitecto",
+          "concept": "Arquitecto o equipo autor",
+          "type": "text",
+          "examples": ["Equipo Plataforma · Arquitectura", "Equipo ML · Arquitectura", "Equipo Plataforma · Data"],
+          "optional": false
+        },
+        {
+          "key": "clasificacionDocumento",
+          "concept": "Clasificacion de confidencialidad del documento",
+          "type": "text",
+          "examples": ["Confidencial · Comite tecnico + seguridad", "Confidencial · Comite tecnico"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-2-contexto",
+      "title": "Contexto",
+      "placeholders": [
+        {
+          "key": "eyebrowContexto",
+          "concept": "Eyebrow de la seccion contexto",
+          "type": "text",
+          "examples": ["02 · Contexto"],
+          "optional": true
+        },
+        {
+          "key": "tituloContexto",
+          "concept": "Titulo de la seccion contexto",
+          "type": "text",
+          "examples": ["Contexto", "Contexto de la solucion"],
+          "optional": true
+        },
+        {
+          "key": "necesidad",
+          "concept": "Necesidad de negocio o tecnica que origina la solucion",
+          "type": "text",
+          "examples": [
+            "Exposicion de APIs a socios y cumplimiento Open Finance",
+            "Personalizacion del catalogo para aumentar conversion",
+            "Comunicacion asincrona desacoplada entre dominios"
+          ],
+          "optional": false
+        },
+        {
+          "key": "situacionActual",
+          "concept": "Resumen del estado actual de la plataforma",
+          "type": "text",
+          "examples": [
+            "APIs internas expuestas directamente al perimetro sin gateway.",
+            "Recomendaciones estaticas por reglas en frontend (top 10 ventas).",
+            "Integraciones punto a punto · 35 conectores sincronos via REST."
+          ],
+          "optional": false
+        },
+        {
+          "key": "problemaTecnico",
+          "concept": "Limitacion tecnica concreta que motiva el cambio",
+          "type": "text",
+          "examples": [
+            "Sin gestion central de auth, rate limiting ni catalogo de APIs.",
+            "Sin personalizacion por usuario · sin uso de comportamiento historico.",
+            "Acoplamiento alto · fallos en cascada · sin replay de eventos."
+          ],
+          "optional": false
+        },
+        {
+          "key": "objetivoArquitectura",
+          "concept": "Objetivo medible de la arquitectura propuesta",
+          "type": "text",
+          "examples": [
+            "Exponer 25 APIs publicas con auth OAuth2/OIDC y SLA 99.95%.",
+            "Servir recomendaciones personalizadas a 100% del trafico con latencia < 200ms.",
+            "Migrar 20 integraciones a eventos con latencia <500ms p95."
+          ],
+          "optional": false
+        },
+        {
+          "key": "restricciones",
+          "concept": "Restricciones regulatorias, de tiempo o presupuesto",
+          "type": "text",
+          "examples": [
+            "Cumplir Open Finance BCRP · cifrado en transito · PCI-DSS",
+            "Cumplir GDPR/PDP · costo cloud < $0.02 por sesion",
+            "Compatibilidad con sistemas legacy · costo cloud controlado"
+          ],
+          "optional": false
+        },
+        {
+          "key": "audienciaContexto",
+          "concept": "Audiencia objetivo de la presentacion",
+          "type": "text",
+          "examples": ["Comite tecnico + Seguridad", "Comite tecnico + Datos"],
+          "optional": false
+        },
+        {
+          "key": "hipotesisArquitectura",
+          "concept": "Hipotesis principal: cambio estructural y por que resuelve",
+          "type": "text",
+          "examples": [
+            "Introducir un API Gateway central que centralice auth, throttling, catalogo y observabilidad.",
+            "Separar motor de recomendaciones del monolito mediante feature store + servicio de inferencia + cache CDN.",
+            "Adoptar Kafka como columna vertebral de eventos con schema registry y connectors gestionados."
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-3-arquitectura-actual",
+      "title": "Arquitectura actual",
+      "placeholders": [
+        {
+          "key": "eyebrowActual",
+          "concept": "Eyebrow de arquitectura actual",
+          "type": "text",
+          "examples": ["03 · Arquitectura actual"],
+          "optional": true
+        },
+        {
+          "key": "tituloActual",
+          "concept": "Titulo de arquitectura actual",
+          "type": "text",
+          "examples": ["Arquitectura actual"],
+          "optional": true
+        },
+        {
+          "key": "actualCanalUsuario",
+          "concept": "Capa Canal/Usuario actual (L1)",
+          "type": "text",
+          "examples": ["Aplicaciones internas", "Cliente web / app", "Dominios internos"],
+          "optional": false
+        },
+        {
+          "key": "actualCanalMeta",
+          "concept": "Detalle del canal actual (Web/App/Local)",
+          "type": "text",
+          "examples": ["Sistemas internos", "Web + App + APIs", "Servicios internos"],
+          "optional": false
+        },
+        {
+          "key": "actualAplicacionNombre",
+          "concept": "Aplicacion actual en capa L2",
+          "type": "text",
+          "examples": ["Apps con auth ad-hoc", "Monolito Java (Spring)", "Conectores REST punto a punto"],
+          "optional": false
+        },
+        {
+          "key": "actualAplicacionStack",
+          "concept": "Stack o lenguaje de la aplicacion actual",
+          "type": "text",
+          "examples": ["Java, Node, .NET", "Java 11 · Spring Boot", "Varios · Java/Node/.NET"],
+          "optional": false
+        },
+        {
+          "key": "actualServicioNombre",
+          "concept": "Servicio o middleware actual (L3)",
+          "type": "text",
+          "examples": ["Load Balancer simple", "Servicio de catalogo", "ESB legacy"],
+          "optional": false
+        },
+        {
+          "key": "actualServicioProtocolo",
+          "concept": "Protocolo del servicio actual",
+          "type": "text",
+          "examples": ["HTTPS · keys propias", "REST · JSON", "REST · SOAP"],
+          "optional": false
+        },
+        {
+          "key": "actualDatosNombre",
+          "concept": "Capa de datos actual (L4)",
+          "type": "text",
+          "examples": ["Sistemas core", "PostgreSQL central", "BDs de dominio"],
+          "optional": false
+        },
+        {
+          "key": "actualDatosMotor",
+          "concept": "Motor o proveedor de datos actual",
+          "type": "text",
+          "examples": ["Oracle · MSSQL", "PostgreSQL 13", "Oracle · MongoDB"],
+          "optional": false
+        },
+        {
+          "key": "componenteActual1",
+          "concept": "Componente actual #1 (tabla)",
+          "type": "text",
+          "examples": ["Load Balancer F5", "Frontend SSR", "ESB legacy"],
+          "optional": false
+        },
+        {
+          "key": "componenteActual2",
+          "concept": "Componente actual #2",
+          "type": "text",
+          "examples": ["Microservicios ad-hoc", "Servicio catalogo", "Conectores REST"],
+          "optional": false
+        },
+        {
+          "key": "componenteActual3",
+          "concept": "Componente actual #3",
+          "type": "text",
+          "examples": ["IDP interno", "BD PostgreSQL", "Sistemas de dominio"],
+          "optional": false
+        },
+        {
+          "key": "componenteActual4",
+          "concept": "Componente actual #4",
+          "type": "text",
+          "examples": ["Componente legacy adicional"],
+          "optional": true
+        },
+        {
+          "key": "funcionComponenteActual",
+          "concept": "Funcion del componente actual",
+          "type": "text",
+          "examples": ["Routing simple", "Render de productos", "Mediacion sincrona"],
+          "optional": false
+        },
+        {
+          "key": "observacionComponenteActual",
+          "concept": "Observacion sobre el componente actual",
+          "type": "text",
+          "examples": ["Sin auth centralizada", "Recomendaciones hardcoded", "Cuello de botella historico"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-4-limitaciones",
+      "title": "Limitaciones",
+      "placeholders": [
+        {
+          "key": "eyebrowLimitaciones",
+          "concept": "Eyebrow de limitaciones",
+          "type": "text",
+          "examples": ["04 · Limitaciones"],
+          "optional": true
+        },
+        {
+          "key": "tituloLimitaciones",
+          "concept": "Titulo de limitaciones",
+          "type": "text",
+          "examples": ["Limitaciones", "Limitaciones de la arquitectura actual"],
+          "optional": true
+        },
+        {
+          "key": "limitacion1",
+          "concept": "Limitacion #1 (dimension Performance, criticidad Alta)",
+          "type": "text",
+          "examples": ["Cada API gestiona su propia auth", "Reglas estaticas sin ML", "Acoplamiento sincrono"],
+          "optional": false
+        },
+        {
+          "key": "limitacion2",
+          "concept": "Limitacion #2 (Escalabilidad, Media)",
+          "type": "text",
+          "examples": ["Sin rate limiting global", "Sin uso de eventos de comportamiento", "Fallos en cascada"],
+          "optional": false
+        },
+        {
+          "key": "limitacion3",
+          "concept": "Limitacion #3 (Operacion, Media)",
+          "type": "text",
+          "examples": ["Sin catalogo de APIs (developer portal)", "Latencia variable (>500ms)", "Sin replay de eventos"],
+          "optional": false
+        },
+        {
+          "key": "limitacion4",
+          "concept": "Limitacion #4 (Seguridad, Alta)",
+          "type": "text",
+          "examples": ["Logs fragmentados por servicio", "Sin pruebas A/B faciles", "Sin schema enforcement"],
+          "optional": false
+        },
+        {
+          "key": "limitacion5",
+          "concept": "Limitacion #5 (Mantenibilidad, Baja)",
+          "type": "text",
+          "examples": ["Cumplimiento Open Finance no garantizado", "Acoplado al monolito", "Latencia variable y alta"],
+          "optional": false
+        },
+        {
+          "key": "impactoLimitacion",
+          "concept": "Impacto comun de las limitaciones (se replica por fila)",
+          "type": "text",
+          "examples": ["Caida de APIs publicas", "Degradacion UX", "Interrupcion de flujo"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-5-arquitectura-propuesta",
+      "title": "Arquitectura propuesta",
+      "placeholders": [
+        {
+          "key": "eyebrowPropuesta",
+          "concept": "Eyebrow de la propuesta",
+          "type": "text",
+          "examples": ["05 · Arquitectura propuesta"],
+          "optional": true
+        },
+        {
+          "key": "tituloPropuesta",
+          "concept": "Titulo de la propuesta",
+          "type": "text",
+          "examples": ["Arquitectura propuesta"],
+          "optional": true
+        },
+        {
+          "key": "propuestaCanalUsuario",
+          "concept": "Canal/Usuario en arquitectura propuesta (L1)",
+          "type": "text",
+          "examples": ["Socios + apps internas", "Cliente web / app", "Sistemas internos"],
+          "optional": false
+        },
+        {
+          "key": "propuestaCanalMeta",
+          "concept": "Detalle del canal propuesto (web/app/API consumers)",
+          "type": "text",
+          "examples": ["Partners · Apps internas · 3rd parties", "Frontend + Apps + Partners", "Dominios · BI · ML"],
+          "optional": false
+        },
+        {
+          "key": "propuestaFrontend",
+          "concept": "Frontend / aplicacion propuesta (L2)",
+          "type": "text",
+          "examples": ["Developer Portal", "Frontend React", "Control plane UI"],
+          "optional": false
+        },
+        {
+          "key": "propuestaFrontendStack",
+          "concept": "Framework del frontend",
+          "type": "text",
+          "examples": ["Kong Developer Portal", "React 18 · Next.js", "Confluent Control Center"],
+          "optional": false
+        },
+        {
+          "key": "propuestaApiGateway",
+          "concept": "API Gateway en L2",
+          "type": "text",
+          "examples": ["Kong Gateway", "Schema Registry"],
+          "optional": false
+        },
+        {
+          "key": "propuestaApiGatewayMeta",
+          "concept": "Capacidades del gateway (auth/throttling)",
+          "type": "text",
+          "examples": ["OAuth2 · OIDC · rate limit", "OAuth · rate limit", "ACLs · quotas"],
+          "optional": false
+        },
+        {
+          "key": "propuestaServicioA",
+          "concept": "Servicio de negocio A (L3 core)",
+          "type": "text",
+          "examples": ["payments-api", "reco-engine", "event-producer"],
+          "optional": false
+        },
+        {
+          "key": "propuestaServicioADominio",
+          "concept": "Dominio del servicio A",
+          "type": "text",
+          "examples": ["Open Finance", "ML serving", "Event streaming"],
+          "optional": false
+        },
+        {
+          "key": "propuestaServicioB",
+          "concept": "Servicio de negocio B (L3 core)",
+          "type": "text",
+          "examples": ["accounts-api", "feature-store", "event-consumer"],
+          "optional": false
+        },
+        {
+          "key": "propuestaServicioBDominio",
+          "concept": "Dominio del servicio B",
+          "type": "text",
+          "examples": ["Open Finance", "ML serving", "Event streaming"],
+          "optional": false
+        },
+        {
+          "key": "propuestaServicioC",
+          "concept": "Servicio de negocio C (L3 core)",
+          "type": "text",
+          "examples": ["cards-api", "experiment-mgr", "event-router"],
+          "optional": false
+        },
+        {
+          "key": "propuestaServicioCDominio",
+          "concept": "Dominio del servicio C",
+          "type": "text",
+          "examples": ["Open Finance", "ML serving", "Event streaming"],
+          "optional": false
+        },
+        {
+          "key": "propuestaBaseDatos",
+          "concept": "Base de datos en L4",
+          "type": "text",
+          "examples": ["Postgres + Redis", "Redis + S3", "Topics + S3"],
+          "optional": false
+        },
+        {
+          "key": "propuestaBaseDatosMotor",
+          "concept": "Motor de la base de datos",
+          "type": "text",
+          "examples": ["PostgreSQL · Redis", "Redis 7 · S3", "Kafka · S3 compactado"],
+          "optional": false
+        },
+        {
+          "key": "propuestaEventosCola",
+          "concept": "Eventos / cola en L4",
+          "type": "text",
+          "examples": ["Kafka eventos", "Kafka topics"],
+          "optional": false
+        },
+        {
+          "key": "propuestaEventosBroker",
+          "concept": "Broker de eventos",
+          "type": "text",
+          "examples": ["Confluent Kafka", "Kafka"],
+          "optional": false
+        },
+        {
+          "key": "propuestaIntegraciones",
+          "concept": "Integraciones externas en L4",
+          "type": "text",
+          "examples": ["Core legacy + DWH", "BI + Catalogo", "BI + DWH"],
+          "optional": false
+        },
+        {
+          "key": "propuestaIntegracionesSistemas",
+          "concept": "Sistemas externos integrados",
+          "type": "text",
+          "examples": ["Core · DWH · Compliance", "DWH · Catalogo", "Snowflake · CDC sources"],
+          "optional": false
+        },
+        {
+          "key": "propuestaObservabilidad",
+          "concept": "Capa de observabilidad (L5)",
+          "type": "text",
+          "examples": ["Datadog · Splunk", "Datadog + ELK", "Confluent + Datadog"],
+          "optional": false
+        },
+        {
+          "key": "propuestaObservabilidadHerramientas",
+          "concept": "Herramientas de observabilidad",
+          "type": "text",
+          "examples": ["Datadog · Splunk · PagerDuty", "Datadog · ELK · Sentry", "Confluent · Datadog · Grafana"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-6-componentes",
+      "title": "Componentes de la solucion",
+      "placeholders": [
+        {
+          "key": "eyebrowComponentes",
+          "concept": "Eyebrow de componentes",
+          "type": "text",
+          "examples": ["06 · Componentes de la solucion"],
+          "optional": true
+        },
+        {
+          "key": "tituloComponentes",
+          "concept": "Titulo de componentes",
+          "type": "text",
+          "examples": ["Componentes de la solucion"],
+          "optional": true
+        },
+        {
+          "key": "componenteApiGateway",
+          "concept": "Componente API Gateway (tabla)",
+          "type": "text",
+          "examples": ["Kong Gateway", "Schema Registry"],
+          "optional": false
+        },
+        {
+          "key": "rolApiGateway",
+          "concept": "Rol del API Gateway",
+          "type": "text",
+          "examples": ["Routing · OAuth2 · throttling", "Punto de entrada · auth · throttling", "Schema Registry · ACLs"],
+          "optional": false
+        },
+        {
+          "key": "responsableApiGateway",
+          "concept": "Equipo responsable del gateway",
+          "type": "text",
+          "examples": ["Plataforma", "Equipo Plataforma"],
+          "optional": false
+        },
+        {
+          "key": "componenteServicioA",
+          "concept": "Componente servicio negocio A",
+          "type": "text",
+          "examples": ["payments-api", "reco-engine", "event-producer"],
+          "optional": false
+        },
+        {
+          "key": "rolServicioA",
+          "concept": "Rol del servicio A",
+          "type": "text",
+          "examples": ["Servicio de pagos", "Logica de recomendaciones", "Producer de eventos"],
+          "optional": false
+        },
+        {
+          "key": "responsableServicioA",
+          "concept": "Responsable del servicio A",
+          "type": "text",
+          "examples": ["Pagos", "Equipo ML", "Datos"],
+          "optional": false
+        },
+        {
+          "key": "componenteServicioB",
+          "concept": "Componente servicio negocio B",
+          "type": "text",
+          "examples": ["accounts-api", "feature-store", "event-consumer"],
+          "optional": false
+        },
+        {
+          "key": "rolServicioB",
+          "concept": "Rol del servicio B",
+          "type": "text",
+          "examples": ["Servicio de cuentas", "Almacen de features", "Consumer/handler"],
+          "optional": false
+        },
+        {
+          "key": "responsableServicioB",
+          "concept": "Responsable del servicio B",
+          "type": "text",
+          "examples": ["Cuentas", "Equipo ML", "Datos"],
+          "optional": false
+        },
+        {
+          "key": "componenteColaEventos",
+          "concept": "Componente cola/bus de eventos",
+          "type": "text",
+          "examples": ["Bus Kafka", "Eventos Kafka", "Topics Kafka"],
+          "optional": false
+        },
+        {
+          "key": "rolColaEventos",
+          "concept": "Rol de la cola de eventos",
+          "type": "text",
+          "examples": ["Webhooks asincronos", "Comunicacion asincrona", "Streaming event-driven"],
+          "optional": false
+        },
+        {
+          "key": "responsableColaEventos",
+          "concept": "Responsable de la cola",
+          "type": "text",
+          "examples": ["Plataforma", "Equipo Plataforma"],
+          "optional": false
+        },
+        {
+          "key": "componenteBaseDatos",
+          "concept": "Componente base de datos",
+          "type": "text",
+          "examples": ["Postgres + Redis", "Redis + S3", "Topics + S3"],
+          "optional": false
+        },
+        {
+          "key": "rolBaseDatos",
+          "concept": "Rol de la base de datos",
+          "type": "text",
+          "examples": ["Persistencia partner", "Persistencia caliente", "Topic compactado"],
+          "optional": false
+        },
+        {
+          "key": "responsableBaseDatos",
+          "concept": "Responsable de BD",
+          "type": "text",
+          "examples": ["Plataforma", "Equipo ML"],
+          "optional": false
+        },
+        {
+          "key": "componenteObservabilidad",
+          "concept": "Componente observabilidad",
+          "type": "text",
+          "examples": ["Trazas + metricas", "Monitoreo y trazas", "Metricas Kafka + tracing"],
+          "optional": false
+        },
+        {
+          "key": "rolObservabilidad",
+          "concept": "Rol del componente de observabilidad",
+          "type": "text",
+          "examples": ["Splunk · Datadog · alertas", "Logs · metricas · alertas"],
+          "optional": false
+        },
+        {
+          "key": "responsableObservabilidad",
+          "concept": "Responsable de observabilidad",
+          "type": "text",
+          "examples": ["SRE", "Equipo SRE"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-7-flujos-principales",
+      "title": "Flujos principales",
+      "placeholders": [
+        {
+          "key": "eyebrowFlujos",
+          "concept": "Eyebrow de flujos",
+          "type": "text",
+          "examples": ["07 · Flujos principales"],
+          "optional": true
+        },
+        {
+          "key": "tituloFlujos",
+          "concept": "Titulo de flujos",
+          "type": "text",
+          "examples": ["Flujos principales"],
+          "optional": true
+        },
+        {
+          "key": "flujo1Nombre",
+          "concept": "Nombre del flujo 1 (sincrono)",
+          "type": "text",
+          "examples": ["Llamada autenticada socio", "Recomendacion en home", "Evento de dominio"],
+          "optional": false
+        },
+        {
+          "key": "flujo1Descripcion",
+          "concept": "Descripcion del flujo 1",
+          "type": "text",
+          "examples": [
+            "Partner consume API · Gateway valida OAuth2 · enruta al servicio backend · responde con SLA.",
+            "Cliente accede a home · Gateway enruta a reco-engine · servidor consulta features y devuelve top-N.",
+            "Servicio emite evento · Kafka enruta · consumidores reciben de forma asincrona y desacoplada."
+          ],
+          "optional": false
+        },
+        {
+          "key": "flujo1Paso1",
+          "concept": "Paso 1 del flujo 1",
+          "type": "text",
+          "examples": ["Partner", "Cliente", "Servicio dominio"],
+          "optional": false
+        },
+        {
+          "key": "flujo1Paso2",
+          "concept": "Paso 2 del flujo 1",
+          "type": "text",
+          "examples": ["Kong Gateway", "Schema Registry"],
+          "optional": false
+        },
+        {
+          "key": "flujo1Paso3",
+          "concept": "Paso 3 del flujo 1",
+          "type": "text",
+          "examples": ["payments-api", "reco-engine", "event-producer"],
+          "optional": false
+        },
+        {
+          "key": "flujo1Paso4",
+          "concept": "Paso 4 del flujo 1 (destino activo)",
+          "type": "text",
+          "examples": ["Postgres + Redis", "Redis + S3", "Topics + S3"],
+          "optional": false
+        },
+        {
+          "key": "flujo2Nombre",
+          "concept": "Nombre del flujo 2 (asincrono)",
+          "type": "text",
+          "examples": ["Webhook eventos", "Actualizacion de modelo", "CDC a DWH"],
+          "optional": false
+        },
+        {
+          "key": "flujo2Descripcion",
+          "concept": "Descripcion del flujo 2",
+          "type": "text",
+          "examples": [
+            "Partner consume API · Gateway valida OAuth2 · enruta al servicio backend · responde con SLA.",
+            "Cliente accede a home · Gateway enruta a reco-engine · servidor consulta features y devuelve top-N.",
+            "Servicio emite evento · Kafka enruta · consumidores reciben de forma asincrona y desacoplada."
+          ],
+          "optional": false
+        },
+        {
+          "key": "flujo2Paso1",
+          "concept": "Paso 1 del flujo 2 (evento origen)",
+          "type": "text",
+          "examples": ["Cambio en core", "Pageview", "CDC en BD"],
+          "optional": false
+        },
+        {
+          "key": "flujo2Paso2",
+          "concept": "Paso 2 del flujo 2 (cola)",
+          "type": "text",
+          "examples": ["Kafka"],
+          "optional": false
+        },
+        {
+          "key": "flujo2Paso3",
+          "concept": "Paso 3 del flujo 2 (servicio)",
+          "type": "text",
+          "examples": ["accounts-api", "feature-store", "event-consumer"],
+          "optional": false
+        },
+        {
+          "key": "flujo2Paso4",
+          "concept": "Paso 4 del flujo 2 (integracion externa)",
+          "type": "text",
+          "examples": ["Webhook partner", "DWH", "Snowflake"],
+          "optional": false
+        },
+        {
+          "key": "flujo3Nombre",
+          "concept": "Nombre del flujo 3 (batch)",
+          "type": "text",
+          "examples": ["Onboarding partner", "Reporte A/B test", "Replay para reprocesar"],
+          "optional": false
+        },
+        {
+          "key": "flujo3Descripcion",
+          "concept": "Descripcion del flujo 3",
+          "type": "text",
+          "examples": [
+            "Partner consume API · Gateway valida OAuth2 · enruta al servicio backend · responde con SLA.",
+            "Cliente accede a home · Gateway enruta a reco-engine · servidor consulta features y devuelve top-N.",
+            "Servicio emite evento · Kafka enruta · consumidores reciben de forma asincrona y desacoplada."
+          ],
+          "optional": false
+        },
+        {
+          "key": "flujo3Paso1",
+          "concept": "Paso 1 del flujo 3 (job programado)",
+          "type": "text",
+          "examples": ["Onboarding form", "Cron 02:00", "Replay manual"],
+          "optional": false
+        },
+        {
+          "key": "flujo3Paso2",
+          "concept": "Paso 2 del flujo 3 (servicio)",
+          "type": "text",
+          "examples": ["partner-mgr", "experiment-mgr", "event-router"],
+          "optional": false
+        },
+        {
+          "key": "flujo3Paso3",
+          "concept": "Paso 3 del flujo 3 (BD o archivo)",
+          "type": "text",
+          "examples": ["PostgreSQL", "S3 · resultados", "Topic compactado"],
+          "optional": false
+        },
+        {
+          "key": "flujo3Paso4",
+          "concept": "Paso 4 del flujo 3 (notificacion)",
+          "type": "text",
+          "examples": ["Email + dashboard", "Email a stakeholders", "Notificacion interna"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-8-seguridad-control",
+      "title": "Seguridad y control",
+      "placeholders": [
+        {
+          "key": "eyebrowSeguridad",
+          "concept": "Eyebrow seguridad y control",
+          "type": "text",
+          "examples": ["08 · Seguridad y control"],
+          "optional": true
+        },
+        {
+          "key": "tituloSeguridad",
+          "concept": "Titulo seguridad y control",
+          "type": "text",
+          "examples": ["Seguridad y control"],
+          "optional": true
+        },
+        {
+          "key": "metodoAutenticacion",
+          "concept": "Metodo de autenticacion (SSO/MFA/mTLS)",
+          "type": "text",
+          "examples": ["OAuth2 · OIDC · mTLS", "OAuth2 · token corto", "mTLS + SASL"],
+          "optional": false
+        },
+        {
+          "key": "modeloAutorizacion",
+          "concept": "Modelo de roles, permisos, segregacion",
+          "type": "text",
+          "examples": ["Scopes por partner", "RBAC interno", "ACLs por topic"],
+          "optional": false
+        },
+        {
+          "key": "estrategiaAuditoria",
+          "concept": "Estrategia de auditoria y retencion de logs",
+          "type": "text",
+          "examples": ["Audit logs · retencion 1 ano", "Logs en ELK · retencion 90 dias", "Audit logs · 90 dias"],
+          "optional": false
+        },
+        {
+          "key": "controlDatosSensibles",
+          "concept": "Control de cifrado y datos sensibles",
+          "type": "text",
+          "examples": ["TLS 1.3 + tokenizacion", "TLS + PII enmascarada", "TLS + tokenizacion"],
+          "optional": false
+        },
+        {
+          "key": "controlAccesos",
+          "concept": "Control de accesos y privilegios",
+          "type": "text",
+          "examples": ["JIT via IDP corporativo", "JIT via IDP", "JIT por dominio"],
+          "optional": false
+        },
+        {
+          "key": "responsableSeguridad",
+          "concept": "Equipo responsable de seguridad",
+          "type": "text",
+          "examples": ["Equipo Seguridad", "Equipo Compliance", "Equipo Datos"],
+          "optional": false
+        },
+        {
+          "key": "responsableAuditoria",
+          "concept": "Equipo responsable de auditoria",
+          "type": "text",
+          "examples": ["Equipo Compliance", "Equipo Datos", "Equipo Auditoria"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-9-observabilidad",
+      "title": "Observabilidad",
+      "placeholders": [
+        {
+          "key": "eyebrowObservabilidad",
+          "concept": "Eyebrow observabilidad",
+          "type": "text",
+          "examples": ["09 · Observabilidad"],
+          "optional": true
+        },
+        {
+          "key": "tituloObservabilidad",
+          "concept": "Titulo observabilidad",
+          "type": "text",
+          "examples": ["Observabilidad"],
+          "optional": true
+        },
+        {
+          "key": "herramientaLogs",
+          "concept": "Herramienta de logs",
+          "type": "text",
+          "examples": ["Datadog"],
+          "optional": false
+        },
+        {
+          "key": "retencionLogs",
+          "concept": "Retencion de logs",
+          "type": "text",
+          "examples": ["1 ano", "30 dias", "14 dias eventos"],
+          "optional": false
+        },
+        {
+          "key": "herramientaMetricas",
+          "concept": "Herramienta de metricas",
+          "type": "text",
+          "examples": ["Datadog"],
+          "optional": false
+        },
+        {
+          "key": "granularidadMetricas",
+          "concept": "Granularidad de metricas",
+          "type": "text",
+          "examples": ["1 min", "15 seg"],
+          "optional": false
+        },
+        {
+          "key": "herramientaAlertas",
+          "concept": "Herramienta de alertas",
+          "type": "text",
+          "examples": ["Datadog"],
+          "optional": false
+        },
+        {
+          "key": "canalesAlertas",
+          "concept": "Canales de alertas",
+          "type": "text",
+          "examples": ["PagerDuty · email", "Slack · PagerDuty", "PagerDuty · Slack"],
+          "optional": false
+        },
+        {
+          "key": "correlationId",
+          "concept": "ID de correlacion para trazabilidad",
+          "type": "text",
+          "examples": ["X-Request-ID + X-Partner-ID", "X-Request-ID", "event-id + trace-id"],
+          "optional": false
+        },
+        {
+          "key": "estrategiaTrazabilidad",
+          "concept": "Estrategia / herramienta de tracing",
+          "type": "text",
+          "examples": ["OpenTelemetry · Jaeger", "OpenTelemetry"],
+          "optional": false
+        },
+        {
+          "key": "dashboardsVista",
+          "concept": "Nombre del dashboard operativo",
+          "type": "text",
+          "examples": ["Dashboard partner ops", "Dashboard team-ml", "Dashboard event-ops"],
+          "optional": false
+        },
+        {
+          "key": "audienciaDashboards",
+          "concept": "Audiencia de los dashboards",
+          "type": "text",
+          "examples": ["SRE + Compliance", "Equipo ML + SRE", "Plataforma + dominios"],
+          "optional": false
+        },
+        {
+          "key": "metricaLatencia",
+          "concept": "Nombre de la metrica de latencia",
+          "type": "text",
+          "examples": ["Latencia p95"],
+          "optional": true
+        },
+        {
+          "key": "definicionLatencia",
+          "concept": "Definicion operativa de latencia",
+          "type": "text",
+          "examples": ["p95 por endpoint · 1 min", "p95 sobre 1 min", "p95 producer-to-consumer"],
+          "optional": false
+        },
+        {
+          "key": "metricaErrorRate",
+          "concept": "Nombre de la metrica de errores",
+          "type": "text",
+          "examples": ["Error rate"],
+          "optional": true
+        },
+        {
+          "key": "definicionErrorRate",
+          "concept": "Definicion operativa de error rate",
+          "type": "text",
+          "examples": ["p95 por endpoint · 1 min", "p95 sobre 1 min", "p95 producer-to-consumer"],
+          "optional": false
+        },
+        {
+          "key": "metricaDisponibilidad",
+          "concept": "Nombre de la metrica de disponibilidad",
+          "type": "text",
+          "examples": ["Disponibilidad"],
+          "optional": true
+        },
+        {
+          "key": "definicionDisponibilidad",
+          "concept": "Definicion operativa de disponibilidad",
+          "type": "text",
+          "examples": ["p95 por endpoint · 1 min", "p95 sobre 1 min", "p95 producer-to-consumer"],
+          "optional": false
+        },
+        {
+          "key": "metricaSaturacion",
+          "concept": "Nombre de la metrica de saturacion",
+          "type": "text",
+          "examples": ["Saturacion gateway", "Saturacion CPU", "Lag de replica"],
+          "optional": false
+        },
+        {
+          "key": "definicionSaturacion",
+          "concept": "Definicion operativa de saturacion",
+          "type": "text",
+          "examples": ["p95 por endpoint · 1 min", "p95 sobre 1 min", "p95 producer-to-consumer"],
+          "optional": false
+        },
+        {
+          "key": "responsableMetricas",
+          "concept": "Equipo responsable de las metricas",
+          "type": "text",
+          "examples": ["Plataforma", "Equipo ML"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-10-riesgos-tecnicos",
+      "title": "Riesgos tecnicos",
+      "placeholders": [
+        {
+          "key": "eyebrowRiesgos",
+          "concept": "Eyebrow riesgos tecnicos",
+          "type": "text",
+          "examples": ["10 · Riesgos tecnicos"],
+          "optional": true
+        },
+        {
+          "key": "tituloRiesgos",
+          "concept": "Titulo riesgos tecnicos",
+          "type": "text",
+          "examples": ["Riesgos tecnicos"],
+          "optional": true
+        },
+        {
+          "key": "riesgoTecnico1",
+          "concept": "Riesgo tecnico #1 (severidad Alta)",
+          "type": "text",
+          "examples": [
+            "Indisponibilidad del Gateway (SPOF)",
+            "Latencia > 200ms si crece trafico 5x",
+            "Schema evolution con consumidores rotos"
+          ],
+          "optional": false
+        },
+        {
+          "key": "riesgoTecnico2",
+          "concept": "Riesgo tecnico #2 (severidad Media)",
+          "type": "text",
+          "examples": [
+            "Mala configuracion de scopes",
+            "Drift del modelo sin deteccion",
+            "Backpressure si consumer lento"
+          ],
+          "optional": false
+        },
+        {
+          "key": "riesgoTecnico3",
+          "concept": "Riesgo tecnico #3 (severidad Media)",
+          "type": "text",
+          "examples": [
+            "Latencia anadida del Gateway",
+            "Costo inferencia con LLM",
+            "Costo retencion de topics"
+          ],
+          "optional": false
+        },
+        {
+          "key": "riesgoTecnico4",
+          "concept": "Riesgo tecnico #4 (severidad Baja)",
+          "type": "text",
+          "examples": [
+            "Costo licencia Kong Enterprise",
+            "Inconsistencia entre training y serving",
+            "Curva de aprendizaje en dominios"
+          ],
+          "optional": false
+        },
+        {
+          "key": "impactoRiesgo",
+          "concept": "Impacto comun de los riesgos",
+          "type": "text",
+          "examples": ["Caida de APIs publicas", "Degradacion UX", "Interrupcion de flujo"],
+          "optional": false
+        },
+        {
+          "key": "mitigacionRiesgo",
+          "concept": "Mitigacion comun para riesgos",
+          "type": "text",
+          "examples": [
+            "Multi-zona · circuit breaker",
+            "Cache CDN + autoscale",
+            "Schema Registry + compatibilidad backward"
+          ],
+          "optional": false
+        },
+        {
+          "key": "responsableRiesgo",
+          "concept": "Equipo responsable de mitigar el riesgo",
+          "type": "text",
+          "examples": ["Plataforma", "Equipo ML"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-11-recomendacion",
+      "title": "Recomendacion tecnica",
+      "placeholders": [
+        {
+          "key": "eyebrowRecomendacion",
+          "concept": "Eyebrow recomendacion",
+          "type": "text",
+          "examples": ["11 · Recomendacion tecnica"],
+          "optional": true
+        },
+        {
+          "key": "tituloRecomendacion",
+          "concept": "Titulo recomendacion",
+          "type": "text",
+          "examples": ["Recomendacion tecnica"],
+          "optional": true
+        },
+        {
+          "key": "justificacionRecomendacion",
+          "concept": "Justificacion tecnica de la arquitectura propuesta",
+          "type": "text",
+          "examples": [
+            "Centraliza control · cumple Open Finance · habilita developer portal y metricas por partner.",
+            "Permite iterar el modelo sin tocar monolito, A/B testing nativo y latencia controlada.",
+            "Habilita desacople, replay, schema enforcement y observabilidad — base para event-driven a escala."
+          ],
+          "optional": false
+        },
+        {
+          "key": "arquitecturaRecomendada",
+          "concept": "Arquitectura concreta recomendada",
+          "type": "text",
+          "examples": [
+            "Kong Gateway · multi-zona · OAuth2",
+            "Servicios desacoplados + feature store",
+            "Kafka + Schema Registry + Connectors"
+          ],
+          "optional": false
+        },
+        {
+          "key": "beneficioTecnico",
+          "concept": "Beneficio tecnico principal",
+          "type": "text",
+          "examples": [
+            "Cumplimiento + escala + observabilidad",
+            "Personalizacion a escala con bajo costo",
+            "Desacople · replay · escalabilidad"
+          ],
+          "optional": false
+        },
+        {
+          "key": "dependenciasClave",
+          "concept": "Dependencias criticas para ejecutar",
+          "type": "text",
+          "examples": [
+            "Licencia Kong · IDP · Kafka",
+            "Plataforma K8s · Kafka · Redis",
+            "Licencia Confluent · acceso a sistemas legacy"
+          ],
+          "optional": false
+        },
+        {
+          "key": "siguientePaso",
+          "concept": "Proxima accion tecnica recomendada",
+          "type": "text",
+          "examples": ["POC con 3 APIs piloto", "POC con 5% del trafico", "POC con 3 dominios productores"],
+          "optional": false
+        },
+        {
+          "key": "fechaObjetivoAprobacion",
+          "concept": "Fecha objetivo para aprobacion",
+          "type": "date",
+          "examples": ["30/06/2026"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "slide-12-14-express",
+      "title": "Version express",
+      "placeholders": [
+        {
+          "key": "tituloDisenoObjetivo",
+          "concept": "Titulo del slide express de diseno (slide 13)",
+          "type": "text",
+          "examples": ["Diseno objetivo"],
+          "optional": true
+        },
+        {
+          "key": "tituloRecomendacionExpress",
+          "concept": "Titulo del slide express de recomendacion (slide 14)",
+          "type": "text",
+          "examples": ["Recomendacion tecnica"],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "tema-visual",
+      "title": "Tema visual del deck",
+      "placeholders": [
+        {
+          "key": "temaVisual",
+          "concept": "Clase de tema visual del deck (en <body>)",
+          "type": "enum",
+          "examples": ["theme-navy", "theme-graphite", "theme-bronze"],
+          "guidance": "Default theme-navy. Usar theme-bronze para fintech/legal, theme-graphite para data/ML.",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

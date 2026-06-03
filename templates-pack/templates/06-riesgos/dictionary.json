@@ -1,0 +1,665 @@
+{
+  "template": "06-riesgos",
+  "templatePath": "templates-pack/templates/06-riesgos/index.html",
+  "description": "Mapa de riesgos con matriz probabilidad x impacto, riesgos por categoria, plan de mitigacion y decisiones a escalar.",
+  "contextQuestions": [
+    {
+      "id": "presentacion",
+      "question": "Cual es el titulo, subtitulo y ambito de esta presentacion de riesgos? Quien la presenta y a que comite?",
+      "covers": ["Titulo de la presentacion", "Subtitulo descriptivo de la presentacion", "Nombre de presentacion", "Ambito", "Area / Jefatura", "Periodo evaluado", "Clasificacion del documento"]
+    },
+    {
+      "id": "resumen-ejecutivo",
+      "question": "Cuales son los mensajes clave del mapa de riesgos del periodo: lectura general, categoria de mayor concentracion y riesgo prioritario del siguiente periodo?",
+      "covers": ["Lectura del periodo: tendencia general", "Categoria con mayor concentracion de riesgos", "Riesgo prioritario del siguiente periodo", "Eyebrow Slide 2", "Titulo Slide 2"]
+    },
+    {
+      "id": "matriz-riesgos",
+      "question": "Cuales son los 10 riesgos a mapear (A-J) por probabilidad e impacto, y quien es el responsable de los top 5?",
+      "covers": ["Riesgo A", "Riesgo B", "Riesgo C", "Riesgo D", "Riesgo E", "Riesgo F", "Riesgo G", "Riesgo H", "Riesgo I", "Riesgo J", "Responsable"]
+    },
+    {
+      "id": "riesgos-detalle",
+      "question": "Cuales son los riesgos criticos, operativos, tecnicos y de proceso/gobierno, con sus causas, impactos, mitigaciones y responsables?",
+      "covers": ["Riesgo critico 1", "Causa", "Impacto", "Riesgo operativo 1", "Mitigacion", "Riesgo tecnico 1", "Componente", "Riesgo de proceso 1", "Control faltante", "Sponsor"]
+    },
+    {
+      "id": "plan-mitigacion",
+      "question": "Cual es el plan de mitigacion (top 5 riesgos con accion, responsable y fecha) que se compromete en este periodo?",
+      "covers": ["Riesgo 1", "Accion", "Responsable", "DD/MM/AAAA"]
+    },
+    {
+      "id": "decisiones-cierre",
+      "question": "Que decisiones o escalamientos requieren los riesgos y cual es el mensaje de cierre con el top riesgo y proxima revision?",
+      "covers": ["Asunto decision 1", "Contexto breve", "Impacto", "Opcion recomendada", "Categoria de riesgo", "Riesgo principal", "Impacto esperado", "Riesgo prioritario"]
+    }
+  ],
+  "sections": [
+    {
+      "id": "portada",
+      "title": "SLIDE 1 - Portada",
+      "placeholders": [
+        {
+          "key": "Area / Jefatura",
+          "concept": "Area o jefatura responsable de presentar el mapa de riesgos.",
+          "type": "text",
+          "examples": ["Tecnologia · Retail Digital", "Tecnologia · Pagos y Riesgo", "Tecnologia · PMO Transformacion"],
+          "optional": false
+        },
+        {
+          "key": "Titulo de la presentacion",
+          "concept": "Titulo principal del mapa de riesgos.",
+          "type": "text",
+          "examples": ["Riesgos de Temporada Alta", "Riesgos del Proveedor de Pagos", "Mapa de Riesgos Transformacion Tecnologica"],
+          "optional": false
+        },
+        {
+          "key": "Subtitulo descriptivo de la presentacion",
+          "concept": "Subtitulo que describe el alcance del analisis de riesgos.",
+          "type": "text",
+          "examples": ["Riesgos identificados para Black Friday y CyberDay 2026.", "Analisis de exposicion y plan de mitigacion para proveedor critico.", "Riesgos del programa corporativo de modernizacion 2026-2027."],
+          "optional": false
+        },
+        {
+          "key": "Sistema / iniciativa / area",
+          "concept": "Sistema, iniciativa o area sobre la que se evaluan los riesgos.",
+          "type": "text",
+          "examples": ["E-commerce · Temporada alta 2026", "Adquirencia · Proveedor Unico", "Programa Transformacion Corporativa"],
+          "optional": false
+        },
+        {
+          "key": "Periodo evaluado",
+          "concept": "Periodo de tiempo que cubre la evaluacion de riesgos.",
+          "type": "text",
+          "examples": ["Pre-BF · sep-nov", "Q2 2026"],
+          "optional": false
+        },
+        {
+          "key": "Clasificacion del documento",
+          "concept": "Etiqueta de clasificacion o confidencialidad del documento.",
+          "type": "text",
+          "examples": ["Confidencial · Comite de temporada", "Confidencial · Comite de riesgos", "Confidencial · Comite directivo"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "resumen-ejecutivo",
+      "title": "SLIDE 2 - Resumen ejecutivo",
+      "placeholders": [
+        {
+          "key": "Nombre de presentacion",
+          "concept": "Nombre corto de la presentacion para el header de las slides internas.",
+          "type": "text",
+          "examples": ["Riesgos Temporada Alta", "Riesgos Proveedor Pagos", "Mapa Riesgos · Transformacion"],
+          "optional": false
+        },
+        {
+          "key": "Ambito",
+          "concept": "Ambito corto del analisis de riesgos.",
+          "type": "text",
+          "examples": ["Temporada alta", "Adquirencia", "Programa Transformacion"],
+          "optional": false
+        },
+        {
+          "key": "Eyebrow Slide 2",
+          "concept": "Eyebrow corto sobre el titulo del resumen ejecutivo.",
+          "type": "text",
+          "examples": ["02 · Resumen ejecutivo"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 2",
+          "concept": "Titulo principal del resumen ejecutivo del mapa de riesgos.",
+          "type": "text",
+          "examples": ["Resumen ejecutivo", "Resumen del mapa de riesgos"],
+          "optional": true
+        },
+        {
+          "key": "Lectura del periodo: tendencia general",
+          "concept": "Mensaje 1: lectura ejecutiva de la tendencia general de riesgos en el periodo.",
+          "type": "text",
+          "examples": ["Riesgos altos · cierre antes 20/11", "Exposicion critica — un solo proveedor", "Riesgos en aumento — talento y datos"],
+          "optional": false
+        },
+        {
+          "key": "Categoria con mayor concentracion de riesgos",
+          "concept": "Mensaje 2: categoria o area donde se concentran mas riesgos abiertos.",
+          "type": "text",
+          "examples": ["Plataforma y pagos", "Continuidad y SLA", "Personas: 40% de riesgos abiertos"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo prioritario del siguiente periodo",
+          "concept": "Foco: riesgo o accion prioritaria para el siguiente periodo.",
+          "type": "text",
+          "examples": ["Cerrar pruebas de carga 5×", "Avanzar contrato secundario", "Cierre del plan de retencion"],
+          "optional": false
+        },
+        {
+          "key": "Periodo",
+          "concept": "Periodo corto que aparece en el footer.",
+          "type": "text",
+          "examples": ["Pre-BF 2026", "Q2 2026"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "matriz-riesgos",
+      "title": "SLIDE 3 - Matriz de riesgos",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 3",
+          "concept": "Eyebrow corto sobre el titulo de la matriz de riesgos.",
+          "type": "text",
+          "examples": ["03 · Matriz de riesgos"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 3",
+          "concept": "Titulo de la matriz de probabilidad x impacto.",
+          "type": "text",
+          "examples": ["Matriz de riesgos", "Matriz · probabilidad × impacto"],
+          "optional": true
+        },
+        {
+          "key": "Riesgo A",
+          "concept": "Riesgo A en celda Medio · Alta Probabilidad.",
+          "type": "text",
+          "examples": ["A · Caida plataforma", "A · Subida tarifas", "A · Talento clave"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo B",
+          "concept": "Riesgo B en celda Alto · Alta Probabilidad.",
+          "type": "text",
+          "examples": ["B · Saturacion pagos", "B · Indisponibilidad", "B · Calidad de datos"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo C",
+          "concept": "Riesgo C en celda Alto · Alta Probabilidad.",
+          "type": "text",
+          "examples": ["C · Stock no sync", "C · Concentracion", "C · Cumplimiento PDP"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo D",
+          "concept": "Riesgo D en celda Critico · Alta Probabilidad (top de la matriz).",
+          "type": "text",
+          "examples": ["D · DDoS / abuso", "D · Quiebra proveedor", "D · Patrocinio ejecutivo"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo E",
+          "concept": "Riesgo E en celda Bajo · Media Probabilidad.",
+          "type": "text",
+          "examples": ["E · Despacho lento", "E · Cambio contractual", "E · Adopcion usuarios"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo F",
+          "concept": "Riesgo F en celda Medio · Media Probabilidad.",
+          "type": "text",
+          "examples": ["F · CS sobrecargado", "F · Cumplimiento PCI", "F · Proveedor cloud"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo G",
+          "concept": "Riesgo G en celda Medio · Media Probabilidad.",
+          "type": "text",
+          "examples": ["G · Fraude online", "G · Latencia API", "G · Integracion legacy"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo H",
+          "concept": "Riesgo H en celda Alto · Media Probabilidad.",
+          "type": "text",
+          "examples": ["H · Caida CDN", "H · Soporte 24/7", "H · Capacidad presupuestal"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo I",
+          "concept": "Riesgo I en celda Bajo · Baja Probabilidad.",
+          "type": "text",
+          "examples": ["I · Catalogo errores", "I · Auditoria externa", "I · Cambios regulatorios"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo J",
+          "concept": "Riesgo J en celda Medio · Baja Probabilidad.",
+          "type": "text",
+          "examples": ["J · Comunicacion crisis", "J · Reputacion proveedor", "J · Continuidad operativa"],
+          "optional": false
+        },
+        {
+          "key": "Responsable",
+          "concept": "Responsable o equipo a cargo del riesgo en el ranking top 5.",
+          "type": "text",
+          "examples": ["SRE + Producto", "CFO + CTO", "Comite de Personas"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "riesgos-criticos",
+      "title": "SLIDE 4 - Riesgos criticos",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 4",
+          "concept": "Eyebrow corto sobre el titulo de riesgos criticos.",
+          "type": "text",
+          "examples": ["04 · Riesgos criticos"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 4",
+          "concept": "Titulo de la slide de riesgos criticos.",
+          "type": "text",
+          "examples": ["Riesgos criticos"],
+          "optional": true
+        },
+        {
+          "key": "Riesgo critico 1",
+          "concept": "Primer riesgo critico identificado, descrito en forma narrativa.",
+          "type": "text",
+          "examples": ["Saturacion plataforma en hora pico", "Indisponibilidad sin proveedor alternativo", "Perdida de talento clave en arquitectura"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo critico 2",
+          "concept": "Segundo riesgo critico identificado.",
+          "type": "text",
+          "examples": ["Stock no sincronizado entre canales", "Concentracion del 100% del volumen", "Calidad de datos para migracion"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo critico 3",
+          "concept": "Tercer riesgo critico identificado.",
+          "type": "text",
+          "examples": ["Caida del CDN o pasarela de pagos", "Quiebra del proveedor (riesgo bajo, impacto critico)", "Sin patrocinio ejecutivo sostenido"],
+          "optional": false
+        },
+        {
+          "key": "Causa",
+          "concept": "Causa raiz que origina el riesgo critico.",
+          "type": "text",
+          "examples": ["Trafico 6× pico habitual", "Sin contrato secundario", "Mercado laboral competitivo"],
+          "optional": false
+        },
+        {
+          "key": "Impacto",
+          "concept": "Impacto al negocio si se materializa el riesgo.",
+          "type": "text",
+          "examples": ["Perdida estimada S/ 500k/h", "Perdida total de adquirencia", "Retrasos > 2 sprints"],
+          "optional": false
+        },
+        {
+          "key": "Accion",
+          "concept": "Accion de mitigacion comprometida para el riesgo critico.",
+          "type": "text",
+          "examples": ["Pruebas de carga 5× + autoscale", "Onboarding de proveedor secundario", "Plan de retencion + suplencias"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "riesgos-operativos",
+      "title": "SLIDE 5 - Riesgos operativos",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 5",
+          "concept": "Eyebrow corto sobre el titulo de riesgos operativos.",
+          "type": "text",
+          "examples": ["05 · Riesgos operativos"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 5",
+          "concept": "Titulo de la slide de riesgos operativos.",
+          "type": "text",
+          "examples": ["Riesgos operativos"],
+          "optional": true
+        },
+        {
+          "key": "Riesgo operativo 1",
+          "concept": "Riesgo operativo 1 (procesos diarios, operacion).",
+          "type": "text",
+          "examples": ["Customer service desbordado", "Soporte 24/7 con SLA fuera de objetivo", "Sobrecarga del equipo PMO"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo operativo 2",
+          "concept": "Riesgo operativo 2.",
+          "type": "text",
+          "examples": ["Despachos lentos por courier", "Onboarding lento de nuevos comercios", "Falta de runbooks en sistemas nuevos"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo operativo 3",
+          "concept": "Riesgo operativo 3.",
+          "type": "text",
+          "examples": ["Catalogo con precios incorrectos", "Reportes manuales con errores", "Coordinacion cross-equipo lenta"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo operativo 4",
+          "concept": "Riesgo operativo 4.",
+          "type": "text",
+          "examples": ["Sin comunicacion clara en crisis", "Cambios contractuales no avisados", "Cambios sin gestion formal"],
+          "optional": false
+        },
+        {
+          "key": "Mitigacion",
+          "concept": "Mitigacion o control aplicado al riesgo operativo.",
+          "type": "text",
+          "examples": ["Refuerzo CS · bot IA", "Plan de continuidad", "Limpieza de datos previa"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "riesgos-tecnicos",
+      "title": "SLIDE 6 - Riesgos tecnicos",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 6",
+          "concept": "Eyebrow corto sobre el titulo de riesgos tecnicos.",
+          "type": "text",
+          "examples": ["06 · Riesgos tecnicos"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 6",
+          "concept": "Titulo de la slide de riesgos tecnicos.",
+          "type": "text",
+          "examples": ["Riesgos tecnicos"],
+          "optional": true
+        },
+        {
+          "key": "Riesgo tecnico 1",
+          "concept": "Riesgo tecnico 1 (sistema, infraestructura, codigo).",
+          "type": "text",
+          "examples": ["Capacidad servidores en pico (5-6×)", "API sin versionado documentado", "Integracion con legacy CRM"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo tecnico 2",
+          "concept": "Riesgo tecnico 2.",
+          "type": "text",
+          "examples": ["Saturacion de pasarela de pagos", "Latencia > 800ms en hora pico", "Performance de migracion masiva"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo tecnico 3",
+          "concept": "Riesgo tecnico 3.",
+          "type": "text",
+          "examples": ["DDoS dirigido en horario pico", "Webhooks duplicados sin idempotencia", "Compatibilidad de APIs"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo tecnico 4",
+          "concept": "Riesgo tecnico 4.",
+          "type": "text",
+          "examples": ["Cache invalidation masiva", "Falla de cifrado en transit", "Falla en proveedor cloud"],
+          "optional": false
+        },
+        {
+          "key": "Componente",
+          "concept": "Componente o sistema tecnico afectado por el riesgo.",
+          "type": "text",
+          "examples": ["ecommerce-front · gateway-pagos", "gateway-pagos · adquirencia-svc", "CRM legacy · core"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "riesgos-proceso",
+      "title": "SLIDE 7 - Riesgos de proceso y gobierno",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 7",
+          "concept": "Eyebrow corto sobre el titulo de riesgos de proceso / gobierno.",
+          "type": "text",
+          "examples": ["07 · Riesgos de proceso / gobierno"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 7",
+          "concept": "Titulo de la slide de riesgos de proceso / gobierno.",
+          "type": "text",
+          "examples": ["Riesgos de proceso / gobierno", "Riesgos de proceso y gobierno"],
+          "optional": true
+        },
+        {
+          "key": "Riesgo de proceso 1",
+          "concept": "Riesgo de proceso o gobierno 1.",
+          "type": "text",
+          "examples": ["Sin runbook de crisis actualizado", "Sin SLA penalizado en contrato", "Sin matriz RACI por iniciativa"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo de proceso 2",
+          "concept": "Riesgo de proceso o gobierno 2.",
+          "type": "text",
+          "examples": ["War room no convocado a tiempo", "Auditoria externa sin cadencia fija", "Comite de cambios sin cadencia fija"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo de proceso 3",
+          "concept": "Riesgo de proceso o gobierno 3.",
+          "type": "text",
+          "examples": ["Comunicacion publica sin matriz", "Sin comite de riesgo de proveedor", "Reporteria inconsistente entre squads"],
+          "optional": false
+        },
+        {
+          "key": "Control faltante",
+          "concept": "Control de gobierno o proceso que no esta implementado y origina el riesgo.",
+          "type": "text",
+          "examples": ["Matriz de comunicacion de crisis", "Comite mensual de riesgo proveedor", "Politica de gestion de cambios"],
+          "optional": false
+        },
+        {
+          "key": "Sponsor",
+          "concept": "Sponsor o responsable ejecutivo del riesgo de proceso/gobierno.",
+          "type": "text",
+          "examples": ["Comercial + Comunicaciones", "CRO", "PMO Transformacion"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "plan-mitigacion",
+      "title": "SLIDE 8 - Plan de mitigacion",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 8",
+          "concept": "Eyebrow corto sobre el titulo del plan de mitigacion.",
+          "type": "text",
+          "examples": ["08 · Plan de mitigacion"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 8",
+          "concept": "Titulo de la slide del plan de mitigacion.",
+          "type": "text",
+          "examples": ["Plan de mitigacion"],
+          "optional": true
+        },
+        {
+          "key": "Riesgo 1",
+          "concept": "Riesgo numero 1 del plan de mitigacion priorizado.",
+          "type": "text",
+          "examples": ["Capacidad plataforma", "Indisponibilidad sin alternativo", "Talento clave"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo 2",
+          "concept": "Riesgo numero 2 del plan de mitigacion.",
+          "type": "text",
+          "examples": ["Stock no sincronizado", "Concentracion 100%", "Calidad de datos"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo 3",
+          "concept": "Riesgo numero 3 del plan de mitigacion.",
+          "type": "text",
+          "examples": ["Caida CDN / pasarela", "SLA fuera de objetivo", "Patrocinio ejecutivo"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo 4",
+          "concept": "Riesgo numero 4 del plan de mitigacion.",
+          "type": "text",
+          "examples": ["CS sobrecargado", "Quiebra proveedor", "Cumplimiento PDP"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo 5",
+          "concept": "Riesgo numero 5 del plan de mitigacion.",
+          "type": "text",
+          "examples": ["Despachos lentos", "Latencia API", "Integracion legacy"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "decisiones-escalamientos",
+      "title": "SLIDE 9 - Decisiones y escalamientos",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 9",
+          "concept": "Eyebrow corto sobre el titulo de decisiones / escalamientos.",
+          "type": "text",
+          "examples": ["09 · Decisiones o escalamientos"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 9",
+          "concept": "Titulo de la slide de decisiones y escalamientos.",
+          "type": "text",
+          "examples": ["Decisiones o escalamientos", "Decisiones y escalamientos"],
+          "optional": true
+        },
+        {
+          "key": "Asunto decision 1",
+          "concept": "Asunto de la primera decision o escalamiento que requiere el comite.",
+          "type": "text",
+          "examples": ["Aprobar capacidad reservada multi-cloud", "Iniciar onboarding de proveedor secundario", "Refuerzo del equipo de arquitectura"],
+          "optional": false
+        },
+        {
+          "key": "Asunto decision 2",
+          "concept": "Asunto de la segunda decision o escalamiento.",
+          "type": "text",
+          "examples": ["Activar war room desde el 25/11", "Renegociar SLA penalizado", "Definicion de matriz RACI por iniciativa"],
+          "optional": false
+        },
+        {
+          "key": "Contexto breve",
+          "concept": "Contexto breve que enmarca la decision a tomar.",
+          "type": "text",
+          "examples": ["Contexto pendiente de detallar por el responsable."],
+          "optional": false
+        },
+        {
+          "key": "Opcion",
+          "concept": "Etiqueta corta de cada opcion (A, B, C) para la decision.",
+          "type": "text",
+          "examples": ["A definir", "Mitigar", "Transferir", "Aceptar"],
+          "optional": false
+        },
+        {
+          "key": "Opcion recomendada",
+          "concept": "Opcion recomendada por el responsable junto con su justificacion breve.",
+          "type": "text",
+          "examples": ["Opcion A — Mitigar con capacidad reservada", "Opcion A — Aprobar onboarding", "Opcion A — Contratar 3 arquitectos senior"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "cierre",
+      "title": "SLIDE 10 - Cierre",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 10",
+          "concept": "Eyebrow corto sobre el titulo del cierre.",
+          "type": "text",
+          "examples": ["10 · Cierre"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 10",
+          "concept": "Titulo de la slide de cierre.",
+          "type": "text",
+          "examples": ["Cierre", "Mensaje del periodo"],
+          "optional": true
+        },
+        {
+          "key": "Categoria de riesgo",
+          "concept": "Categoria donde se concentran los principales riesgos (en el mensaje ejecutivo).",
+          "type": "text",
+          "examples": ["Plataforma y operacion", "Concentracion y SLA", "Personas y datos"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo principal",
+          "concept": "Riesgo principal sobre el que se recomienda priorizar acciones.",
+          "type": "text",
+          "examples": ["Saturacion en hora pico", "Indisponibilidad sin alternativa", "Perdida de talento clave"],
+          "optional": false
+        },
+        {
+          "key": "Impacto esperado",
+          "concept": "Impacto potencial esperado si no se atiende el riesgo principal.",
+          "type": "text",
+          "examples": ["la facturacion del fin de semana", "continuidad de pagos a nivel nacional", "cumplimiento de hitos del Programa"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo prioritario",
+          "concept": "Top riesgo destacado en callouts finales.",
+          "type": "text",
+          "examples": ["Capacidad plataforma", "Concentracion", "Talento critico"],
+          "optional": false
+        },
+        {
+          "key": "Categoria con mayor exposicion",
+          "concept": "Categoria con mayor exposicion destacada en callouts finales (incluye numero si aplica).",
+          "type": "text",
+          "examples": ["Plataforma (8 riesgos)", "Continuidad (100% un proveedor)", "Personas (40% de riesgos)"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "express",
+      "title": "SLIDES 11-13 - Version express",
+      "placeholders": [
+        {
+          "key": "Titulo Slide 12",
+          "concept": "Titulo de la slide express de matriz / mapa de riesgos.",
+          "type": "text",
+          "examples": ["Mapa de riesgos", "Matriz y top riesgos"],
+          "optional": true
+        },
+        {
+          "key": "Titulo Slide 13",
+          "concept": "Titulo de la slide express de decisiones requeridas.",
+          "type": "text",
+          "examples": ["Decisiones requeridas", "Decisiones y proximos pasos"],
+          "optional": true
+        },
+        {
+          "key": "Decision principal",
+          "concept": "Decision principal a escalar en la version express.",
+          "type": "text",
+          "examples": ["Capacidad reservada multi-cloud", "Onboarding de proveedor secundario", "Refuerzo del equipo de arquitectura"],
+          "optional": false
+        }
+      ]
+    }
+  ]
+}

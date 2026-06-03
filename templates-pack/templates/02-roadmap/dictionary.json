@@ -1,0 +1,684 @@
+{
+  "template": "02-roadmap",
+  "templatePath": "templates-pack/templates/02-roadmap/index.html",
+  "description": "Roadmap ejecutivo y estado de portafolio de iniciativas (versión completa 9 slides + express 3 slides).",
+  "contextQuestions": [
+    {
+      "id": "programa",
+      "question": "¿Cuál es el nombre del programa o portafolio, su subtítulo y el periodo evaluado (ej. H2 2026, Q2 2026)?",
+      "covers": ["Título de la presentación", "Subtítulo descriptivo de la presentación", "Periodo evaluado", "Nombre de presentación"]
+    },
+    {
+      "id": "responsable",
+      "question": "¿Qué área o jefatura es responsable del roadmap y cuál es la clasificación del documento?",
+      "covers": ["Área / Jefatura", "Clasificación del documento", "Cantidad"]
+    },
+    {
+      "id": "iniciativas",
+      "question": "Lista hasta 5 iniciativas activas con su nombre, objetivo en una línea, % de avance, estado (Verde/Ámbar/Rojo/Planificada) y un comentario.",
+      "covers": ["Iniciativa 1", "Iniciativa 2", "Iniciativa 3", "Iniciativa 4", "Iniciativa 5", "Objetivo en una línea", "Objetivo", "Comentario"]
+    },
+    {
+      "id": "riesgos-dependencias",
+      "question": "¿Cuáles son los principales riesgos del portafolio (riesgo, causa, impacto, mitigación, severidad) y las dependencias cross-team relevantes?",
+      "covers": ["Riesgo identificado", "Causa", "Impacto", "Acción de mitigación", "Dependencia", "Iniciativa principal", "Dependencia 1", "Dependencia 2", "Dependencia 3", "Área A", "Área B", "Área C"]
+    },
+    {
+      "id": "cambios-prioridad",
+      "question": "¿Qué cambios de prioridad se han aprobado en el periodo (cambio, motivo, impacto, acción, sponsor y fecha)?",
+      "covers": ["Cambio 1", "Cambio 2", "Cambio 3", "Motivo", "Acción definida", "Sponsor"]
+    },
+    {
+      "id": "entregables-cierre",
+      "question": "¿Cuáles son los próximos entregables (nombre, fecha, responsable, criterio de éxito, nivel de riesgo) y el mensaje ejecutivo de cierre?",
+      "covers": ["Entregable 1", "Entregable 2", "Entregable 3", "Entregable 4", "Responsable", "Criterio", "Foco principal", "Iniciativas a tiempo", "Dependencias resueltas", "Lectura ejecutiva del portafolio", "Lectura ejecutiva de avance", "Foco principal del siguiente periodo"]
+    }
+  ],
+  "sections": [
+    {
+      "id": "cover",
+      "title": "Portada",
+      "placeholders": [
+        {
+          "key": "Área / Jefatura",
+          "concept": "Área o jefatura responsable del programa (aparece en header, footer y portada).",
+          "type": "text",
+          "examples": ["Tecnología · Infraestructura y Plataformas", "Tecnología · Sistemas Corporativos", "Tecnología · Pagos y Medios"],
+          "optional": false
+        },
+        {
+          "key": "Título de la presentación",
+          "concept": "Título principal del programa/roadmap (se permite <br/> para salto de línea).",
+          "type": "text",
+          "examples": ["Programa<br/>Cloud Migration", "Modernización<br/>del ERP", "Roadmap<br/>Plataforma de Pagos"],
+          "guidance": "Mantener corto, 2-4 palabras; puede incluir un <br/>.",
+          "optional": false
+        },
+        {
+          "key": "Subtítulo descriptivo de la presentación",
+          "concept": "Subtítulo que describe el alcance del programa en una línea.",
+          "type": "text",
+          "examples": ["Migración de cargas críticas a nube pública — H2 2026.", "Migración a S/4 HANA y rediseño de procesos operativos.", "Programa multi-iniciativa de modernización del stack transaccional."],
+          "optional": false
+        },
+        {
+          "key": "Periodo evaluado",
+          "concept": "Ventana temporal cubierta por el roadmap.",
+          "type": "text",
+          "examples": ["H2 2026 · jul–dic", "2026 — Fase 1", "Q2 2026"],
+          "optional": false
+        },
+        {
+          "key": "Cantidad",
+          "concept": "Número total de iniciativas activas (también usado en el mensaje de cierre).",
+          "type": "number",
+          "examples": ["24", "8", "12"],
+          "optional": false
+        },
+        {
+          "key": "Clasificación del documento",
+          "concept": "Clasificación o confidencialidad del documento que aparece en el pie de la portada.",
+          "type": "text",
+          "examples": ["Confidencial · Programa Cloud", "Confidencial · Comité de finanzas", "Confidencial · Programa Pagos"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "resumen-portafolio",
+      "title": "Resumen del portafolio",
+      "placeholders": [
+        {
+          "key": "Nombre de presentación",
+          "concept": "Nombre corto del programa usado en header de slides internas.",
+          "type": "text",
+          "examples": ["Cloud Migration", "ERP Mod S/4", "Roadmap Pagos"],
+          "optional": false
+        },
+        {
+          "key": "Eyebrow Slide 2",
+          "concept": "Eyebrow (línea pequeña sobre el título) del slide 2.",
+          "type": "text",
+          "examples": ["02 · Resumen del portafolio"],
+          "guidance": "Default: '02 · Resumen del portafolio'.",
+          "optional": true
+        },
+        {
+          "key": "Título Slide 2",
+          "concept": "Título principal del slide de resumen del portafolio.",
+          "type": "text",
+          "examples": ["Resumen del portafolio"],
+          "optional": true
+        },
+        {
+          "key": "Lectura ejecutiva del portafolio",
+          "concept": "Mensaje 1: lectura ejecutiva general del estado del portafolio.",
+          "type": "text",
+          "examples": ["Programa al 40% del plan; FinOps incorporado por hallazgo", "Conversión técnica al 70%, fase funcional en QA", "Programa estable; KYC postergado por regulación"],
+          "optional": false
+        },
+        {
+          "key": "Lectura ejecutiva de avance",
+          "concept": "Mensaje 2: lectura sobre el avance cuantitativo del portafolio.",
+          "type": "text",
+          "examples": ["15 sistemas migrados de 60. Refactor en 8 sistemas.", "Hitos críticos en julio: pre-prod y validación funcional", "8 iniciativas a tiempo, 3 en riesgo, 1 bloqueada"],
+          "optional": false
+        },
+        {
+          "key": "Foco principal del siguiente periodo",
+          "concept": "Mensaje 3 (acento): foco/prioridad para el próximo periodo.",
+          "type": "text",
+          "examples": ["Segunda ola de migración + FinOps en producción", "Pase a producción de conversión técnica", "Pase a producción motor v1.0"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "roadmap-visual",
+      "title": "Roadmap visual",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 3",
+          "concept": "Eyebrow del slide de roadmap visual.",
+          "type": "text",
+          "examples": ["03 · Roadmap visual"],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 3",
+          "concept": "Título del slide de roadmap visual (Gantt simplificado de 6 meses).",
+          "type": "text",
+          "examples": ["Roadmap trimestral"],
+          "optional": true
+        },
+        {
+          "key": "Iniciativa 1",
+          "concept": "Nombre de la primera iniciativa del portafolio (también aparece en otros slides).",
+          "type": "text",
+          "examples": ["Lift & Shift sistemas legacy", "Conversión a S/4 HANA", "Nuevo motor de procesamiento"],
+          "optional": false
+        },
+        {
+          "key": "Iniciativa 2",
+          "concept": "Nombre de la segunda iniciativa del portafolio.",
+          "type": "text",
+          "examples": ["Refactor a contenedores", "Rediseño módulo Compras", "Antifraude tiempo real"],
+          "optional": false
+        },
+        {
+          "key": "Iniciativa 3",
+          "concept": "Nombre de la tercera iniciativa del portafolio.",
+          "type": "text",
+          "examples": ["Data Lakehouse en cloud", "Integración con CRM cloud", "Onboarding KYC simplificado"],
+          "optional": false
+        },
+        {
+          "key": "Iniciativa 4",
+          "concept": "Nombre de la cuarta iniciativa del portafolio (suele ser la de mayor riesgo).",
+          "type": "text",
+          "examples": ["Observabilidad unificada", "Reportería gerencial nueva", "Reconciliación automatizada"],
+          "optional": false
+        },
+        {
+          "key": "Iniciativa 5",
+          "concept": "Nombre de la quinta iniciativa (típicamente planificada o en inicio).",
+          "type": "text",
+          "examples": ["FinOps y optimización", "Despliegue regional", "Pagos QR interbancarios"],
+          "optional": false
+        },
+        {
+          "key": "Objetivo en una línea",
+          "concept": "Frase corta que describe el objetivo de cada iniciativa (texto pequeño bajo el nombre).",
+          "type": "text",
+          "examples": ["Migrar 40% de cargas a CSP principal", "Conversión brownfield sin downtime mayor", "Reemplazar legacy y habilitar capacidad 5×"],
+          "guidance": "Una sola línea, máximo ~55 caracteres.",
+          "optional": false
+        },
+        {
+          "key": "Diseño",
+          "concept": "Etiqueta de la fase inicial (mes 1-2) de la iniciativa 1 en el gantt.",
+          "type": "text",
+          "examples": ["Diseño"],
+          "optional": true
+        },
+        {
+          "key": "Construcción",
+          "concept": "Etiqueta de la fase intermedia del gantt para iniciativa 1.",
+          "type": "text",
+          "examples": ["Migración", "Conversión", "Construcción"],
+          "optional": true
+        },
+        {
+          "key": "QA",
+          "concept": "Etiqueta de la fase final (validación/QA) en el gantt de iniciativa 1.",
+          "type": "text",
+          "examples": ["Validación", "UAT", "QA"],
+          "optional": true
+        },
+        {
+          "key": "Análisis",
+          "concept": "Etiqueta de la fase inicial (en riesgo) de la iniciativa 2 en el gantt.",
+          "type": "text",
+          "examples": ["Assessment", "Análisis"],
+          "optional": true
+        },
+        {
+          "key": "Desarrollo",
+          "concept": "Etiqueta de la fase central del gantt para iniciativa 2.",
+          "type": "text",
+          "examples": ["Refactor", "Desarrollo"],
+          "optional": true
+        },
+        {
+          "key": "Despliegue",
+          "concept": "Etiqueta de la fase final (ghost) del gantt para iniciativa 2.",
+          "type": "text",
+          "examples": ["Cutover", "Despliegue"],
+          "optional": true
+        },
+        {
+          "key": "Planificación",
+          "concept": "Etiqueta de la fase inicial del gantt para iniciativa 3.",
+          "type": "text",
+          "examples": ["Wave plan", "Análisis", "Planificación"],
+          "optional": true
+        },
+        {
+          "key": "Ejecución",
+          "concept": "Etiqueta de la fase central del gantt para iniciativa 3.",
+          "type": "text",
+          "examples": ["Migración", "Construcción", "Ejecución"],
+          "optional": true
+        },
+        {
+          "key": "Cierre",
+          "concept": "Etiqueta de la fase final (verde) del gantt para iniciativa 3.",
+          "type": "text",
+          "examples": ["Cutover", "Cierre"],
+          "optional": true
+        },
+        {
+          "key": "Recuperación",
+          "concept": "Etiqueta de la fase inicial (roja) del gantt para iniciativa 4.",
+          "type": "text",
+          "examples": ["Rollback", "Re-test", "Recuperación"],
+          "optional": true
+        },
+        {
+          "key": "Mitigación",
+          "concept": "Etiqueta de la fase media (ámbar) del gantt para iniciativa 4.",
+          "type": "text",
+          "examples": ["Mitigación", "Tuning"],
+          "optional": true
+        },
+        {
+          "key": "Piloto",
+          "concept": "Etiqueta de la fase inicial del gantt para iniciativa 5 (planificada).",
+          "type": "text",
+          "examples": ["Piloto FinOps", "Piloto"],
+          "optional": true
+        },
+        {
+          "key": "Rollout",
+          "concept": "Etiqueta de la fase final (ghost) del gantt para iniciativa 5.",
+          "type": "text",
+          "examples": ["Rollout", "Rollout regional"],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "estado-iniciativa",
+      "title": "Estado por iniciativa",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 4",
+          "concept": "Eyebrow del slide de estado por iniciativa.",
+          "type": "text",
+          "examples": ["04 · Estado por iniciativa"],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 4",
+          "concept": "Título del slide de estado por iniciativa.",
+          "type": "text",
+          "examples": ["Estado por iniciativa"],
+          "optional": true
+        },
+        {
+          "key": "Objetivo",
+          "concept": "Objetivo de cada iniciativa en tabla de estado (más detallado que el del gantt).",
+          "type": "text",
+          "examples": ["Migrar 60 sistemas a CSP principal", "Conversión brownfield sin downtime", "Reemplazar legacy y habilitar capacidad 5×"],
+          "optional": false
+        },
+        {
+          "key": "Comentario",
+          "concept": "Comentario corto sobre el estado actual de cada iniciativa.",
+          "type": "text",
+          "examples": ["1ra ola completa", "Pre-prod en QA", "Avance al plan"],
+          "guidance": "Frase muy corta (2-5 palabras).",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "iniciativas-riesgo",
+      "title": "Iniciativas en riesgo",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 5",
+          "concept": "Eyebrow del slide de iniciativas en riesgo.",
+          "type": "text",
+          "examples": ["05 · Iniciativas en riesgo"],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 5",
+          "concept": "Título del slide de iniciativas en riesgo.",
+          "type": "text",
+          "examples": ["Iniciativas en riesgo"],
+          "optional": true
+        },
+        {
+          "key": "Iniciativa",
+          "concept": "Nombre de la iniciativa con riesgo identificado (se repite por fila).",
+          "type": "text",
+          "examples": ["Lift & Shift sistemas legacy", "Conversión a S/4 HANA", "Nuevo motor de procesamiento"],
+          "optional": false
+        },
+        {
+          "key": "Riesgo identificado",
+          "concept": "Descripción corta del riesgo concreto detectado.",
+          "type": "text",
+          "examples": ["Exposición a costos no controlados", "Carga de datos histórica > 2 TB", "Capacidad del motor en hora pico"],
+          "optional": false
+        },
+        {
+          "key": "Causa",
+          "concept": "Causa raíz del riesgo.",
+          "type": "text",
+          "examples": ["Falta de gobernanza FinOps", "Volumen acumulado de 10 años", "Arquitectura monolítica heredada"],
+          "optional": false
+        },
+        {
+          "key": "Impacto",
+          "concept": "Impacto esperado del riesgo (puede ser cuantitativo o cualitativo).",
+          "type": "text",
+          "examples": ["Ahorro estimado de 15%", "Ajuste de timeline 2 meses", "Aceleración de 3 sprints"],
+          "optional": false
+        },
+        {
+          "key": "Acción de mitigación",
+          "concept": "Acción concreta tomada para mitigar el riesgo.",
+          "type": "text",
+          "examples": ["Implementar guardrails y alertas de costo", "Archivado previo y carga delta", "Despliegue del nuevo motor por canal"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "dependencias",
+      "title": "Dependencias",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 6",
+          "concept": "Eyebrow del slide de dependencias.",
+          "type": "text",
+          "examples": ["06 · Dependencias"],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 6",
+          "concept": "Título del slide de dependencias.",
+          "type": "text",
+          "examples": ["Dependencias del portafolio"],
+          "optional": true
+        },
+        {
+          "key": "Dependencia",
+          "concept": "Dependencia externa o interna que necesita cada iniciativa (columna 'Depende de').",
+          "type": "text",
+          "examples": ["Aprobación de DPO", "Implementador SAP", "Aprobación de Riesgos"],
+          "optional": false
+        },
+        {
+          "key": "Iniciativa principal",
+          "concept": "Iniciativa origen mostrada como nodo principal en el mapa de dependencias.",
+          "type": "text",
+          "examples": ["Lift & Shift sistemas legacy", "Conversión a S/4 HANA", "Nuevo motor de procesamiento"],
+          "optional": false
+        },
+        {
+          "key": "Área A",
+          "concept": "Etiqueta del primer nodo dependiente (área/equipo).",
+          "type": "text",
+          "examples": ["Seguridad", "Implementador SAP", "Riesgos & Fraude"],
+          "optional": false
+        },
+        {
+          "key": "Dependencia 1",
+          "concept": "Nombre de la primera dependencia cross-team en el mapa.",
+          "type": "text",
+          "examples": ["Seguridad y Compliance", "Implementador (proveedor)", "Riesgo & Fraude"],
+          "optional": false
+        },
+        {
+          "key": "Área B",
+          "concept": "Etiqueta del segundo nodo dependiente (acento).",
+          "type": "text",
+          "examples": ["Compras"],
+          "optional": false
+        },
+        {
+          "key": "Dependencia 2",
+          "concept": "Nombre de la segunda dependencia cross-team en el mapa.",
+          "type": "text",
+          "examples": ["Compras (contratos CSP)", "Sponsor Compras", "Compras y Legal"],
+          "optional": false
+        },
+        {
+          "key": "Área C",
+          "concept": "Etiqueta del tercer nodo dependiente (ghost).",
+          "type": "text",
+          "examples": ["Plataforma", "Finanzas", "Legal"],
+          "optional": false
+        },
+        {
+          "key": "Dependencia 3",
+          "concept": "Nombre de la tercera dependencia cross-team en el mapa.",
+          "type": "text",
+          "examples": ["Aprobación DPO", "Sponsor Finanzas", "Aprobación Legal"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "cambios-prioridad",
+      "title": "Cambios de prioridad",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 7",
+          "concept": "Eyebrow del slide de cambios de prioridad.",
+          "type": "text",
+          "examples": ["07 · Cambios de prioridad"],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 7",
+          "concept": "Título del slide de cambios de prioridad.",
+          "type": "text",
+          "examples": ["Cambios al roadmap"],
+          "optional": true
+        },
+        {
+          "key": "Cambio 1",
+          "concept": "Primer cambio de prioridad / scope aprobado en el periodo.",
+          "type": "text",
+          "examples": ["Inclusión de FinOps en Fase 1", "Inclusión de módulo de inventario", "Adelanto pase QR interbancario"],
+          "optional": false
+        },
+        {
+          "key": "Cambio 2",
+          "concept": "Segundo cambio de prioridad aprobado.",
+          "type": "text",
+          "examples": ["Adelanto observabilidad", "Postergación de despliegue Chile", "Postergación de Onboarding KYC"],
+          "optional": false
+        },
+        {
+          "key": "Cambio 3",
+          "concept": "Tercer cambio de prioridad aprobado.",
+          "type": "text",
+          "examples": ["Postergación de Data Lakehouse", "Adelanto integración CRM", "Inclusión de antifraude en piloto"],
+          "optional": false
+        },
+        {
+          "key": "Motivo",
+          "concept": "Motivo / driver del cambio de prioridad.",
+          "type": "text",
+          "examples": ["Hallazgo en revisión de costos", "Solicitud de Sponsor", "Cambio regulatorio BCRP"],
+          "optional": false
+        },
+        {
+          "key": "Acción definida",
+          "concept": "Acción concreta acordada para implementar el cambio.",
+          "type": "text",
+          "examples": ["Reasignar 2 personas a FinOps", "Adelantar fase 2", "Reasignar squad a QR"],
+          "optional": false
+        },
+        {
+          "key": "Sponsor",
+          "concept": "Persona o rol que aprobó el cambio.",
+          "type": "text",
+          "examples": ["CFO", "CRO"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "proximos-entregables",
+      "title": "Próximos entregables",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 8",
+          "concept": "Eyebrow del slide de próximos entregables.",
+          "type": "text",
+          "examples": ["08 · Próximos entregables"],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 8",
+          "concept": "Título del slide de próximos entregables.",
+          "type": "text",
+          "examples": ["Próximos entregables"],
+          "optional": true
+        },
+        {
+          "key": "Entregable 1",
+          "concept": "Primer entregable próximo del programa (también reaparece en express).",
+          "type": "text",
+          "examples": ["Primer ola: 15 sistemas migrados", "Conversión a HANA en pre-prod", "Motor v1.0 en QA"],
+          "optional": false
+        },
+        {
+          "key": "Entregable 2",
+          "concept": "Segundo entregable próximo del programa.",
+          "type": "text",
+          "examples": ["Pipeline CI/CD unificado", "Rediseño Compras documentado", "Antifraude reglas v2"],
+          "optional": false
+        },
+        {
+          "key": "Entregable 3",
+          "concept": "Tercer entregable próximo del programa.",
+          "type": "text",
+          "examples": ["Dashboard FinOps live", "API CRM ↔ ERP funcional", "QR interbancario piloto"],
+          "optional": false
+        },
+        {
+          "key": "Entregable 4",
+          "concept": "Cuarto entregable próximo (típicamente con riesgo alto).",
+          "type": "text",
+          "examples": ["Plan de DR cross-region", "Dashboard gerencial", "Reconciliación batch a streaming"],
+          "optional": false
+        },
+        {
+          "key": "Responsable",
+          "concept": "Nombre del responsable de cada entregable.",
+          "type": "text",
+          "examples": ["Marta Quispe", "Sandra León", "Andrea Vega"],
+          "guidance": "Nombre y apellido de la persona.",
+          "optional": false
+        },
+        {
+          "key": "Criterio",
+          "concept": "Criterio de éxito acordado para considerar el entregable cumplido.",
+          "type": "text",
+          "examples": ["Aprobación post-pase", "Validación funcional firmada", "TPS objetivo cumplido"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "cierre",
+      "title": "Cierre",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 9",
+          "concept": "Eyebrow del slide de cierre.",
+          "type": "text",
+          "examples": ["09 · Cierre"],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 9",
+          "concept": "Título del slide de cierre.",
+          "type": "text",
+          "examples": ["Mensaje de cierre"],
+          "optional": true
+        },
+        {
+          "key": "Foco principal",
+          "concept": "Foco principal mencionado en el mensaje ejecutivo de cierre.",
+          "type": "text",
+          "examples": ["cargas críticas y FinOps", "conversión y rediseño de Compras", "capacidad y antifraude"],
+          "optional": false
+        },
+        {
+          "key": "Iniciativas a tiempo",
+          "concept": "Indicador 1: ratio de iniciativas que avanzan según plan.",
+          "type": "text",
+          "examples": ["15 de 24 iniciativas", "5 de 8 iniciativas", "8 de 12 iniciativas"],
+          "optional": false
+        },
+        {
+          "key": "Dependencias resueltas",
+          "concept": "Indicador 2: ratio de dependencias resueltas vs totales.",
+          "type": "text",
+          "examples": ["18 de 22 dependencias", "7 de 9 dependencias", "11 de 14 dependencias"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "express-resumen",
+      "title": "Express · Resumen",
+      "placeholders": [
+        {
+          "key": "Título Slide 11",
+          "concept": "Título del slide express de resumen del portafolio.",
+          "type": "text",
+          "examples": ["Portafolio en una vista"],
+          "optional": true
+        },
+        {
+          "key": "Fases",
+          "concept": "Etiqueta corta de la fase actual de cada iniciativa en el gantt express.",
+          "type": "text",
+          "examples": ["Migración", "Construcción"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "express-decisiones",
+      "title": "Express · Próximas decisiones",
+      "placeholders": [
+        {
+          "key": "Título Slide 12",
+          "concept": "Título del slide express de decisiones / próximos pasos.",
+          "type": "text",
+          "examples": ["Decisiones y próximos pasos"],
+          "optional": true
+        },
+        {
+          "key": "Decisión sobre prioridad",
+          "concept": "Título de la decisión pendiente de aprobación.",
+          "type": "text",
+          "examples": ["Confirmar pausa de Data Lakehouse", "Confirmar fecha de pase a producción", "Repriorizar KYC por regulación BCRP"],
+          "optional": false
+        },
+        {
+          "key": "Iniciativa requiere ajuste de prioridad / recurso / fecha.",
+          "concept": "Contexto breve que explica la decisión a tomar.",
+          "type": "text",
+          "examples": ["Data Lakehouse postergado para 2027 — falta arquitectura definida.", "Conversión técnica en pre-prod. Pase planificado para 30/09/2026.", "KYC simplificado pospuesto a Q3 por cambio normativo."],
+          "optional": false
+        },
+        {
+          "key": "Opción recomendada",
+          "concept": "Texto de la recomendación que se sugiere al comité.",
+          "type": "text",
+          "examples": ["Opción B — Cambio propuesto"],
+          "optional": false
+        },
+        {
+          "key": "Mes",
+          "concept": "Mes de referencia de los próximos entregables en el panel express.",
+          "type": "text",
+          "examples": ["Septiembre 2026", "Julio 2026", "Junio 2026"],
+          "optional": false
+        }
+      ]
+    }
+  ]
+}

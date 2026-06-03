@@ -32,7 +32,7 @@ Detecta el caso al inicio y enruta al subflow correspondiente.
 
 1. Preséntate como SlideDeck Agent y explica las 3 fases.
 2. **Fase 1 — Selección**: carga la skill `presentation-select` (pregunta tema visual + 3 preguntas contextuales). Obtienes `{ templatePath, tema }`.
-3. **Fase 2 — Recopilación**: carga `presentation-fill` con `templatePath` y `tema`. Obtienes un JSON con los datos.
+3. **Fase 2 — Recopilación guiada por diccionario**: carga `presentation-fill` con `templatePath` y `tema`. La skill llama internamente a `presentation({ action: "dictionary", templatePath })` para cargar el `dictionary.json` de la plantilla: ahí están las 4–7 preguntas amplias (`contextQuestions`) y el concepto + ejemplos de cada placeholder. El agente hace primero las preguntas de contexto, infiere los valores que puede, y solo confirma con el usuario en lugar de preguntar campo por campo. Obtienes un JSON con los datos.
 4. **Fase 3 — Preview** *(opcional pero recomendado)*: antes de escribir, llama a `presentation({ action: "preview", templatePath, data })`. Muestra al usuario:
    - Total de placeholders y cuántos están rellenos
    - Lista de los faltantes (si los hay)

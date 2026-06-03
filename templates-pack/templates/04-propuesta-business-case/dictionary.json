@@ -1,0 +1,905 @@
+{
+  "template": "04-propuesta-business-case",
+  "templatePath": "templates-pack/templates/04-propuesta-business-case/index.html",
+  "description": "Propuesta ejecutiva tipo business case: problema, impacto, objetivo, solucion, alternativas, beneficios, plan, riesgos y decision (10 slides + 3 express).",
+  "contextQuestions": [
+    {
+      "id": "iniciativa_basica",
+      "question": "Cual es el nombre de la iniciativa, area responsable, sponsor y fecha de presentacion?",
+      "covers": ["nombre_iniciativa", "area_jefatura", "area_sponsor", "fecha_portada", "responsable_area", "clasificacion_documento", "nombre_presentacion"]
+    },
+    {
+      "id": "problema_impacto",
+      "question": "Cual es el problema central, su evidencia, los impactos por dimension (operacion, usuario, soporte, tecnologia, riesgo) y el costo recurrente actual?",
+      "covers": ["problema_1", "evidencia_problema", "impacto_problema", "sintesis_problema", "impacto_operacion", "impacto_usuario", "impacto_soporte", "impacto_tecnologia", "impacto_riesgo", "costo_estimado_actual", "metrica_referencia", "dimension_1", "dimension_2", "costo_recurrente"]
+    },
+    {
+      "id": "objetivo_solucion",
+      "question": "Que solucion se propone, que problema principal resuelve, cual es el alcance inicial, fuera de alcance, dependencias y objetivos SMART?",
+      "covers": ["solucion_propuesta", "problema_principal", "impacto_negativo", "beneficio_esperado", "objetivo_smart_1", "que_se_propone", "alcance_inicial", "fuera_alcance", "areas_involucradas", "dependencias", "sintesis_tecnica"]
+    },
+    {
+      "id": "opciones_beneficios",
+      "question": "Que opciones se evaluaron (A mantener, B parcial, C propuesta) con sus ventajas/desventajas/costos, y que beneficios esperados con indicadores y metas?",
+      "covers": ["opcion_a_ventaja", "opcion_b_ventaja", "opcion_c_ventaja", "beneficio_1_kpi", "indicador_beneficio", "meta_esperada", "metodo_medicion"]
+    },
+    {
+      "id": "plan_riesgos",
+      "question": "Cual es el plan en 4 fases (analisis, construccion, piloto, despliegue) con responsables y entregables, y los 4 principales riesgos con mitigaciones?",
+      "covers": ["fase_1_titulo", "fase_1_responsable", "fase_1_entregable", "actividades_fase", "riesgo_1", "impacto_riesgo", "mitigacion_riesgo", "responsable_riesgo"]
+    },
+    {
+      "id": "decision_inversion",
+      "question": "Cual es la prioridad, recursos, fecha de inicio, inversion estimada, retorno/payback y siguiente paso inmediato?",
+      "covers": ["nivel_prioridad", "recursos_decision", "inversion_costo", "roi_horizonte", "accion_inmediata", "fecha_inicio_decision"]
+    }
+  ],
+  "sections": [
+    {
+      "id": "portada",
+      "title": "Slide 1 - Portada",
+      "placeholders": [
+        {
+          "key": "area_jefatura",
+          "concept": "Area o jefatura emisora mostrada en el brand-mark de la portada.",
+          "type": "text",
+          "examples": ["Tecnologia - Operaciones", "Tecnologia - Arquitectura", "Tecnologia - Seguridad"],
+          "optional": false
+        },
+        {
+          "key": "titulo_presentacion",
+          "concept": "Titulo principal de la presentacion (cover title).",
+          "type": "text",
+          "examples": ["Automatizacion de Soporte N1 con IA", "Migracion Core a Microservicios", "Implementacion de SSO Corporativo"],
+          "optional": false
+        },
+        {
+          "key": "subtitulo_presentacion",
+          "concept": "Subtitulo descriptivo de la propuesta.",
+          "type": "text",
+          "examples": ["Asistente IA para reducir backlog y mejorar tiempos de respuesta.", "Desacoplar el monolito legacy para habilitar escala y agilidad.", "Reducir riesgo de credenciales, mejorar UX y cumplir auditoria."],
+          "optional": false
+        },
+        {
+          "key": "nombre_iniciativa",
+          "concept": "Nombre corto y oficial de la iniciativa.",
+          "type": "text",
+          "examples": ["Asistente IA Mesa de Ayuda", "Strangler Fig - Core Monolito", "SSO Corporativo (Azure AD)"],
+          "optional": false
+        },
+        {
+          "key": "responsable_area_equipo",
+          "concept": "Area o equipo responsable de ejecutar la iniciativa.",
+          "type": "text",
+          "examples": ["Tecnologia - Operaciones de Servicio", "Tecnologia - Arquitectura", "Tecnologia - Seguridad de Identidad"],
+          "optional": false
+        },
+        {
+          "key": "area_sponsor",
+          "concept": "Sponsor ejecutivo de la iniciativa.",
+          "type": "text",
+          "examples": ["COO", "CTO", "CISO"],
+          "optional": false
+        },
+        {
+          "key": "clasificacion_documento",
+          "concept": "Clasificacion del documento mostrada en el footer de portada.",
+          "type": "text",
+          "examples": ["Confidencial - Comite de operaciones", "Confidencial - Comite tecnico", "Confidencial - Comite directivo"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "problema-actual",
+      "title": "Slide 2 - Problema actual",
+      "placeholders": [
+        {
+          "key": "nombre_presentacion",
+          "concept": "Nombre corto de la presentacion usado como brand-mark en headers.",
+          "type": "text",
+          "examples": ["Asistente IA N1", "Strangler - Core", "SSO Corporativo"],
+          "optional": false
+        },
+        {
+          "key": "iniciativa_header",
+          "concept": "Etiqueta de iniciativa repetida en el brand-mark del header de slides interiores.",
+          "type": "text",
+          "examples": ["Asistente IA N1", "Strangler - Core", "SSO Corporativo"],
+          "optional": false
+        },
+        {
+          "key": "eyebrow_slide_2",
+          "concept": "Eyebrow de la slide problema actual.",
+          "type": "text",
+          "examples": ["02 - Problema actual"],
+          "optional": true
+        },
+        {
+          "key": "titulo_slide_2",
+          "concept": "Titulo de la slide problema actual.",
+          "type": "text",
+          "examples": ["Problema actual"],
+          "optional": true
+        },
+        {
+          "key": "problema_1",
+          "concept": "Descripcion del primer problema identificado.",
+          "type": "text",
+          "examples": ["Backlog cronico de tickets N1 (3.500 abiertos)", "Releases mensuales bloqueados por monolito", "Multiples credenciales por usuario (8 sistemas)"],
+          "optional": false
+        },
+        {
+          "key": "problema_2",
+          "concept": "Descripcion del segundo problema identificado.",
+          "type": "text",
+          "examples": ["Tiempo medio de respuesta > 8 horas", "Tiempo de deploy 4h con downtime", "Provision y baja manual de accesos"],
+          "optional": false
+        },
+        {
+          "key": "problema_3",
+          "concept": "Descripcion del tercer problema identificado.",
+          "type": "text",
+          "examples": ["Rotacion alta del equipo N1 (25% anual)", "Dificultad para escalar componentes calientes", "Hallazgos de auditoria 2025 sobre accesos"],
+          "optional": false
+        },
+        {
+          "key": "evidencia_problema",
+          "concept": "Dato o senal cuantitativa que evidencia el problema.",
+          "type": "text",
+          "examples": ["60% de tickets N1 son resolubles con FAQ", "8 squads compiten por la misma ventana de pase", "Usuarios pierden ~14 min/semana solo en login"],
+          "optional": false
+        },
+        {
+          "key": "impacto_problema_1",
+          "concept": "Impacto operativo o de negocio del primer problema.",
+          "type": "text",
+          "examples": ["Backlog crece 12%/mes - irrecuperable sin intervencion", "Velocidad de entrega cae 20% ano a ano", "Perdida de productividad y riesgo de incumplimiento"],
+          "optional": false
+        },
+        {
+          "key": "impacto_problema_2",
+          "concept": "Impacto del segundo problema.",
+          "type": "text",
+          "examples": ["TMR > 8h impacta productividad de toda la organizacion", "Cada release implica fin de semana de equipo guardia", "Riesgo de error en altas y bajas de accesos"],
+          "optional": false
+        },
+        {
+          "key": "impacto_problema_3",
+          "concept": "Impacto del tercer problema.",
+          "type": "text",
+          "examples": ["Rotacion alta dispara costos de induccion y errores", "Componentes hot sin posibilidad de escalar por separado", "Hallazgo abierto en proxima auditoria"],
+          "optional": false
+        },
+        {
+          "key": "sintesis_problema",
+          "concept": "Frase ejecutiva que captura el problema central y justifica la propuesta.",
+          "type": "text",
+          "examples": [
+            "Soporte N1 absorbe 38% de tickets repetitivos y eleva el TMO. Un asistente RAG resuelve los tickets de mayor volumen sin tocar al analista, liberando capacidad para casos complejos.",
+            "El monolito frena el time-to-market y concentra fallas: una caida por release. Migrar por dominios con Strangler Fig habilita deploys independientes y escala selectiva sin reescritura total.",
+            "8 sistemas con credenciales aisladas exponen a la organizacion a hallazgos de auditoria y consumen 14 min/usuario/semana. Un SSO corporativo elimina ambos problemas en una sola inversion."
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "impacto-negocio",
+      "title": "Slide 3 - Impacto en negocio",
+      "placeholders": [
+        {
+          "key": "eyebrow_slide_3",
+          "concept": "Eyebrow de la slide impacto en negocio.",
+          "type": "text",
+          "examples": ["03 - Impacto en negocio"],
+          "optional": true
+        },
+        {
+          "key": "titulo_slide_3",
+          "concept": "Titulo de la slide impacto en negocio.",
+          "type": "text",
+          "examples": ["Impacto en el negocio"],
+          "optional": true
+        },
+        {
+          "key": "impacto_operacion",
+          "concept": "Impacto operativo cuantificado en KPI.",
+          "type": "text",
+          "examples": ["40h/semana en preguntas repetitivas", "4h de downtime por release - 1 release/mes", "12.000 hrs/ano en gestion manual de accesos"],
+          "optional": false
+        },
+        {
+          "key": "impacto_usuario",
+          "concept": "Impacto en la experiencia del usuario.",
+          "type": "text",
+          "examples": ["NPS interno -8 puntos vs 2024", "Features tardan 3-6 meses en llegar", "NPS interno bajo - usuarios reportan friction"],
+          "optional": false
+        },
+        {
+          "key": "impacto_soporte",
+          "concept": "Impacto en la carga operativa de soporte.",
+          "type": "text",
+          "examples": ["12 personas en N1 a tiempo completo", "Coordinacion cross-equipo > 30% del tiempo", "~30% de tickets de mesa de ayuda son sobre claves"],
+          "optional": false
+        },
+        {
+          "key": "impacto_tecnologia",
+          "concept": "Impacto tecnico o de plataforma.",
+          "type": "text",
+          "examples": ["Sin base de conocimiento centralizada", "Deuda tecnica creciendo - refactor cada vez mas caro", "Sin federacion - imposible aplicar politicas centrales"],
+          "optional": false
+        },
+        {
+          "key": "impacto_riesgo",
+          "concept": "Impacto en continuidad o control / riesgo.",
+          "type": "text",
+          "examples": ["Conocimiento se pierde con cada salida", "Cambios grandes con alto riesgo de regresion", "Sin trazabilidad consolidada de accesos"],
+          "optional": false
+        },
+        {
+          "key": "costo_estimado_actual",
+          "concept": "Costo recurrente estimado actual del problema.",
+          "type": "text",
+          "examples": ["S/ 1.2M / ano", "S/ 1.8M / ano (productividad perdida)", "S/ 380.000 / ano"],
+          "optional": false
+        },
+        {
+          "key": "metrica_referencia",
+          "concept": "Fuente o metrica de referencia citada en cada KPI.",
+          "type": "text",
+          "examples": ["Reporte ticketera", "Pipeline CI/CD", "Reporte mensual TI"],
+          "optional": false
+        },
+        {
+          "key": "dimension_1",
+          "concept": "Primera dimension donde se concentra el impacto.",
+          "type": "text",
+          "examples": ["Operacion", "Tecnologia"],
+          "optional": false
+        },
+        {
+          "key": "dimension_2",
+          "concept": "Segunda dimension donde se concentra el impacto.",
+          "type": "text",
+          "examples": ["Personas", "Operacion", "Soporte"],
+          "optional": false
+        },
+        {
+          "key": "costo_recurrente_lectura",
+          "concept": "Costo recurrente citado en la lectura del callout.",
+          "type": "text",
+          "examples": ["S/ 1.2M/ano", "S/ 1.8M/ano", "S/ 380k/ano"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "objetivo-propuesta",
+      "title": "Slide 4 - Objetivo de la propuesta",
+      "placeholders": [
+        {
+          "key": "eyebrow_slide_4",
+          "concept": "Eyebrow de la slide objetivo.",
+          "type": "text",
+          "examples": ["04 - Objetivo de la propuesta"],
+          "optional": true
+        },
+        {
+          "key": "titulo_slide_4",
+          "concept": "Titulo de la slide objetivo.",
+          "type": "text",
+          "examples": ["Objetivo de la propuesta"],
+          "optional": true
+        },
+        {
+          "key": "solucion_propuesta_obj",
+          "concept": "Solucion propuesta citada en el mensaje ejecutivo del objetivo.",
+          "type": "text",
+          "examples": ["Asistente IA conversacional + base de conocimiento", "Strangler Fig: extraccion gradual a microservicios", "SSO corporativo basado en Azure AD"],
+          "optional": false
+        },
+        {
+          "key": "problema_principal",
+          "concept": "Problema principal que la solucion resuelve.",
+          "type": "text",
+          "examples": ["el alto volumen de tickets repetitivos", "el acoplamiento del monolito legacy", "fragmentacion de identidades y accesos"],
+          "optional": false
+        },
+        {
+          "key": "impacto_negativo",
+          "concept": "Impacto negativo que se reduce con la solucion.",
+          "type": "text",
+          "examples": ["la carga operativa y la rotacion del equipo", "los tiempos de entrega y el riesgo de regresion", "la carga operativa y el riesgo regulatorio"],
+          "optional": false
+        },
+        {
+          "key": "beneficio_esperado",
+          "concept": "Capacidad o beneficio que se habilita con la solucion.",
+          "type": "text",
+          "examples": ["automatizacion del 60% de N1 sin contacto humano", "deploys independientes y escalabilidad por componente", "una experiencia federada y trazable"],
+          "optional": false
+        },
+        {
+          "key": "objetivo_smart_1",
+          "concept": "Primer objetivo SMART: concreto, medible, con horizonte temporal.",
+          "type": "text",
+          "examples": ["Reducir tickets escalados a humano en 40% en 6 meses.", "Extraer 6 dominios criticos en H1 2027.", "Federar 12 sistemas criticos antes de fin de Q3 2026."],
+          "optional": false
+        },
+        {
+          "key": "objetivo_smart_2",
+          "concept": "Segundo objetivo SMART.",
+          "type": "text",
+          "examples": ["Reducir TMR de 8h a 30min en preguntas Top 100.", "Reducir time-to-deploy de 4h a <30min por dominio extraido.", "Reducir tickets de claves en 70% en 90 dias post-pase."],
+          "optional": false
+        },
+        {
+          "key": "objetivo_smart_3",
+          "concept": "Tercer objetivo SMART.",
+          "type": "text",
+          "examples": ["Liberar 6 FTE de N1 para tareas de mayor valor.", "Habilitar 4 squads autonomos antes de fin de H1 2027.", "Cumplir hallazgo de auditoria #A-2025-021 antes de 30/09."],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "solucion-propuesta",
+      "title": "Slide 5 - Solucion propuesta",
+      "placeholders": [
+        {
+          "key": "eyebrow_slide_5",
+          "concept": "Eyebrow de la slide solucion propuesta.",
+          "type": "text",
+          "examples": ["05 - Solucion propuesta"],
+          "optional": true
+        },
+        {
+          "key": "titulo_slide_5",
+          "concept": "Titulo de la slide solucion propuesta.",
+          "type": "text",
+          "examples": ["Solucion propuesta"],
+          "optional": true
+        },
+        {
+          "key": "que_se_propone",
+          "concept": "Descripcion en una o dos lineas de la solucion.",
+          "type": "text",
+          "examples": ["Asistente RAG sobre base de conocimiento + integracion con ticketera.", "API Gateway delante del monolito + extraccion gradual por dominio.", "Azure AD como IDP central - SAML 2.0 / OIDC para 12 sistemas criticos."],
+          "optional": false
+        },
+        {
+          "key": "alcance_inicial",
+          "concept": "Piloto, primera fase o MVP que arranca la iniciativa.",
+          "type": "text",
+          "examples": ["Piloto con Top 50 categorias y equipo TI (3 meses)", "Piloto con dominio Cuentas y dominio Notificaciones", "Piloto con 4 sistemas y 200 usuarios (TI + Finanzas)"],
+          "optional": false
+        },
+        {
+          "key": "fuera_alcance",
+          "concept": "Lo que explicitamente queda fuera de esta fase.",
+          "type": "text",
+          "examples": ["Soporte N2 tecnico - idiomas extranjeros - canales fuera de chat", "Refactor de UI - modulos batch nocturnos", "Sistemas legacy sin soporte SAML - IAM clientes externos"],
+          "optional": false
+        },
+        {
+          "key": "areas_involucradas",
+          "concept": "Areas o equipos involucrados.",
+          "type": "text",
+          "examples": ["Mesa de ayuda, Data, Plataforma", "Arquitectura, 4 squads de dominio, Plataforma", "Seguridad, Plataforma, Soporte N2"],
+          "optional": false
+        },
+        {
+          "key": "dependencias",
+          "concept": "Dependencias principales requeridas.",
+          "type": "text",
+          "examples": ["Acceso a base de conocimiento limpia - permisos LLM", "API Gateway - plataforma Kubernetes - observabilidad", "Licencias Azure - contrato con partner integrador"],
+          "optional": false
+        },
+        {
+          "key": "sintesis_tecnica",
+          "concept": "Pieza central tecnica: el componente o cambio principal que la hace funcionar.",
+          "type": "text",
+          "examples": ["Pipeline RAG con embeddings + LLM gestionado + handoff a humano.", "API Gateway con routing por dominio + plataforma de servicios sobre K8s.", "Azure AD + Connect agent en directorio interno + plantillas SAML por sistema."],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "opciones-evaluadas",
+      "title": "Slide 6 - Opciones evaluadas",
+      "placeholders": [
+        {
+          "key": "eyebrow_slide_6",
+          "concept": "Eyebrow de la slide opciones evaluadas.",
+          "type": "text",
+          "examples": ["06 - Opciones evaluadas"],
+          "optional": true
+        },
+        {
+          "key": "titulo_slide_6",
+          "concept": "Titulo de la slide opciones evaluadas.",
+          "type": "text",
+          "examples": ["Comparativa de alternativas"],
+          "optional": true
+        },
+        {
+          "key": "opcion_a_ventaja",
+          "concept": "Ventaja de la opcion A (mantener situacion actual).",
+          "type": "text",
+          "examples": ["Sin inversion", "Sin disrupcion"],
+          "optional": false
+        },
+        {
+          "key": "opcion_a_desventaja",
+          "concept": "Desventaja de la opcion A.",
+          "type": "text",
+          "examples": ["Backlog crece", "Deuda crece", "Riesgo creciente"],
+          "optional": false
+        },
+        {
+          "key": "opcion_b_ventaja",
+          "concept": "Ventaja de la opcion B (solucion parcial).",
+          "type": "text",
+          "examples": ["Resuelve 30%", "Mejora parcial", "Reduce 40% tickets"],
+          "optional": false
+        },
+        {
+          "key": "opcion_b_desventaja",
+          "concept": "Desventaja de la opcion B.",
+          "type": "text",
+          "examples": ["No escalable", "No resuelve raiz", "No resuelve auditoria"],
+          "optional": false
+        },
+        {
+          "key": "opcion_b_costo",
+          "concept": "Costo aproximado de la opcion B.",
+          "type": "text",
+          "examples": ["US$ 45k", "US$ 90k", "US$ 60k"],
+          "optional": false
+        },
+        {
+          "key": "opcion_c_ventaja",
+          "concept": "Ventaja de la opcion C (solucion propuesta).",
+          "type": "text",
+          "examples": ["Resuelve 60% + escala", "Habilita escala y agilidad", "Cumple auditoria + UX +"],
+          "optional": false
+        },
+        {
+          "key": "opcion_c_desventaja",
+          "concept": "Desventaja de la opcion C.",
+          "type": "text",
+          "examples": ["Inversion y change mgmt", "Inversion alta + complejidad", "Inversion inicial alta"],
+          "optional": false
+        },
+        {
+          "key": "opcion_c_costo",
+          "concept": "Costo aproximado de la opcion C (recomendada).",
+          "type": "text",
+          "examples": ["US$ 120k", "US$ 320k", "US$ 180k"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "beneficios-esperados",
+      "title": "Slide 7 - Beneficios esperados",
+      "placeholders": [
+        {
+          "key": "eyebrow_slide_7",
+          "concept": "Eyebrow de la slide beneficios esperados.",
+          "type": "text",
+          "examples": ["07 - Beneficios esperados"],
+          "optional": true
+        },
+        {
+          "key": "titulo_slide_7",
+          "concept": "Titulo de la slide beneficios esperados.",
+          "type": "text",
+          "examples": ["Beneficios esperados"],
+          "optional": true
+        },
+        {
+          "key": "beneficio_1",
+          "concept": "Nombre del primer beneficio esperado.",
+          "type": "text",
+          "examples": ["Automat. N1", "Time-to-deploy", "-70% tickets claves"],
+          "optional": false
+        },
+        {
+          "key": "beneficio_2",
+          "concept": "Nombre del segundo beneficio esperado.",
+          "type": "text",
+          "examples": ["TMR Top 100", "Releases/mes", "MTTR provision"],
+          "optional": false
+        },
+        {
+          "key": "beneficio_3",
+          "concept": "Nombre del tercer beneficio esperado.",
+          "type": "text",
+          "examples": ["FTE liberados", "Squads autonomos", "Hallazgos cerrados"],
+          "optional": false
+        },
+        {
+          "key": "beneficio_4",
+          "concept": "Nombre del cuarto beneficio esperado.",
+          "type": "text",
+          "examples": ["Satisfaccion", "Downtime", "Trazabilidad SSO"],
+          "optional": false
+        },
+        {
+          "key": "indicador_beneficio",
+          "concept": "Indicador con el que se mide el beneficio.",
+          "type": "text",
+          "examples": ["Tasa autoresolucion", "Min/deploy", "Tickets/mes"],
+          "optional": false
+        },
+        {
+          "key": "meta_esperada",
+          "concept": "Meta cuantitativa esperada para el indicador.",
+          "type": "text",
+          "examples": ["60%", "<30 min", "-70%"],
+          "optional": false
+        },
+        {
+          "key": "metodo_medicion",
+          "concept": "Como se mide / fuente del dato.",
+          "type": "text",
+          "examples": ["Reporte ticketera", "Pipeline CI/CD", "Reporte mesa ayuda"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "plan-implementacion",
+      "title": "Slide 8 - Plan de implementacion",
+      "placeholders": [
+        {
+          "key": "eyebrow_slide_8",
+          "concept": "Eyebrow de la slide plan de implementacion.",
+          "type": "text",
+          "examples": ["08 - Plan de implementacion"],
+          "optional": true
+        },
+        {
+          "key": "titulo_slide_8",
+          "concept": "Titulo de la slide plan de implementacion.",
+          "type": "text",
+          "examples": ["Plan de implementacion"],
+          "optional": true
+        },
+        {
+          "key": "fase_1_titulo",
+          "concept": "Titulo de la fase 1 (analisis / diseno) en el timeline.",
+          "type": "text",
+          "examples": ["POC y seleccion de proveedor", "Roadmap de dominios", "Diseno tecnico"],
+          "optional": false
+        },
+        {
+          "key": "fase_1_desc",
+          "concept": "Duracion y responsable de la fase 1.",
+          "type": "text",
+          "examples": ["3 sem - Data + Producto", "8 sem - Arquitectura", "3 sem - Arquitectura"],
+          "optional": false
+        },
+        {
+          "key": "fase_2_titulo",
+          "concept": "Titulo de la fase 2 (construccion).",
+          "type": "text",
+          "examples": ["Pipeline RAG", "Plataforma K8s + Gateway", "Azure AD setup"],
+          "optional": false
+        },
+        {
+          "key": "fase_2_desc",
+          "concept": "Duracion y responsable de la fase 2.",
+          "type": "text",
+          "examples": ["4 sem - Data + Plataforma", "12 sem - Plataforma", "4 sem - Plataforma"],
+          "optional": false
+        },
+        {
+          "key": "fase_3_titulo",
+          "concept": "Titulo de la fase 3 (piloto).",
+          "type": "text",
+          "examples": ["Piloto TI", "Extraccion Cuentas", "Piloto 4 sistemas"],
+          "optional": false
+        },
+        {
+          "key": "fase_3_desc",
+          "concept": "Duracion y responsable de la fase 3.",
+          "type": "text",
+          "examples": ["6 sem - Mesa de ayuda", "12 sem - Squad Cuentas", "4 sem - Plataforma"],
+          "optional": false
+        },
+        {
+          "key": "fase_4_titulo",
+          "concept": "Titulo de la fase 4 (despliegue / cierre).",
+          "type": "text",
+          "examples": ["Rollout completo", "Extraccion dominios restantes", "Rollout 8 sistemas"],
+          "optional": false
+        },
+        {
+          "key": "fase_4_desc",
+          "concept": "Duracion y responsable de la fase 4.",
+          "type": "text",
+          "examples": ["4 sem - Mesa de ayuda", "24 sem - Squads dominio", "6 sem - Plataforma + N2"],
+          "optional": false
+        },
+        {
+          "key": "actividades_fase_1",
+          "concept": "Actividades clave de la fase 1 en la tabla del plan.",
+          "type": "text",
+          "examples": ["POC, evaluacion de proveedores", "Analisis de dominios, dependencias, plataforma", "Diseno tecnico, dimensionamiento, plan"],
+          "optional": false
+        },
+        {
+          "key": "responsable_fase_1",
+          "concept": "Responsable de la fase 1.",
+          "type": "text",
+          "examples": ["Producto", "Arquitectura", "Seguridad"],
+          "optional": false
+        },
+        {
+          "key": "entregable_fase_1",
+          "concept": "Entregable de la fase 1.",
+          "type": "text",
+          "examples": ["POC validado", "Roadmap dominios", "Diseno aprobado"],
+          "optional": false
+        },
+        {
+          "key": "actividades_fase_2",
+          "concept": "Actividades clave de la fase 2 (construccion).",
+          "type": "text",
+          "examples": ["Construccion del pipeline RAG", "API Gateway + plataforma K8s", "Configurar Azure AD + Connect"],
+          "optional": false
+        },
+        {
+          "key": "entregable_fase_2",
+          "concept": "Entregable de la fase 2.",
+          "type": "text",
+          "examples": ["Pipeline funcional", "Plataforma lista", "Azure AD listo"],
+          "optional": false
+        },
+        {
+          "key": "actividades_fase_3",
+          "concept": "Actividades clave de la fase 3 (piloto).",
+          "type": "text",
+          "examples": ["Piloto en TI", "Extraccion Cuentas + Notificaciones", "Piloto en 4 sistemas"],
+          "optional": false
+        },
+        {
+          "key": "entregable_fase_3",
+          "concept": "Entregable de la fase 3.",
+          "type": "text",
+          "examples": ["Metricas piloto", "Cuentas extraido", "Reporte piloto"],
+          "optional": false
+        },
+        {
+          "key": "actividades_fase_4",
+          "concept": "Actividades clave de la fase 4 (despliegue).",
+          "type": "text",
+          "examples": ["Rollout a toda la organizacion", "Extraccion dominios restantes", "Rollout a 8 sistemas restantes"],
+          "optional": false
+        },
+        {
+          "key": "entregable_fase_4",
+          "concept": "Entregable de la fase 4.",
+          "type": "text",
+          "examples": ["Despliegue completo", "6 dominios live", "Federacion completa"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "riesgos-propuesta",
+      "title": "Slide 9 - Riesgos de la propuesta",
+      "placeholders": [
+        {
+          "key": "eyebrow_slide_9",
+          "concept": "Eyebrow de la slide riesgos.",
+          "type": "text",
+          "examples": ["09 - Riesgos"],
+          "optional": true
+        },
+        {
+          "key": "titulo_slide_9",
+          "concept": "Titulo de la slide riesgos.",
+          "type": "text",
+          "examples": ["Riesgos de la propuesta"],
+          "optional": true
+        },
+        {
+          "key": "riesgo_1",
+          "concept": "Primer riesgo identificado de la propuesta.",
+          "type": "text",
+          "examples": ["Respuestas incorrectas del LLM (alucinacion)", "Complejidad operativa adicional (distribuido)", "Resistencia al cambio de usuarios"],
+          "optional": false
+        },
+        {
+          "key": "riesgo_2",
+          "concept": "Segundo riesgo identificado.",
+          "type": "text",
+          "examples": ["Resistencia del equipo N1 (percepcion de reemplazo)", "Curva de aprendizaje de los equipos", "Integracion con legacy SAP"],
+          "optional": false
+        },
+        {
+          "key": "riesgo_3",
+          "concept": "Tercer riesgo identificado.",
+          "type": "text",
+          "examples": ["Costo variable del LLM por uso", "Aumento de costos cloud durante transicion", "Indisponibilidad del IDP"],
+          "optional": false
+        },
+        {
+          "key": "riesgo_4",
+          "concept": "Cuarto riesgo identificado.",
+          "type": "text",
+          "examples": ["Datos sensibles en prompts", "Inconsistencias de datos transaccionales", "Sobrecosto en licencias"],
+          "optional": false
+        },
+        {
+          "key": "impacto_riesgo",
+          "concept": "Impacto si el riesgo se materializa.",
+          "type": "text",
+          "examples": ["Reduccion de confianza usuario", "Mayor MTTR durante transicion", "Adopcion lenta del 60%"],
+          "optional": false
+        },
+        {
+          "key": "mitigacion_riesgo",
+          "concept": "Mitigacion planificada para el riesgo.",
+          "type": "text",
+          "examples": ["Guardrails + escalamiento por confianza", "Pair-programming con plataforma + dashboards", "Campana de change management"],
+          "optional": false
+        },
+        {
+          "key": "responsable_riesgo",
+          "concept": "Responsable del seguimiento del riesgo.",
+          "type": "text",
+          "examples": ["Data+Producto", "Arquitectura", "Plataforma"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "decision-requerida",
+      "title": "Slide 10 - Decision requerida",
+      "placeholders": [
+        {
+          "key": "eyebrow_slide_10",
+          "concept": "Eyebrow de la slide decision requerida.",
+          "type": "text",
+          "examples": ["10 - Decision requerida"],
+          "optional": true
+        },
+        {
+          "key": "titulo_slide_10",
+          "concept": "Titulo de la slide decision requerida.",
+          "type": "text",
+          "examples": ["Decision requerida"],
+          "optional": true
+        },
+        {
+          "key": "nivel_prioridad",
+          "concept": "Nivel de prioridad solicitado para la iniciativa.",
+          "type": "text",
+          "examples": ["Alta", "Alta - estrategica", "Alta - vinculada a auditoria"],
+          "optional": false
+        },
+        {
+          "key": "recursos_decision",
+          "concept": "Equipo, esfuerzo o proveedor requerido.",
+          "type": "text",
+          "examples": ["4 personas - 1 plataforma SaaS", "12 personas + plataforma compartida", "6 personas - 1 partner integrador"],
+          "optional": false
+        },
+        {
+          "key": "inversion_costo",
+          "concept": "Costo estimado / inversion total.",
+          "type": "text",
+          "examples": ["S/ 420k inicial + S/ 18k/mes", "S/ 2.4M (CAPEX) + S/ 80k/mes", "S/ 850k (CAPEX) + S/ 240k/ano"],
+          "optional": false
+        },
+        {
+          "key": "roi_horizonte",
+          "concept": "Retorno esperado / horizonte de payback.",
+          "type": "text",
+          "examples": ["Payback 9 meses", "Payback 18 meses", "Payback 14 meses"],
+          "optional": false
+        },
+        {
+          "key": "accion_inmediata",
+          "concept": "Siguiente paso inmediato tras la aprobacion.",
+          "type": "text",
+          "examples": ["POC con 3 categorias", "Aprobar dominio Cuentas como primer extracto", "Firmar adquisicion de licencias"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "express-portada",
+      "title": "Slide 11 - Express: Portada",
+      "placeholders": [
+        {
+          "key": "responsable_express",
+          "concept": "Responsable resumido para version express.",
+          "type": "text",
+          "examples": ["Operaciones de Servicio", "Arquitectura", "Seguridad de Identidad"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "express-problema-solucion",
+      "title": "Slide 12 - Express: Problema y solucion",
+      "placeholders": [
+        {
+          "key": "titulo_slide_12",
+          "concept": "Titulo de la slide express problema-solucion.",
+          "type": "text",
+          "examples": ["Problema, solucion y beneficios"],
+          "optional": true
+        },
+        {
+          "key": "problema_principal_express",
+          "concept": "Problema principal en una linea para version express.",
+          "type": "text",
+          "examples": ["Backlog cronico - 60% de tickets son resolubles con FAQ", "Monolito bloquea entregas - 1 release/mes con 4h downtime", "Fragmentacion de identidades - 8 sistemas, credenciales separadas"],
+          "optional": false
+        },
+        {
+          "key": "impacto_resumido_express",
+          "concept": "Impacto resumido para version express.",
+          "type": "text",
+          "examples": ["S/ 1.2M/ano en N1", "S/ 1.8M/ano productividad", "S/ 380k/ano en carga operativa"],
+          "optional": false
+        },
+        {
+          "key": "solucion_propuesta_express",
+          "concept": "Solucion propuesta en una linea para version express.",
+          "type": "text",
+          "examples": ["Asistente RAG conectado a base de conocimiento", "Extraccion gradual a microservicios - Strangler Fig", "Azure AD federando 12 sistemas criticos"],
+          "optional": false
+        },
+        {
+          "key": "beneficio_principal_express",
+          "concept": "Beneficio principal en una linea para version express.",
+          "type": "text",
+          "examples": ["-40% tickets escalados", "Deploys independientes <30min", "-70% tickets - cumplimiento auditoria"],
+          "optional": false
+        },
+        {
+          "key": "indicador_meta_express",
+          "concept": "Indicador o meta del beneficio en version express.",
+          "type": "text",
+          "examples": ["Autoresolucion 60%", "6 dominios extraidos", "Hallazgos cerrados"],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "express-decision",
+      "title": "Slide 13 - Express: Decision",
+      "placeholders": [
+        {
+          "key": "titulo_slide_13",
+          "concept": "Titulo de la slide express decision.",
+          "type": "text",
+          "examples": ["Decision requerida"],
+          "optional": true
+        },
+        {
+          "key": "sponsor_express",
+          "concept": "Sponsor citado en el contexto de la decision express.",
+          "type": "text",
+          "examples": ["COO", "CTO", "CISO"],
+          "optional": false
+        },
+        {
+          "key": "equipo_express",
+          "concept": "Equipo o recursos citados en el contexto de la decision express.",
+          "type": "text",
+          "examples": ["Data + Mesa de Ayuda", "Arquitectura + Squads", "Plataforma + Seguridad"],
+          "optional": false
+        }
+      ]
+    }
+  ]
+}

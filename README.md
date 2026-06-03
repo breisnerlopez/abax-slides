@@ -50,7 +50,7 @@ Ejemplo: vas a crear un reporte para el comité ejecutivo de Q2.
 | 3 | ¿Para quién es la presentación? | `Comité ejecutivo` |
 | 4 | ¿Qué decisión necesitan tomar? | `Aprobar presupuesto Q3` |
 
-Con eso el agente elige una plantilla (en este caso `01-ejecutivo-comite`) y entra a la **Fase 2**: te pregunta por los datos clave (nombre del proyecto, periodo, KPIs, riesgos, decisiones…). No te pregunta por cada texto — los títulos de slide y eyebrows tienen valores por defecto y te avisa cuántos puedes personalizar.
+Con eso el agente elige una plantilla (en este caso `01-ejecutivo-comite`) y entra a la **Fase 2**, guiada por el **diccionario de placeholders** de la plantilla. En vez de preguntarte por cada uno de ~90 campos, te hace **4–7 preguntas amplias** (¿qué sistema?, ¿qué periodo?, ¿estado general?, ¿principales riesgos?, ¿decisión que pides al comité?) y con tus respuestas infiere los valores. Solo confirma lo que dedujo y pregunta por lo que falta. Los títulos de slide y eyebrows quedan por defecto salvo que pidas personalizar.
 
 En la **Fase 3** te muestra un resumen, te sugiere un nombre (`comite-q2-2026`) y al confirmar genera el HTML:
 
@@ -177,16 +177,17 @@ Los placeholders en las plantillas siguen `[texto entre corchetes]`:
 </details>
 
 <details>
-<summary><b>Tool `presentation` — 7 acciones</b></summary>
+<summary><b>Tool `presentation` — 8 acciones</b></summary>
 
 ```ts
-presentation({ action: "generate", projectName, templatePath, data })
-presentation({ action: "preview",  projectName, templatePath, data })
+presentation({ action: "generate",   projectName, templatePath, data })
+presentation({ action: "preview",    projectName, templatePath, data })
 presentation({ action: "list" })
-presentation({ action: "get",      projectName, version? })
-presentation({ action: "open",     projectName, version? })
-presentation({ action: "prefill",  projectName, version? })
-presentation({ action: "diff",     projectName, version? })
+presentation({ action: "get",        projectName, version? })
+presentation({ action: "open",       projectName, version? })
+presentation({ action: "prefill",    projectName, version? })
+presentation({ action: "diff",       projectName, version? })
+presentation({ action: "dictionary", templatePath })
 ```
 
 - `generate` — crea presentación (autoincrement de versión). Valida `projectName` (kebab-case 1–50) y que `templatePath` esté dentro de `templates-pack/templates/`.
@@ -196,6 +197,51 @@ presentation({ action: "diff",     projectName, version? })
 - `open` — devuelve la ruta absoluta y el `file://` URL.
 - `prefill` — devuelve el `data` de una versión para usarlo como punto de partida (sustento de `/presentacion edit`).
 - `diff` — compara datos entre versiones.
+- `dictionary` — devuelve el `dictionary.json` de una plantilla: concepto, tipo y ejemplos de cada placeholder, más las preguntas amplias (`contextQuestions`) que usa el agente para inferir varios valores de golpe.
+
+</details>
+
+<details>
+<summary><b>Diccionario de placeholders (cómo el agente entiende cada campo)</b></summary>
+
+Cada plantilla tiene un `dictionary.json` junto a su `index.html`. Estructura:
+
+```json
+{
+  "template": "01-ejecutivo-comite",
+  "description": "Reporte ejecutivo para comité (estado, KPIs, decisiones)",
+  "contextQuestions": [
+    {
+      "id": "scope",
+      "question": "¿Qué sistema o área reporta?",
+      "covers": ["Sistema / Aplicación", "Área / Jefatura", "Ámbito"]
+    }
+  ],
+  "sections": [
+    {
+      "id": "cover",
+      "title": "Portada",
+      "placeholders": [
+        {
+          "key": "Título de la presentación",
+          "concept": "Nombre del reporte (aparece grande en la portada)",
+          "type": "text",
+          "examples": ["Estado del Core Bancario", "Migración Cloud Q2"],
+          "guidance": "2–5 palabras describiendo el sistema o iniciativa",
+          "optional": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+- `concept` — qué información va aquí, en 1 línea.
+- `type` — uno de `text` | `date` | `number` | `percent` | `semaforo` | `enum`.
+- `examples` — valores reales extraídos de los 3 ejemplos de la plantilla. El agente los usa para inferir o como sugerencia.
+- `contextQuestions` — preguntas amplias que el agente hace **una vez** y cuyas respuestas se mapean a varios placeholders (vía `covers`).
+
+Si no existe el diccionario para una plantilla, el agente cae a modo legacy (pregunta por cada placeholder según su tipo primitivo).
 
 </details>
 

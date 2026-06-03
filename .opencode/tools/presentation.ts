@@ -29,14 +29,26 @@ ensureHistoryFile();
 
 export default tool({
   description:
-    "Genera, lista, obtiene, compara y previsualiza presentaciones ejecutivas. " +
+    "Genera, lista, obtiene, compara, previsualiza y consulta el diccionario " +
+    "de placeholders de presentaciones ejecutivas. " +
     "action=generate requiere projectName, templatePath y data (JSON string). " +
     "action=preview es como generate pero no escribe a disco. " +
     "action=open devuelve la ruta absoluta al HTML de una versión. " +
-    "action=prefill devuelve el data.json de una versión para editarla.",
+    "action=prefill devuelve el data.json de una versión para editarla. " +
+    "action=dictionary devuelve el diccionario de placeholders (concepto, " +
+    "tipo, ejemplos) de una plantilla.",
   args: {
     action: z
-      .enum(["generate", "list", "get", "diff", "preview", "open", "prefill"])
+      .enum([
+        "generate",
+        "list",
+        "get",
+        "diff",
+        "preview",
+        "open",
+        "prefill",
+        "dictionary",
+      ])
       .describe("Acción a realizar"),
     projectName: z
       .string()
@@ -45,7 +57,7 @@ export default tool({
     templatePath: z
       .string()
       .optional()
-      .describe("Ruta absoluta a la plantilla HTML (requerido para generate y preview)"),
+      .describe("Ruta absoluta a la plantilla HTML (requerido para generate, preview y dictionary)"),
     data: z
       .string()
       .optional()
@@ -72,6 +84,8 @@ export default tool({
         return handleOpen({ projectName, version });
       case "prefill":
         return handlePrefill({ projectName, version });
+      case "dictionary":
+        return handleDictionary({ templatePath });
     }
   },
 });
@@ -222,6 +236,48 @@ function handleGet(params: { projectName?: string; version?: number }) {
     });
   } catch (error) {
     return toResult({ error: `Error al obtener presentación: ${(error as Error).message}` });
+  }
+}
+
+function handleDictionary(params: { templatePath?: string }) {
+  try {
+    if (!params.templatePath) {
+      return toResult({ error: "Se requiere templatePath" });
+    }
+    if (!isInsideDir(params.templatePath, TEMPLATES_DIR)) {
+      return toResult({
+        error: `templatePath debe estar dentro de ${TEMPLATES_DIR}`,
+      });
+    }
+    if (!fs.existsSync(params.templatePath)) {
+      return toResult({ error: `Plantilla no encontrada: ${params.templatePath}` });
+    }
+    const dictPath = path.join(path.dirname(params.templatePath), "dictionary.json");
+    if (!fs.existsSync(dictPath)) {
+      return toResult({
+        error: `No hay diccionario para esta plantilla (${dictPath}). ` +
+          "Cae al modo legacy: pregunta placeholder por placeholder.",
+        dictionaryPath: dictPath,
+        hasDictionary: false,
+      });
+    }
+    let dict: unknown;
+    try {
+      dict = JSON.parse(fs.readFileSync(dictPath, "utf8"));
+    } catch (e) {
+      return toResult({
+        error: `Diccionario inválido (no es JSON): ${(e as Error).message}`,
+        dictionaryPath: dictPath,
+      });
+    }
+    return toResult({
+      success: true,
+      hasDictionary: true,
+      dictionaryPath: dictPath,
+      dictionary: dict,
+    });
+  } catch (error) {
+    return toResult({ error: `Error al cargar diccionario: ${(error as Error).message}` });
   }
 }
 

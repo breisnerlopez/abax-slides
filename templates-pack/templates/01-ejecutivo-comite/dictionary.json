@@ -1,0 +1,1072 @@
+{
+  "template": "01-ejecutivo-comite",
+  "templatePath": "templates-pack/templates/01-ejecutivo-comite/index.html",
+  "description": "Presentación ejecutiva de 8 slides (+ versión express de 3) para comités: estado general, avances, riesgos, decisiones requeridas e hitos del periodo.",
+  "contextQuestions": [
+    {
+      "id": "scope",
+      "question": "¿Cuál es el tema o iniciativa de la presentación, quién la presenta (área/jefatura) y para qué comité es?",
+      "covers": [
+        "Título de la presentación",
+        "Subtítulo descriptivo de la presentación",
+        "Nombre de presentación",
+        "Área / Jefatura",
+        "Clasificación del documento"
+      ]
+    },
+    {
+      "id": "period",
+      "question": "¿Qué periodo cubre el reporte y en qué fecha se presenta al comité?",
+      "covers": [
+        "Periodo evaluado"
+      ]
+    },
+    {
+      "id": "overall_state",
+      "question": "¿Cómo está el estado general del periodo (verde/ámbar/rojo) y cuál es el mensaje ejecutivo de una línea que lo resume?",
+      "covers": [
+        "Mensaje ejecutivo de una línea sobre el periodo",
+        "Estado",
+        "Resumen de avances relevantes del periodo",
+        "Riesgos más importantes a comunicar",
+        "Bloqueos que requieren atención del comité",
+        "Decisiones esperadas del comité este periodo",
+        "Prioridad del siguiente periodo",
+        "Mensaje ejecutivo",
+        "Resumen",
+        "Riesgos",
+        "Bloqueos"
+      ]
+    },
+    {
+      "id": "fronts",
+      "question": "¿Cuáles son los 4 frentes de trabajo que se reportan, con su estado (verde/ámbar/rojo), responsable y comentario breve?",
+      "covers": [
+        "Frente 1 · Plataforma",
+        "Frente 2 · Integraciones",
+        "Frente 3 · Operación",
+        "Frente 4 · Seguridad",
+        "Comentario breve sobre el estado del frente y razones de la calificación.",
+        "Comentario breve. Riesgo identificado con plan de mitigación en curso.",
+        "Comentario breve sobre indicadores operativos.",
+        "Bloqueo activo que requiere decisión del comité. Ver slide 6.",
+        "Responsable",
+        "Frente 1",
+        "Frente 2",
+        "Frente 3",
+        "Frente 4",
+        "Comentario breve"
+      ]
+    },
+    {
+      "id": "initiatives",
+      "question": "¿Cuáles son las 3 iniciativas o avances clave del periodo, con su % de avance e impacto esperado?",
+      "covers": [
+        "Iniciativa 1",
+        "Iniciativa 2",
+        "Iniciativa 3",
+        "Avance logrado en el periodo, descrito en una o dos líneas.",
+        "Avance logrado en el periodo. Cambiar texto según iniciativa.",
+        "Avance parcial con observaciones. Mitigación en curso.",
+        "Beneficio / impacto esperado"
+      ]
+    },
+    {
+      "id": "risks_decisions",
+      "question": "¿Cuáles son los riesgos y bloqueos abiertos, y qué decisiones (con opciones y recomendación) necesitas del comité?",
+      "covers": [
+        "Riesgo 1",
+        "Riesgo 2",
+        "Bloqueo 1",
+        "Bloqueo 2",
+        "Impacto esperado en operación o negocio",
+        "Equipo / responsable",
+        "Acción requerida",
+        "Decisión 1",
+        "Decisión 2",
+        "Contexto breve sobre por qué se requiere esta decisión y qué implica no decidir.",
+        "Contexto breve. Riesgo de no decidir: [riesgo]. Fecha límite sugerida: [DD/MM/AAAA].",
+        "Contexto breve.",
+        "Opción A",
+        "Opción B",
+        "Opción C",
+        "Opción",
+        "Opción recomendada",
+        "Justificación breve",
+        "Decisión que se necesita resolver",
+        "Decisión clave",
+        "Foco 1",
+        "Foco 2",
+        "Foco 3",
+        "Foco prioritario 1",
+        "Foco prioritario 2",
+        "Breve descripción de qué implica este foco para el siguiente periodo."
+      ]
+    },
+    {
+      "id": "milestones",
+      "question": "¿Cuáles son los 5 próximos hitos del plan, con fecha, responsable, criterio de éxito y estado?",
+      "covers": [
+        "Hito 1",
+        "Hito 2",
+        "Hito 3",
+        "Hito 4",
+        "Hito 5",
+        "Hito A",
+        "Hito B",
+        "Hito C",
+        "Criterio",
+        "Periodo siguiente"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "portada",
+      "title": "Slide 1 — Portada",
+      "placeholders": [
+        {
+          "key": "Área / Jefatura",
+          "concept": "Área, jefatura o equipo que presenta y firma el reporte; aparece en header, footer y meta de cada slide.",
+          "type": "text",
+          "examples": [
+            "Tecnología · Banca Personas",
+            "Tecnología · Retail Digital",
+            "Tecnología · Sistemas Asistenciales"
+          ],
+          "guidance": "Formato corto tipo 'Función · Unidad' (máx. ~40 caracteres)."
+        },
+        {
+          "key": "Título de la presentación",
+          "concept": "Título principal de portada (puede llevar salto de línea <br/>).",
+          "type": "text",
+          "examples": [
+            "Estado del<br/>Core Bancario",
+            "Plataforma E-commerce<br/>Temporada alta",
+            "Historia Clínica<br/>Electrónica"
+          ],
+          "guidance": "2 líneas cortas, separadas por <br/>."
+        },
+        {
+          "key": "Subtítulo descriptivo de la presentación",
+          "concept": "Subtítulo que aclara el ángulo o foco del reporte.",
+          "type": "text",
+          "examples": [
+            "Continuidad operativa, modernización y riesgos del trimestre.",
+            "Preparación para Black Friday y CyberDay — estado, capacidad y riesgos.",
+            "Plataforma asistencial — avance, cumplimiento normativo y riesgos."
+          ],
+          "guidance": "1 oración (máx. ~100 caracteres)."
+        },
+        {
+          "key": "Periodo evaluado",
+          "concept": "Periodo de tiempo que cubre el reporte (trimestre, sprint, mes, etc.).",
+          "type": "text",
+          "examples": [
+            "Q2 2026 · abr–jun",
+            "Sprint pre-BF · sep–nov",
+            "Q2 2026"
+          ],
+          "guidance": "Formato corto. Acepta trimestres, sprints o rangos de meses."
+        },
+        {
+          "key": "Clasificación del documento",
+          "concept": "Etiqueta de confidencialidad o audiencia del documento (footer de portada).",
+          "type": "text",
+          "examples": [
+            "Confidencial · Solo comité ejecutivo",
+            "Confidencial · Dirección comercial",
+            "Confidencial · Datos de salud"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resumen-ejecutivo",
+      "title": "Slide 2 — Resumen ejecutivo",
+      "placeholders": [
+        {
+          "key": "Nombre de presentación",
+          "concept": "Nombre corto del proyecto/iniciativa usado en el brand-mark de los headers a partir del slide 2.",
+          "type": "text",
+          "examples": [
+            "Estado Core Bancario",
+            "E-commerce — Temporada alta",
+            "HCE — Plataforma asistencial"
+          ],
+          "guidance": "Versión compacta del título de portada para headers."
+        },
+        {
+          "key": "Eyebrow Slide 2",
+          "concept": "Eyebrow (etiqueta superior) del slide 2.",
+          "type": "text",
+          "examples": [
+            "02 · Resumen ejecutivo"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 2",
+          "concept": "Título principal del slide 2.",
+          "type": "text",
+          "examples": [
+            "Resumen del periodo"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Mensaje ejecutivo de una línea sobre el periodo",
+          "concept": "Mensaje ejecutivo de una línea que resume el estado general del periodo (debajo del semáforo Verde/Ámbar/Rojo).",
+          "type": "text",
+          "examples": [
+            "Operación estable; HSM y motor de pagos requieren foco",
+            "Plataforma lista al 80%; pruebas de carga en curso",
+            "Adopción al 65% en sedes piloto; foco en reportes regulatorios"
+          ],
+          "guidance": "Máx. ~80 caracteres; tono ejecutivo."
+        },
+        {
+          "key": "Resumen de avances relevantes del periodo",
+          "concept": "Texto KPI con los avances más relevantes del periodo (tarjeta 'Principales avances').",
+          "type": "text",
+          "examples": [
+            "Pase a producción de Transferencias Inmediatas (CCE) sin incidentes",
+            "Optimización de carrito y caché desplegadas en producción",
+            "Receta electrónica habilitada en 3 sedes; integración con seguros estable"
+          ]
+        },
+        {
+          "key": "Riesgos más importantes a comunicar",
+          "concept": "Texto KPI con los riesgos principales a comunicar al comité.",
+          "type": "text",
+          "examples": [
+            "Capacidad del motor transaccional al 85% en hora pico",
+            "Stock no sincronizado entre canales en hora pico",
+            "Reportes regulatorios MINSA con retraso de 2 semanas"
+          ]
+        },
+        {
+          "key": "Bloqueos que requieren atención del comité",
+          "concept": "Texto KPI con los bloqueos críticos que requieren atención del comité.",
+          "type": "text",
+          "examples": [
+            "Renovación de HSM con proveedor fuera de SLA",
+            "Capacidad de logística externa sin contrato definido",
+            "Definición de alcance Fase 2 — Tablero epidemiológico"
+          ]
+        },
+        {
+          "key": "Decisiones esperadas del comité este periodo",
+          "concept": "Resumen en una línea de las decisiones que se esperan del comité.",
+          "type": "text",
+          "examples": [
+            "Aprobar contrato CSP de capacidad y renovación de HSM",
+            "Aprobar autoscaling agresivo y contrato logística externa",
+            "Aprobar alcance Fase 2 y presupuesto adicional MINSA"
+          ]
+        },
+        {
+          "key": "Prioridad del siguiente periodo",
+          "concept": "Foco principal o prioridad para el siguiente periodo (tarjeta 'Próximo foco').",
+          "type": "text",
+          "examples": [
+            "Pruebas de carga del nuevo core (Mambu) y plan de continuidad",
+            "Pruebas de carga 5× pico y ensayo end-to-end",
+            "Cerrar gap de reportes regulatorios y piloto DICOM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estado-por-frente",
+      "title": "Slide 3 — Estado por frente",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 3",
+          "concept": "Eyebrow del slide 3.",
+          "type": "text",
+          "examples": [
+            "03 · Estado por frente"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 3",
+          "concept": "Título principal del slide 3.",
+          "type": "text",
+          "examples": [
+            "Estado por frente"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Frente 1 · Plataforma",
+          "concept": "Nombre del primer frente de trabajo (típicamente plataforma/core técnico).",
+          "type": "text",
+          "examples": [
+            "Core transaccional",
+            "Plataforma e-commerce",
+            "Plataforma clínica"
+          ]
+        },
+        {
+          "key": "Comentario breve sobre el estado del frente y razones de la calificación.",
+          "concept": "Comentario ejecutivo del frente 1 explicando la calificación de semáforo.",
+          "type": "text",
+          "examples": [
+            "Saturación intermitente del motor en hora pico. Plan de capacidad en revisión.",
+            "Front estable; pruebas de carga 3× pico exitosas. Pendiente prueba 5×.",
+            "Adopción al 65% en sedes piloto. Falta capacitación en 4 sedes."
+          ],
+          "guidance": "1-2 oraciones; explica el porqué del estado."
+        },
+        {
+          "key": "Frente 2 · Integraciones",
+          "concept": "Nombre del segundo frente de trabajo.",
+          "type": "text",
+          "examples": [
+            "Canales digitales",
+            "Logística y fulfillment",
+            "Interoperabilidad HL7"
+          ]
+        },
+        {
+          "key": "Comentario breve. Riesgo identificado con plan de mitigación en curso.",
+          "concept": "Comentario ejecutivo del frente 2 (estado ámbar) con el riesgo y la mitigación en curso.",
+          "type": "text",
+          "examples": [
+            "Apps con disponibilidad 99.95%. Sin incidentes mayores en el periodo.",
+            "Capacidad de courier externo aún sin contratar para hora pico.",
+            "HL7 estable con 5 aseguradoras. Sin observaciones operativas."
+          ]
+        },
+        {
+          "key": "Frente 3 · Operación",
+          "concept": "Nombre del tercer frente de trabajo.",
+          "type": "text",
+          "examples": [
+            "Integraciones CCE · SBS",
+            "Atención al cliente",
+            "Móvil médico"
+          ]
+        },
+        {
+          "key": "Comentario breve sobre indicadores operativos.",
+          "concept": "Comentario ejecutivo del frente 3 con indicadores operativos.",
+          "type": "text",
+          "examples": [
+            "CCE y SBS sin incidentes. Latencia dentro de rangos contractuales.",
+            "Bot de atención con 60% de resolución autónoma. Refuerzo de equipo coordinado.",
+            "App móvil con 800 usuarios activos. Pase OK en sedes piloto."
+          ]
+        },
+        {
+          "key": "Frente 4 · Seguridad",
+          "concept": "Nombre del cuarto frente de trabajo (típicamente seguridad/cumplimiento).",
+          "type": "text",
+          "examples": [
+            "Ciberseguridad · HSM",
+            "Pagos y fraude",
+            "Reportes regulatorios MINSA"
+          ]
+        },
+        {
+          "key": "Bloqueo activo que requiere decisión del comité. Ver slide 6.",
+          "concept": "Comentario ejecutivo del frente 4 (estado rojo) describiendo el bloqueo activo.",
+          "type": "text",
+          "examples": [
+            "Bloqueo en renovación de HSM. Escalado al proveedor sin respuesta.",
+            "Integración con nueva pasarela 3-D Secure en QA. Sin observaciones.",
+            "Retraso de 2 semanas en reportes MINSA por cambio de esquema."
+          ]
+        },
+        {
+          "key": "Responsable",
+          "concept": "Persona responsable de cada frente / hito (nombre y apellido).",
+          "type": "text",
+          "examples": [
+            "Andrea Vega",
+            "Marta Quispe",
+            "Patricia Loayza"
+          ],
+          "guidance": "Nombre y apellido; aparece repetido en frentes, hitos y timeline."
+        }
+      ]
+    },
+    {
+      "id": "principales-avances",
+      "title": "Slide 4 — Principales avances",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 4",
+          "concept": "Eyebrow del slide 4.",
+          "type": "text",
+          "examples": [
+            "04 · Principales avances"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 4",
+          "concept": "Título principal del slide 4.",
+          "type": "text",
+          "examples": [
+            "Principales avances"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Iniciativa 1",
+          "concept": "Nombre de la primera iniciativa o avance destacado del periodo (chip verde 'Avance').",
+          "type": "text",
+          "examples": [
+            "Transferencias Inmediatas (CCE)",
+            "Optimización carrito y checkout",
+            "Receta electrónica"
+          ]
+        },
+        {
+          "key": "Avance logrado en el periodo, descrito en una o dos líneas.",
+          "concept": "Descripción del avance logrado por la iniciativa 1.",
+          "type": "text",
+          "examples": [
+            "Pase a producción exitoso del módulo de Transferencias Inmediatas. Sin incidentes en las primeras 48h.",
+            "Despliegue de optimización de carrito: reducción de abandono de 18% a 11% en 4 semanas.",
+            "Receta electrónica desplegada en 3 sedes piloto. 12.000 recetas emitidas en el periodo."
+          ]
+        },
+        {
+          "key": "Beneficio / impacto esperado",
+          "concept": "Impacto cuantificable o cualitativo esperado de cada iniciativa (campo 'Impacto').",
+          "type": "text",
+          "examples": [
+            "Reducción del 30% en tickets de soporte por transferencias",
+            "+15% conversión esperada en BF",
+            "Reducción de errores de prescripción del 25%"
+          ],
+          "guidance": "1 frase corta y, si es posible, con métrica."
+        },
+        {
+          "key": "Iniciativa 2",
+          "concept": "Nombre de la segunda iniciativa destacada (chip verde 'Avance').",
+          "type": "text",
+          "examples": [
+            "Modernización canal web",
+            "Catálogo con recomendaciones",
+            "Módulo imágenes DICOM"
+          ]
+        },
+        {
+          "key": "Avance logrado en el periodo. Cambiar texto según iniciativa.",
+          "concept": "Descripción del avance logrado por la iniciativa 2.",
+          "type": "text",
+          "examples": [
+            "Lanzamiento del rediseño en 4 países piloto. Adopción del 40% en 2 semanas.",
+            "Integración de motor de recomendaciones en homepage. Click-through +24%.",
+            "Selección de proveedor PACS completa. Inicio de integración programado para julio."
+          ]
+        },
+        {
+          "key": "Iniciativa 3",
+          "concept": "Nombre de la tercera iniciativa (típicamente chip ámbar 'Atención').",
+          "type": "text",
+          "examples": [
+            "App empresas v2.0",
+            "Pasarela 3-D Secure v2",
+            "Tablero epidemiológico"
+          ]
+        },
+        {
+          "key": "Avance parcial con observaciones. Mitigación en curso.",
+          "concept": "Descripción del avance parcial de la iniciativa 3 con observaciones / mitigación.",
+          "type": "text",
+          "examples": [
+            "Entrega de v2.0 con dos features pendientes — replanificadas para julio.",
+            "3-D Secure en QA. Pase planificado para 20/10 — pendiente certificación.",
+            "Diseño de tablero en validación con epidemiología. Alcance Fase 2 sin aprobar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "riesgos-y-bloqueos",
+      "title": "Slide 5 — Riesgos y bloqueos",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 5",
+          "concept": "Eyebrow del slide 5.",
+          "type": "text",
+          "examples": [
+            "05 · Riesgos y bloqueos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 5",
+          "concept": "Título principal del slide 5.",
+          "type": "text",
+          "examples": [
+            "Riesgos y bloqueos abiertos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Riesgo 1",
+          "concept": "Nombre corto del primer riesgo abierto (chip ámbar).",
+          "type": "text",
+          "examples": [
+            "Capacidad motor de pagos",
+            "Capacidad servidores en pico",
+            "Incumplimiento regulatorio MINSA"
+          ]
+        },
+        {
+          "key": "Impacto esperado en operación o negocio",
+          "concept": "Descripción del impacto del riesgo/bloqueo sobre operación o negocio.",
+          "type": "text",
+          "examples": [
+            "Saturación en hora pico afecta transferencias y pagos a 1.2M usuarios.",
+            "Pérdida estimada de 15% en ventas si falla durante BF.",
+            "Multa regulatoria potencial y suspensión de servicio asistencial."
+          ]
+        },
+        {
+          "key": "Equipo / responsable",
+          "concept": "Equipo o área responsable del riesgo/bloqueo.",
+          "type": "text",
+          "examples": [
+            "Equipo Core",
+            "Equipo SRE",
+            "Equipo HCE"
+          ]
+        },
+        {
+          "key": "Acción requerida",
+          "concept": "Acción concreta requerida para mitigar el riesgo o resolver el bloqueo.",
+          "type": "text",
+          "examples": [
+            "Aprobar capacidad adicional",
+            "Firmar contrato antes de 25/10",
+            "Definir alcance antes de 15/07"
+          ]
+        },
+        {
+          "key": "Bloqueo 1",
+          "concept": "Nombre corto del primer bloqueo activo (chip rojo).",
+          "type": "text",
+          "examples": [
+            "Renovación HSM",
+            "Courier externo sin contrato",
+            "Alcance Fase 2 sin definir"
+          ]
+        },
+        {
+          "key": "Riesgo 2",
+          "concept": "Nombre corto del segundo riesgo abierto.",
+          "type": "text",
+          "examples": [
+            "Obsolescencia core legacy",
+            "Stock no sincronizado",
+            "Adopción lenta en sedes"
+          ]
+        },
+        {
+          "key": "Bloqueo 2",
+          "concept": "Nombre corto del segundo bloqueo activo.",
+          "type": "text",
+          "examples": [
+            "Firma contrato CSP",
+            "Catálogo de proveedores",
+            "Capacitación pendiente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decisiones-requeridas",
+      "title": "Slide 6 — Decisiones requeridas",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 6",
+          "concept": "Eyebrow del slide 6.",
+          "type": "text",
+          "examples": [
+            "06 · Decisiones requeridas"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 6",
+          "concept": "Título principal del slide 6.",
+          "type": "text",
+          "examples": [
+            "Decisiones para este comité"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Decisión 1",
+          "concept": "Título de la primera decisión que requiere aprobación del comité.",
+          "type": "text",
+          "examples": [
+            "Contrato de capacidad adicional con CSP",
+            "Política de autoscaling agresivo (hasta 4×)",
+            "Alcance Fase 2 — Tablero epidemiológico"
+          ]
+        },
+        {
+          "key": "Contexto breve sobre por qué se requiere esta decisión y qué implica no decidir.",
+          "concept": "Contexto y consecuencia de no decidir para la decisión 1.",
+          "type": "text",
+          "examples": [
+            "El motor transaccional opera al 85% en hora pico. Sin capacidad adicional, riesgo de saturación en Q3.",
+            "Sin autoscaling agresivo, la plataforma no soporta picos de tráfico de Black Friday.",
+            "Sin definición de alcance, no se puede planificar Q3 ni asignar equipo dedicado."
+          ]
+        },
+        {
+          "key": "Opción A",
+          "concept": "Texto de la opción A de cada decisión.",
+          "type": "text",
+          "examples": [
+            "Mantener proveedor actual",
+            "Mantener autoscaling actual",
+            "Alcance amplio"
+          ]
+        },
+        {
+          "key": "Opción B",
+          "concept": "Texto de la opción B de cada decisión.",
+          "type": "text",
+          "examples": [
+            "Negociar con CSP regional",
+            "Autoscaling agresivo 4×",
+            "Alcance mínimo"
+          ]
+        },
+        {
+          "key": "Opción C",
+          "concept": "Texto de la opción C de la primera decisión (opcional si solo hay dos opciones).",
+          "type": "text",
+          "examples": [
+            "Postergar 6 meses",
+            "Capacidad reservada",
+            "Diferir Q4"
+          ]
+        },
+        {
+          "key": "Justificación breve",
+          "concept": "Justificación de una línea para la opción recomendada (aparece tras 'Opción X —').",
+          "type": "text",
+          "examples": [
+            "Negociar con CSP regional",
+            "Autoscaling agresivo",
+            "Alcance mínimo"
+          ]
+        },
+        {
+          "key": "Decisión 2",
+          "concept": "Título de la segunda decisión que requiere aprobación del comité.",
+          "type": "text",
+          "examples": [
+            "Renovación HSM (3 años) o cambio de proveedor",
+            "Contrato con courier externo para hora pico",
+            "Presupuesto adicional para reportes MINSA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proximos-hitos",
+      "title": "Slide 7 — Próximos hitos",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 7",
+          "concept": "Eyebrow del slide 7.",
+          "type": "text",
+          "examples": [
+            "07 · Próximos hitos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 7",
+          "concept": "Título principal del slide 7.",
+          "type": "text",
+          "examples": [
+            "Próximos hitos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Hito 1",
+          "concept": "Nombre del primer hito (timeline + tabla); típicamente cerrado.",
+          "type": "text",
+          "examples": [
+            "Pase TI (CCE) completado",
+            "Prueba de carga 3× pico",
+            "Receta electrónica en sede piloto"
+          ]
+        },
+        {
+          "key": "Hito 2",
+          "concept": "Nombre del segundo hito; típicamente en curso.",
+          "type": "text",
+          "examples": [
+            "Pruebas de carga core",
+            "Despliegue 3-D Secure",
+            "Capacitación sedes 4-7"
+          ]
+        },
+        {
+          "key": "Hito 3",
+          "concept": "Nombre del tercer hito (planificado).",
+          "type": "text",
+          "examples": [
+            "Renovación HSM",
+            "Prueba de carga 5× pico",
+            "Cierre gap MINSA"
+          ]
+        },
+        {
+          "key": "Hito 4",
+          "concept": "Nombre del cuarto hito (planificado, solo en timeline).",
+          "type": "text",
+          "examples": [
+            "Piloto Mambu (1 sucursal)",
+            "Ensayo end-to-end",
+            "Piloto DICOM"
+          ]
+        },
+        {
+          "key": "Hito 5",
+          "concept": "Nombre del quinto hito (planificado, solo en timeline).",
+          "type": "text",
+          "examples": [
+            "Auditoría SBS S1 2026",
+            "Día D · Black Friday",
+            "Auditoría regulatoria"
+          ]
+        },
+        {
+          "key": "Criterio",
+          "concept": "Criterio de éxito asociado a cada hito (tabla del slide 7).",
+          "type": "text",
+          "examples": [
+            "Validado por operaciones",
+            "Latencia <300ms",
+            "Receta activa"
+          ],
+          "guidance": "Criterio verificable y corto."
+        }
+      ]
+    },
+    {
+      "id": "cierre-ejecutivo",
+      "title": "Slide 8 — Cierre ejecutivo",
+      "placeholders": [
+        {
+          "key": "Eyebrow Slide 8",
+          "concept": "Eyebrow del slide 8.",
+          "type": "text",
+          "examples": [
+            "08 · Cierre ejecutivo"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Título Slide 8",
+          "concept": "Título principal del slide 8.",
+          "type": "text",
+          "examples": [
+            "Cierre ejecutivo"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Estado",
+          "concept": "Estado general del periodo, en texto, dentro del mensaje de cierre (puede incluir matiz, p.ej. 'Verde con observaciones').",
+          "type": "text",
+          "examples": [
+            "Ámbar",
+            "Verde con observaciones",
+            "Ámbar"
+          ]
+        },
+        {
+          "key": "Foco 1",
+          "concept": "Foco prioritario 1 mencionado en el mensaje de cierre (frase corta).",
+          "type": "text",
+          "examples": [
+            "capacidad del motor de pagos",
+            "pruebas de carga 5× pico",
+            "cierre del gap regulatorio MINSA"
+          ]
+        },
+        {
+          "key": "Foco 2",
+          "concept": "Foco prioritario 2 mencionado en el mensaje de cierre (frase corta).",
+          "type": "text",
+          "examples": [
+            "renovación HSM",
+            "sincronización de stock",
+            "piloto DICOM en 2 sedes"
+          ]
+        },
+        {
+          "key": "Foco 3",
+          "concept": "Foco prioritario 3 mencionado en el mensaje de cierre (frase corta).",
+          "type": "text",
+          "examples": [
+            "pruebas de carga del nuevo core",
+            "capacidad logística externa",
+            "capacitación de sedes restantes"
+          ]
+        },
+        {
+          "key": "Decisión clave",
+          "concept": "Decisión clave que se necesita resolver, parafraseada dentro del mensaje de cierre.",
+          "type": "text",
+          "examples": [
+            "el contrato CSP de capacidad",
+            "el autoscaling agresivo",
+            "el alcance de Fase 2"
+          ]
+        },
+        {
+          "key": "Foco prioritario 1",
+          "concept": "Título del primer callout de focos prioritarios al pie del slide 8.",
+          "type": "text",
+          "examples": [
+            "Capacidad y resiliencia del motor de pagos",
+            "Pruebas de carga 5× pico",
+            "Cierre de gap regulatorio MINSA"
+          ]
+        },
+        {
+          "key": "Breve descripción de qué implica este foco para el siguiente periodo.",
+          "concept": "Descripción breve de qué implica cada foco prioritario para el siguiente periodo.",
+          "type": "text",
+          "examples": [
+            "Implica iniciar pruebas de carga del nuevo core y validar el plan de capacidad.",
+            "Validar capacidad real con ensayos de tráfico 5× sobre la línea base.",
+            "Implica priorizar el módulo de reportes sobre nuevas funcionalidades."
+          ]
+        },
+        {
+          "key": "Foco prioritario 2",
+          "concept": "Título del segundo callout de focos prioritarios al pie del slide 8.",
+          "type": "text",
+          "examples": [
+            "Renovación HSM y cumplimiento SBS",
+            "Sincronización de stock en tiempo real",
+            "Piloto DICOM en 2 sedes"
+          ]
+        },
+        {
+          "key": "Decisión que se necesita resolver",
+          "concept": "Título del callout 'Decisión clave' (callout marca) que resume la decisión por resolver.",
+          "type": "text",
+          "examples": [
+            "Aprobación contrato CSP de capacidad",
+            "Aprobación de autoscaling y logística externa",
+            "Alcance y presupuesto Fase 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "express-resumen",
+      "title": "Slide 10 — Express · Resumen",
+      "placeholders": [
+        {
+          "key": "Título Slide 10",
+          "concept": "Título del slide 10 (versión express · resumen).",
+          "type": "text",
+          "examples": [
+            "Resumen del periodo"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Mensaje ejecutivo",
+          "concept": "Mensaje ejecutivo de una línea en la versión express (debajo de 'Estado general').",
+          "type": "text",
+          "examples": [
+            "Operación estable; HSM y motor de pagos en foco",
+            "Plataforma al 80% lista",
+            "Adopción 65%; foco regulatorio"
+          ]
+        },
+        {
+          "key": "Resumen",
+          "concept": "Resumen ultra-corto de avances en el KPI express 'Avances'.",
+          "type": "text",
+          "examples": [
+            "CCE en producción",
+            "Carrito y caché OK",
+            "Receta electrónica OK"
+          ],
+          "guidance": "Frase de 2-4 palabras."
+        },
+        {
+          "key": "Riesgos",
+          "concept": "Resumen ultra-corto de riesgos en el KPI express 'Riesgos'.",
+          "type": "text",
+          "examples": [
+            "Capacidad motor 85%",
+            "Stock sincronización",
+            "Reportes MINSA"
+          ],
+          "guidance": "Frase de 2-4 palabras."
+        },
+        {
+          "key": "Bloqueos",
+          "concept": "Resumen ultra-corto de bloqueos en el KPI express 'Bloqueos'.",
+          "type": "text",
+          "examples": [
+            "HSM proveedor",
+            "Courier externo",
+            "Alcance Fase 2"
+          ],
+          "guidance": "Frase de 2-4 palabras."
+        },
+        {
+          "key": "Frente 1",
+          "concept": "Nombre corto del frente 1 en la tabla express.",
+          "type": "text",
+          "examples": [
+            "Core transaccional",
+            "Plataforma e-commerce",
+            "Plataforma clínica"
+          ]
+        },
+        {
+          "key": "Comentario breve",
+          "concept": "Comentario muy breve sobre el estado del frente en la tabla express.",
+          "type": "text",
+          "examples": [
+            "Saturación intermitente en hora pico",
+            "Pruebas 3× exitosas",
+            "Adopción 65% en sedes piloto"
+          ]
+        },
+        {
+          "key": "Frente 2",
+          "concept": "Nombre corto del frente 2 en la tabla express.",
+          "type": "text",
+          "examples": [
+            "Canales digitales",
+            "Logística",
+            "Interoperabilidad HL7"
+          ]
+        },
+        {
+          "key": "Frente 3",
+          "concept": "Nombre corto del frente 3 en la tabla express.",
+          "type": "text",
+          "examples": [
+            "Integraciones",
+            "Atención al cliente",
+            "Móvil médico"
+          ]
+        },
+        {
+          "key": "Frente 4",
+          "concept": "Nombre corto del frente 4 en la tabla express.",
+          "type": "text",
+          "examples": [
+            "Ciberseguridad",
+            "Pagos y fraude",
+            "Reportes MINSA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "express-decisiones",
+      "title": "Slide 11 — Express · Decisiones",
+      "placeholders": [
+        {
+          "key": "Título Slide 11",
+          "concept": "Título del slide 11 (versión express · decisiones).",
+          "type": "text",
+          "examples": [
+            "Decisiones y próximos pasos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Contexto breve.",
+          "concept": "Contexto ultra-breve de la decisión en la versión express.",
+          "type": "text",
+          "examples": [
+            "Contexto pendiente de detallar por el responsable."
+          ],
+          "guidance": "1 oración corta."
+        },
+        {
+          "key": "Opción",
+          "concept": "Texto de cada opción (A/B) de la decisión express.",
+          "type": "text",
+          "examples": [
+            "Renovar",
+            "Autoscaling 4×",
+            "Mínimo"
+          ],
+          "guidance": "1-3 palabras por opción."
+        },
+        {
+          "key": "Opción recomendada",
+          "concept": "Texto de recomendación express (incluye prefijo 'Opción X —').",
+          "type": "text",
+          "examples": [
+            "Opción B — Negociar con CSP regional",
+            "Opción B — Autoscaling agresivo",
+            "Opción B — Alcance mínimo"
+          ]
+        },
+        {
+          "key": "Periodo siguiente",
+          "concept": "Etiqueta del periodo siguiente que rotula el panel 'Próximos hitos' en la versión express.",
+          "type": "text",
+          "examples": [
+            "Q3 2026",
+            "Noviembre 2026",
+            "Q3 2026"
+          ]
+        },
+        {
+          "key": "Hito A",
+          "concept": "Nombre corto del primer hito en la timeline vertical express (cerrado).",
+          "type": "text",
+          "examples": [
+            "Pase CCE",
+            "Carga 3×",
+            "Receta piloto"
+          ]
+        },
+        {
+          "key": "Hito B",
+          "concept": "Nombre corto del segundo hito en la timeline vertical express (en curso).",
+          "type": "text",
+          "examples": [
+            "Pruebas de carga",
+            "3DS QA",
+            "Capacitación"
+          ]
+        },
+        {
+          "key": "Hito C",
+          "concept": "Nombre corto del tercer hito en la timeline vertical express (planificado).",
+          "type": "text",
+          "examples": [
+            "Auditoría SBS",
+            "Black Friday",
+            "Gap MINSA"
+          ]
+        }
+      ]
+    }
+  ]
+}
