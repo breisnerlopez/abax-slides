@@ -84,6 +84,18 @@ html, body {
   min-height: 0;
 }
 
+/* Fallback de scroll: solo en modo navegación (cuando el deck
+   se ve scrolleado todo seguido en el navegador). En modo
+   presentación (body.deck-mode-present) y en impresión/PDF el
+   slide vuelve a comportarse como lienzo fijo y el contenido
+   que excede se recorta — porque no hay nada que rescatable
+   visualmente cuando se proyecta. */
+.slide__body { overflow-y: auto; }
+body.deck-mode-present .slide__body { overflow-y: hidden; }
+@media print {
+  .slide__body { overflow-y: hidden; }
+}
+
 /* Body sin gaps cuando un componente full-bleed lo necesite */
 .slide__body--flush { padding: 0; gap: 0; }
 

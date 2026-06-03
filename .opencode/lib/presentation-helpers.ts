@@ -228,3 +228,72 @@ export function validateHTML(html: string): boolean {
     (html.includes("<html") || html.includes("<!DOCTYPE") || html.includes("<body"))
   );
 }
+
+export interface SlideRisk {
+  index: number;
+  label: string;
+  chars: number;
+  tableRows: number;
+  listItems: number;
+  score: number;
+  level: "ok" | "moderate" | "high";
+  reasons: string[];
+}
+
+/**
+ * Heurística para estimar qué slides tienen riesgo de desbordar el
+ * lienzo de 16:9. NO renderiza — calcula con base en cantidad de texto
+ * visible, filas de tabla y bullets por slide. Es una alerta temprana,
+ * no una verificación rigurosa: solo un render real (Fase C) puede
+ * confirmar overflow exacto.
+ *
+ * Umbrales calibrados sobre el caso despacho-inteligente-boticas:
+ *   score = chars/1500 + tableRows/15 + listItems/12
+ *   ≥ 1.0 → high · ≥ 0.75 → moderate · < 0.75 → ok
+ */
+export function assessOverflowRisk(html: string): SlideRisk[] {
+  const slideRe =
+    /<section\s+class="slide[^"]*"[^>]*data-screen-label="([^"]*)"[\s\S]*?<\/section>/g;
+  const risks: SlideRisk[] = [];
+  let match: RegExpExecArray | null;
+  let idx = 0;
+  while ((match = slideRe.exec(html)) !== null) {
+    idx += 1;
+    const block = match[0];
+    const label = match[1] || `slide ${idx}`;
+
+    // Texto visible (sin tags y sin scripts/styles)
+    const text = block
+      .replace(/<script[\s\S]*?<\/script>/g, "")
+      .replace(/<style[\s\S]*?<\/style>/g, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const chars = text.length;
+
+    const tableRows = (block.match(/<tr\b/g) || []).length;
+    const listItems = (block.match(/<li\b/g) || []).length;
+
+    const score =
+      chars / 1500 + tableRows / 15 + listItems / 12;
+    let level: SlideRisk["level"] = "ok";
+    const reasons: string[] = [];
+    if (chars > 1500) reasons.push(`${chars} chars de texto`);
+    if (tableRows > 12) reasons.push(`${tableRows} filas de tabla`);
+    if (listItems > 10) reasons.push(`${listItems} bullets/items`);
+    if (score >= 1.0) level = "high";
+    else if (score >= 0.75) level = "moderate";
+
+    risks.push({
+      index: idx,
+      label,
+      chars,
+      tableRows,
+      listItems,
+      score: Math.round(score * 100) / 100,
+      level,
+      reasons,
+    });
+  }
+  return risks;
+}

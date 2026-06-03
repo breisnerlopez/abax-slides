@@ -18,6 +18,7 @@ import {
   validateHTML,
   isValidProjectName,
   isInsideDir,
+  assessOverflowRisk,
   TEMPLATES_DIR,
   type PresentationData,
   type VersionData,
@@ -165,6 +166,9 @@ function handleGenerate(params: { projectName?: string; templatePath?: string; d
     });
     saveHistory(history);
 
+    const slideRisks = assessOverflowRisk(html);
+    const overflowSlides = slideRisks.filter((s) => s.level !== "ok");
+
     return toResult({
       success: true,
       message: "Presentación generada exitosamente",
@@ -172,6 +176,11 @@ function handleGenerate(params: { projectName?: string; templatePath?: string; d
       version: versionNumber,
       path: htmlPath,
       warnings,
+      overflowRisk: {
+        slidesAtRisk: overflowSlides.length,
+        totalSlides: slideRisks.length,
+        details: overflowSlides,
+      },
       dataPath,
       changelogPath,
     });
@@ -340,6 +349,9 @@ function handlePreview(params: { projectName?: string; templatePath?: string; da
     }
     if (!validateHTML(html)) return toResult({ error: "HTML generado no es válido" });
 
+    const slideRisks = assessOverflowRisk(html);
+    const overflowSlides = slideRisks.filter((s) => s.level !== "ok");
+
     return toResult({
       success: true,
       preview: true,
@@ -354,6 +366,11 @@ function handlePreview(params: { projectName?: string; templatePath?: string; da
         missing: missing.slice(0, 50),
       },
       warnings,
+      overflowRisk: {
+        slidesAtRisk: overflowSlides.length,
+        totalSlides: slideRisks.length,
+        details: overflowSlides,
+      },
     });
   } catch (error) {
     return toResult({ error: `Error al generar preview: ${(error as Error).message}` });
