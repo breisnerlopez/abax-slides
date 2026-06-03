@@ -179,21 +179,47 @@ export function generateHTMLWithWarnings(
     }
   }
 
-  // Inlinear CSS
+  // Inlinear CSS — limpiar @imports y comentarios de cabecera para evitar
+  // que se filtren al HTML generado y rompan el cascade del navegador
+  // (los @import después de reglas son ignorados, y los relativos no
+  // resuelven desde el HTML generado en otro directorio).
   const templateDir = path.dirname(templatePath);
   const stylesPath = path.join(templateDir, "styles.css");
   const sharedDir = path.join(templateDir, "../../shared");
 
+  const externalImports = new Set<string>();
+
+  const cleanCss = (raw: string): string => {
+    // 1) Quitar comentarios de cabecera (todos los /* ... */ al principio
+    //    del archivo, antes de cualquier regla)
+    let out = raw.replace(/^(?:\s*\/\*[\s\S]*?\*\/)+/, "");
+    // 2) Extraer @import url("https://..."); a externalImports y eliminarlos
+    out = out.replace(
+      /@import\s+url\(\s*["']?(https?:\/\/[^"')\s]+)["']?\s*\)\s*;?/g,
+      (_m, url: string) => {
+        externalImports.add(url);
+        return "";
+      }
+    );
+    // 3) Quitar @import a archivos locales (relativos) — son inválidos
+    //    en el contexto del HTML generado y el contenido ya viene inlineado
+    out = out.replace(
+      /@import\s+url\(\s*["']?(?:\.{1,2}\/|\.\/)[^"')]+["']?\s*\)\s*;?/g,
+      ""
+    );
+    return out.replace(/^\s*\n/gm, "").trimStart();
+  };
+
   let css = "";
   try {
-    if (fs.existsSync(stylesPath)) css += fs.readFileSync(stylesPath, "utf8");
+    if (fs.existsSync(stylesPath)) css += cleanCss(fs.readFileSync(stylesPath, "utf8"));
   } catch {
     /* ignore */
   }
   for (const f of ["slide-deck.css", "components.css", "tokens.css"]) {
     try {
       const fp = path.join(sharedDir, f);
-      if (fs.existsSync(fp)) css += "\n" + fs.readFileSync(fp, "utf8");
+      if (fs.existsSync(fp)) css += "\n" + cleanCss(fs.readFileSync(fp, "utf8"));
     } catch {
       /* ignore */
     }
@@ -202,6 +228,24 @@ export function generateHTMLWithWarnings(
     template = template.replace(
       /<link\s+rel="stylesheet"\s+href="styles\.css"\s*\/?>/,
       `<style>${css}</style>`
+    );
+  }
+
+  // Promover @imports externos (ej. Google Fonts) a <link> en el <head>
+  // para que sean válidos según la spec CSS.
+  if (externalImports.size > 0) {
+    const links = [...externalImports]
+      .map((url) => {
+        const isFonts = url.includes("fonts.googleapis.com");
+        const preconnects = isFonts
+          ? `  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n`
+          : "";
+        return `${preconnects}  <link rel="stylesheet" href="${url}">`;
+      })
+      .join("\n");
+    template = template.replace(
+      /<\/head>/,
+      `${links}\n</head>`
     );
   }
 
