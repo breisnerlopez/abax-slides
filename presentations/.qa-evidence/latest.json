@@ -1,103 +1,103 @@
 {
-  "runId": "2026-05-26T05-44-11-492Z",
-  "createdAt": "2026-05-26T05:44:11.669Z",
+  "runId": "2026-06-03T19-58-04-382Z",
+  "createdAt": "2026-06-03T19:58:04.566Z",
   "suites": {
     "real-conversation-flow-v2": {
       "entries": [
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "comite-ejecutivo-q2",
-          "projectName": "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z",
-          "dirName": "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z-v1",
+          "projectName": "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z",
+          "dirName": "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z-v1",
           "success": true,
-          "timestamp": "2026-05-26T05:44:11.669Z"
+          "timestamp": "2026-06-03T19:58:04.566Z"
         },
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "incidente-pagos-mayo",
-          "projectName": "incidente-pagos-mayo-2026-05-26T05-44-11-492Z",
-          "dirName": "incidente-pagos-mayo-2026-05-26T05-44-11-492Z-v1",
+          "projectName": "incidente-pagos-mayo-2026-06-03T19-58-04-382Z",
+          "dirName": "incidente-pagos-mayo-2026-06-03T19-58-04-382Z-v1",
           "success": true,
-          "timestamp": "2026-05-26T05:44:11.737Z"
+          "timestamp": "2026-06-03T19:58:04.615Z"
         },
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "roadmap-transformacion-digital",
-          "projectName": "roadmap-transformacion-digital-2026-05-26T05-44-11-492Z",
-          "dirName": "roadmap-transformacion-digital-2026-05-26T05-44-11-492Z-v1",
+          "projectName": "roadmap-transformacion-digital-2026-06-03T19-58-04-382Z",
+          "dirName": "roadmap-transformacion-digital-2026-06-03T19-58-04-382Z-v1",
           "success": true,
-          "timestamp": "2026-05-26T05:44:11.775Z"
+          "timestamp": "2026-06-03T19:58:04.648Z"
         },
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "propuesta-cloud-aws",
-          "projectName": "propuesta-cloud-aws-2026-05-26T05-44-11-492Z",
-          "dirName": "propuesta-cloud-aws-2026-05-26T05-44-11-492Z-v1",
+          "projectName": "propuesta-cloud-aws-2026-06-03T19-58-04-382Z",
+          "dirName": "propuesta-cloud-aws-2026-06-03T19-58-04-382Z-v1",
           "success": true,
-          "timestamp": "2026-05-26T05:44:11.815Z"
+          "timestamp": "2026-06-03T19:58:04.702Z"
         },
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "riesgos-proyecto-sap",
-          "projectName": "riesgos-proyecto-sap-2026-05-26T05-44-11-492Z",
-          "dirName": "riesgos-proyecto-sap-2026-05-26T05-44-11-492Z-v1",
+          "projectName": "riesgos-proyecto-sap-2026-06-03T19-58-04-382Z",
+          "dirName": "riesgos-proyecto-sap-2026-06-03T19-58-04-382Z-v1",
           "success": true,
-          "timestamp": "2026-05-26T05:44:11.868Z"
+          "timestamp": "2026-06-03T19:58:04.747Z"
         },
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "equipos-squads-agiles",
-          "projectName": "equipos-squads-agiles-2026-05-26T05-44-11-492Z",
-          "dirName": "equipos-squads-agiles-2026-05-26T05-44-11-492Z-v1",
+          "projectName": "equipos-squads-agiles-2026-06-03T19-58-04-382Z",
+          "dirName": "equipos-squads-agiles-2026-06-03T19-58-04-382Z-v1",
           "success": true,
-          "timestamp": "2026-05-26T05:44:11.922Z"
+          "timestamp": "2026-06-03T19:58:04.772Z"
         },
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "rollout-migracion-cloud",
-          "projectName": "rollout-migracion-cloud-2026-05-26T05-44-11-492Z",
-          "dirName": "rollout-migracion-cloud-2026-05-26T05-44-11-492Z-v1",
+          "projectName": "rollout-migracion-cloud-2026-06-03T19-58-04-382Z",
+          "dirName": "rollout-migracion-cloud-2026-06-03T19-58-04-382Z-v1",
           "success": true,
-          "timestamp": "2026-05-26T05:44:11.984Z"
+          "timestamp": "2026-06-03T19:58:04.845Z"
         },
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "comite-ejecutivo-q2",
-          "projectName": "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z",
-          "dirName": "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z-v2",
+          "projectName": "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z",
+          "dirName": "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z-v2",
           "success": true,
-          "timestamp": "2026-05-26T05:44:12.087Z"
+          "timestamp": "2026-06-03T19:58:04.930Z"
         },
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "comite-ejecutivo-q2",
-          "projectName": "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z",
-          "dirName": "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z-v3",
+          "projectName": "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z",
+          "dirName": "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z-v3",
           "success": true,
-          "timestamp": "2026-05-26T05:44:12.141Z"
+          "timestamp": "2026-06-03T19:58:04.961Z"
         },
         {
           "suite": "real-conversation-flow-v2",
           "scenario": "comite-ejecutivo-q2",
-          "projectName": "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z",
-          "dirName": "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z-v4",
+          "projectName": "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z",
+          "dirName": "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z-v4",
           "success": true,
-          "timestamp": "2026-05-26T05:44:12.207Z"
+          "timestamp": "2026-06-03T19:58:04.997Z"
         }
       ]
     }
   },
   "dirsCreated": [
-    "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z-v1",
-    "incidente-pagos-mayo-2026-05-26T05-44-11-492Z-v1",
-    "roadmap-transformacion-digital-2026-05-26T05-44-11-492Z-v1",
-    "propuesta-cloud-aws-2026-05-26T05-44-11-492Z-v1",
-    "riesgos-proyecto-sap-2026-05-26T05-44-11-492Z-v1",
-    "equipos-squads-agiles-2026-05-26T05-44-11-492Z-v1",
-    "rollout-migracion-cloud-2026-05-26T05-44-11-492Z-v1",
-    "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z-v2",
-    "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z-v3",
-    "comite-ejecutivo-q2-2026-05-26T05-44-11-492Z-v4"
+    "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z-v1",
+    "incidente-pagos-mayo-2026-06-03T19-58-04-382Z-v1",
+    "roadmap-transformacion-digital-2026-06-03T19-58-04-382Z-v1",
+    "propuesta-cloud-aws-2026-06-03T19-58-04-382Z-v1",
+    "riesgos-proyecto-sap-2026-06-03T19-58-04-382Z-v1",
+    "equipos-squads-agiles-2026-06-03T19-58-04-382Z-v1",
+    "rollout-migracion-cloud-2026-06-03T19-58-04-382Z-v1",
+    "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z-v2",
+    "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z-v3",
+    "comite-ejecutivo-q2-2026-06-03T19-58-04-382Z-v4"
   ],
   "latest": true
 }

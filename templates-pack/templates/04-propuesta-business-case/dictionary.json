@@ -130,14 +130,22 @@
           "key": "Nombre de presentación",
           "concept": "Nombre corto del deck usado en headers de slides 2-13.",
           "type": "text",
-          "examples": ["SSO Corporativo", "Asistente IA N1", "Strangler · Core"],
+          "examples": [
+            "SSO Corporativo",
+            "Asistente IA N1",
+            "Strangler · Core"
+          ],
           "optional": false
         },
         {
           "key": "Iniciativa",
           "concept": "Nombre corto de la iniciativa usado en headers y footers.",
           "type": "text",
-          "examples": ["SSO Corporativo", "Asistente IA N1", "Strangler · Core"],
+          "examples": [
+            "SSO Corporativo",
+            "Asistente IA N1",
+            "Strangler · Core"
+          ],
           "optional": false
         }
       ]
@@ -150,14 +158,20 @@
           "key": "Título navegador",
           "concept": "Título del documento que aparece en la pestaña del navegador.",
           "type": "text",
-          "examples": ["Propuesta · Business case"],
+          "examples": [
+            "Propuesta · Business case"
+          ],
           "optional": true
         },
         {
           "key": "Área / Jefatura",
           "concept": "Área o jefatura responsable que firma la propuesta (brand-mark superior).",
           "type": "text",
-          "examples": ["Tecnología · Seguridad", "Tecnología · Operaciones", "Tecnología · Arquitectura"],
+          "examples": [
+            "Tecnología · Seguridad",
+            "Tecnología · Operaciones",
+            "Tecnología · Arquitectura"
+          ],
           "optional": false
         },
         {
@@ -175,7 +189,11 @@
           "key": "Título de la presentación",
           "concept": "Título principal de la propuesta en la portada.",
           "type": "text",
-          "examples": ["Implementación de<br/>SSO Corporativo", "Automatización<br/>de Soporte N1 con IA", "Migración Core<br/>a Microservicios"],
+          "examples": [
+            "Implementación de<br/>SSO Corporativo",
+            "Automatización<br/>de Soporte N1 con IA",
+            "Migración Core<br/>a Microservicios"
+          ],
           "guidance": "Puede usar <br/> para forzar salto de línea.",
           "optional": false
         },
@@ -194,35 +212,53 @@
           "key": "Nombre de iniciativa",
           "concept": "Nombre completo de la iniciativa que aparece en metadata de portada y en la decisión.",
           "type": "text",
-          "examples": ["SSO Corporativo (Azure AD)", "Asistente IA Mesa de Ayuda", "Strangler Fig · Core Monolito"],
+          "examples": [
+            "SSO Corporativo (Azure AD)",
+            "Asistente IA Mesa de Ayuda",
+            "Strangler Fig · Core Monolito"
+          ],
           "optional": false
         },
         {
           "key": "Área / Equipo",
           "concept": "Equipo responsable de la ejecución (metadata Responsable de portada).",
           "type": "text",
-          "examples": ["Tecnología · Seguridad de Identidad", "Tecnología · Operaciones de Servicio", "Tecnología · Arquitectura"],
+          "examples": [
+            "Tecnología · Seguridad de Identidad",
+            "Tecnología · Operaciones de Servicio",
+            "Tecnología · Arquitectura"
+          ],
           "optional": false
         },
         {
           "key": "Área sponsor",
           "concept": "Sponsor ejecutivo de la iniciativa.",
           "type": "text",
-          "examples": ["CISO", "COO", "CTO"],
+          "examples": [
+            "CISO",
+            "COO",
+            "CTO"
+          ],
           "optional": false
         },
         {
           "key": "Clasificación del documento",
           "concept": "Clasificación / audiencia del documento en footer de portada.",
           "type": "text",
-          "examples": ["Confidencial · Comité directivo", "Confidencial · Comité de operaciones", "Confidencial · Comité técnico"],
+          "examples": [
+            "Confidencial · Comité directivo",
+            "Confidencial · Comité de operaciones",
+            "Confidencial · Comité técnico"
+          ],
           "optional": false
         },
         {
           "key": "Pie del documento",
           "concept": "Texto del pie derecho del footer de portada.",
           "type": "text",
-          "examples": ["Documento ejecutivo interno"],
+          "examples": [
+            "Documento ejecutivo interno"
+          ],
           "optional": true
         }
       ]
@@ -235,14 +271,18 @@
           "key": "Eyebrow Slide 2",
           "concept": "Eyebrow superior de la slide 2.",
           "type": "text",
-          "examples": ["02 · Problema actual"],
+          "examples": [
+            "02 · Problema actual"
+          ],
           "optional": true
         },
         {
           "key": "Título Slide 2",
           "concept": "Título de la slide 2.",
           "type": "text",
-          "examples": ["Problema actual"],
+          "examples": [
+            "Problema actual"
+          ],
           "optional": true
         },
         {
@@ -321,14 +361,18 @@
           "key": "Eyebrow Slide 3",
           "concept": "Eyebrow superior de la slide 3.",
           "type": "text",
-          "examples": ["03 · Impacto en negocio"],
+          "examples": [
+            "03 · Impacto en negocio"
+          ],
           "optional": true
         },
         {
           "key": "Título Slide 3",
           "concept": "Título de la slide 3.",
           "type": "text",
-          "examples": ["Impacto en el negocio"],
+          "examples": [
+            "Impacto en el negocio"
+          ],
           "optional": true
         },
         {
@@ -390,35 +434,55 @@
           "key": "Costo estimado actual",
           "concept": "Costo recurrente del estado actual (KPI primary).",
           "type": "text",
-          "examples": ["S/ 380.000 / año", "S/ 1.2M / año", "S/ 1.8M / año (productividad perdida)"],
+          "examples": [
+            "S/ 380.000 / año",
+            "S/ 1.2M / año",
+            "S/ 1.8M / año (productividad perdida)"
+          ],
           "optional": false
         },
         {
           "key": "Métrica de referencia",
           "concept": "Fuente o métrica de referencia que respalda los KPIs de impacto.",
           "type": "text",
-          "examples": ["Reporte mensual TI", "Reporte ticketera", "Pipeline CI/CD"],
+          "examples": [
+            "Reporte mensual TI",
+            "Reporte ticketera",
+            "Pipeline CI/CD"
+          ],
           "optional": false
         },
         {
           "key": "Dimensión 1",
           "concept": "Primera dimensión donde se concentra el impacto (en callout Lectura).",
           "type": "text",
-          "examples": ["Operación", "Operación", "Tecnología"],
+          "examples": [
+            "Operación",
+            "Operación",
+            "Tecnología"
+          ],
           "optional": false
         },
         {
           "key": "Dimensión 2",
           "concept": "Segunda dimensión donde se concentra el impacto.",
           "type": "text",
-          "examples": ["Soporte", "Personas", "Operación"],
+          "examples": [
+            "Soporte",
+            "Personas",
+            "Operación"
+          ],
           "optional": false
         },
         {
           "key": "Costo",
           "concept": "Costo recurrente resumido en la frase de Lectura (callout) y slide 12 express.",
           "type": "text",
-          "examples": ["S/ 380k/año", "S/ 1.2M/año", "S/ 1.8M/año"],
+          "examples": [
+            "S/ 380k/año",
+            "S/ 1.2M/año",
+            "S/ 1.8M/año"
+          ],
           "optional": false
         }
       ]
@@ -431,14 +495,18 @@
           "key": "Eyebrow Slide 4",
           "concept": "Eyebrow superior de la slide 4.",
           "type": "text",
-          "examples": ["04 · Objetivo de la propuesta"],
+          "examples": [
+            "04 · Objetivo de la propuesta"
+          ],
           "optional": true
         },
         {
           "key": "Título Slide 4",
           "concept": "Título de la slide 4.",
           "type": "text",
-          "examples": ["Objetivo de la propuesta"],
+          "examples": [
+            "Objetivo de la propuesta"
+          ],
           "optional": true
         },
         {
@@ -528,14 +596,18 @@
           "key": "Eyebrow Slide 5",
           "concept": "Eyebrow superior de la slide 5.",
           "type": "text",
-          "examples": ["05 · Solución propuesta"],
+          "examples": [
+            "05 · Solución propuesta"
+          ],
           "optional": true
         },
         {
           "key": "Título Slide 5",
           "concept": "Título de la slide 5.",
           "type": "text",
-          "examples": ["Solución propuesta"],
+          "examples": [
+            "Solución propuesta"
+          ],
           "optional": true
         },
         {
@@ -614,28 +686,40 @@
           "key": "Eyebrow Slide 6",
           "concept": "Eyebrow superior de la slide 6.",
           "type": "text",
-          "examples": ["06 · Opciones evaluadas"],
+          "examples": [
+            "06 · Opciones evaluadas"
+          ],
           "optional": true
         },
         {
           "key": "Título Slide 6",
           "concept": "Título de la slide 6.",
           "type": "text",
-          "examples": ["Comparativa de alternativas"],
+          "examples": [
+            "Comparativa de alternativas"
+          ],
           "optional": true
         },
         {
           "key": "Ventaja",
           "concept": "Ventaja principal de cada opción evaluada (A, B, C).",
           "type": "text",
-          "examples": ["Sin inversión", "Reduce 40% tickets", "Habilita escala y agilidad"],
+          "examples": [
+            "Sin inversión",
+            "Reduce 40% tickets",
+            "Habilita escala y agilidad"
+          ],
           "optional": false
         },
         {
           "key": "Desventaja",
           "concept": "Desventaja principal de cada opción evaluada.",
           "type": "text",
-          "examples": ["Riesgo creciente", "Backlog crece", "Deuda crece"],
+          "examples": [
+            "Riesgo creciente",
+            "Backlog crece",
+            "Deuda crece"
+          ],
           "optional": false
         }
       ]
@@ -648,70 +732,106 @@
           "key": "Eyebrow Slide 7",
           "concept": "Eyebrow superior de la slide 7.",
           "type": "text",
-          "examples": ["07 · Beneficios esperados"],
+          "examples": [
+            "07 · Beneficios esperados"
+          ],
           "optional": true
         },
         {
           "key": "Título Slide 7",
           "concept": "Título de la slide 7.",
           "type": "text",
-          "examples": ["Beneficios esperados"],
+          "examples": [
+            "Beneficios esperados"
+          ],
           "optional": true
         },
         {
           "key": "Indicador",
           "concept": "Indicador (KPI) de cada beneficio (kpi__value + columna tabla).",
           "type": "text",
-          "examples": ["Tickets/mes", "Tasa autoresolución", "Min/deploy"],
+          "examples": [
+            "Tickets/mes",
+            "Tasa autoresolución",
+            "Min/deploy"
+          ],
           "optional": false
         },
         {
           "key": "Meta esperada",
           "concept": "Meta esperada de cada beneficio (kpi__meta).",
           "type": "text",
-          "examples": ["−70% en 90 días", "60%", "<30 min"],
+          "examples": [
+            "−70% en 90 días",
+            "60%",
+            "<30 min"
+          ],
           "optional": false
         },
         {
           "key": "Beneficio 1",
           "concept": "Nombre del beneficio 1 en la tabla.",
           "type": "text",
-          "examples": ["−70% tickets claves", "Automat. N1", "Time-to-deploy"],
+          "examples": [
+            "−70% tickets claves",
+            "Automat. N1",
+            "Time-to-deploy"
+          ],
           "optional": false
         },
         {
           "key": "Beneficio 2",
           "concept": "Nombre del beneficio 2 en la tabla.",
           "type": "text",
-          "examples": ["MTTR provisión", "TMR Top 100", "Releases/mes"],
+          "examples": [
+            "MTTR provisión",
+            "TMR Top 100",
+            "Releases/mes"
+          ],
           "optional": false
         },
         {
           "key": "Beneficio 3",
           "concept": "Nombre del beneficio 3 en la tabla.",
           "type": "text",
-          "examples": ["Hallazgos cerrados", "FTE liberados", "Squads autónomos"],
+          "examples": [
+            "Hallazgos cerrados",
+            "FTE liberados",
+            "Squads autónomos"
+          ],
           "optional": false
         },
         {
           "key": "Beneficio 4",
           "concept": "Nombre del beneficio 4 en la tabla.",
           "type": "text",
-          "examples": ["Trazabilidad SSO", "Satisfacción", "Downtime"],
+          "examples": [
+            "Trazabilidad SSO",
+            "Satisfacción",
+            "Downtime"
+          ],
           "optional": false
         },
         {
           "key": "Meta",
           "concept": "Meta cuantitativa de cada beneficio en la tabla.",
           "type": "text",
-          "examples": ["−70%", "60%", "<30 min"],
+          "examples": [
+            "−70%",
+            "60%",
+            "<30 min"
+          ],
           "optional": false
         },
         {
           "key": "Método",
           "concept": "Método o fuente con que se mide cada beneficio.",
           "type": "text",
-          "examples": ["Reporte mesa ayuda", "Reporte ticketera", "Pipeline CI/CD"],
+          "examples": [
+            "Reporte mesa ayuda",
+            "Reporte ticketera",
+            "Pipeline CI/CD"
+          ],
           "optional": false
         }
       ]
@@ -724,56 +844,84 @@
           "key": "Eyebrow Slide 8",
           "concept": "Eyebrow superior de la slide 8.",
           "type": "text",
-          "examples": ["08 · Plan de implementación"],
+          "examples": [
+            "08 · Plan de implementación"
+          ],
           "optional": true
         },
         {
           "key": "Título Slide 8",
           "concept": "Título de la slide 8.",
           "type": "text",
-          "examples": ["Plan de implementación"],
+          "examples": [
+            "Plan de implementación"
+          ],
           "optional": true
         },
         {
           "key": "Análisis / diseño",
           "concept": "Nombre de la Fase 1 en el timeline.",
           "type": "text",
-          "examples": ["Diseño técnico", "POC y selección de proveedor", "Roadmap de dominios"],
+          "examples": [
+            "Diseño técnico",
+            "POC y selección de proveedor",
+            "Roadmap de dominios"
+          ],
           "optional": false
         },
         {
           "key": "Construcción / configuración",
           "concept": "Nombre de la Fase 2 en el timeline.",
           "type": "text",
-          "examples": ["Azure AD setup", "Pipeline RAG", "Plataforma K8s + Gateway"],
+          "examples": [
+            "Azure AD setup",
+            "Pipeline RAG",
+            "Plataforma K8s + Gateway"
+          ],
           "optional": false
         },
         {
           "key": "Piloto / validación",
           "concept": "Nombre de la Fase 3 en el timeline.",
           "type": "text",
-          "examples": ["Piloto 4 sistemas", "Piloto TI", "Extracción Cuentas"],
+          "examples": [
+            "Piloto 4 sistemas",
+            "Piloto TI",
+            "Extracción Cuentas"
+          ],
           "optional": false
         },
         {
           "key": "Despliegue / cierre",
           "concept": "Nombre de la Fase 4 en el timeline.",
           "type": "text",
-          "examples": ["Rollout 8 sistemas", "Rollout completo", "Extracción dominios restantes"],
+          "examples": [
+            "Rollout 8 sistemas",
+            "Rollout completo",
+            "Extracción dominios restantes"
+          ],
           "optional": false
         },
         {
           "key": "Duración",
           "concept": "Duración de la fase en el timeline (texto bajo el título de la fase).",
           "type": "text",
-          "examples": ["3 sem", "8 sem", "12 sem"],
+          "examples": [
+            "3 sem",
+            "8 sem",
+            "12 sem"
+          ],
           "optional": false
         },
         {
           "key": "Responsable",
           "concept": "Responsable o equipo a cargo de la fase / riesgo.",
           "type": "text",
-          "examples": ["Arquitectura", "Plataforma", "Seguridad"],
+          "examples": [
+            "Arquitectura",
+            "Plataforma",
+            "Seguridad"
+          ],
           "optional": false
         },
         {
@@ -791,7 +939,11 @@
           "key": "Entregable",
           "concept": "Entregable que cierra cada fase.",
           "type": "text",
-          "examples": ["Diseño aprobado", "POC validado", "Roadmap dominios"],
+          "examples": [
+            "Diseño aprobado",
+            "POC validado",
+            "Roadmap dominios"
+          ],
           "optional": false
         }
       ]
@@ -804,14 +956,18 @@
           "key": "Eyebrow Slide 9",
           "concept": "Eyebrow superior de la slide 9.",
           "type": "text",
-          "examples": ["09 · Riesgos"],
+          "examples": [
+            "09 · Riesgos"
+          ],
           "optional": true
         },
         {
           "key": "Título Slide 9",
           "concept": "Título de la slide 9.",
           "type": "text",
-          "examples": ["Riesgos de la propuesta"],
+          "examples": [
+            "Riesgos de la propuesta"
+          ],
           "optional": true
         },
         {
@@ -890,21 +1046,29 @@
           "key": "Eyebrow Slide 10",
           "concept": "Eyebrow superior de la slide 10.",
           "type": "text",
-          "examples": ["10 · Decisión requerida"],
+          "examples": [
+            "10 · Decisión requerida"
+          ],
           "optional": true
         },
         {
           "key": "Título Slide 10",
           "concept": "Título de la slide 10.",
           "type": "text",
-          "examples": ["Decisión requerida"],
+          "examples": [
+            "Decisión requerida"
+          ],
           "optional": true
         },
         {
           "key": "Nivel de prioridad solicitado",
           "concept": "Nivel de prioridad solicitado para la iniciativa.",
           "type": "text",
-          "examples": ["Alta · vinculada a auditoría", "Alta", "Alta · estratégica"],
+          "examples": [
+            "Alta · vinculada a auditoría",
+            "Alta",
+            "Alta · estratégica"
+          ],
           "optional": false
         },
         {
@@ -933,7 +1097,11 @@
           "key": "ROI / horizonte",
           "concept": "Retorno esperado y horizonte de payback.",
           "type": "text",
-          "examples": ["Payback 14 meses", "Payback 9 meses", "Payback 18 meses"],
+          "examples": [
+            "Payback 14 meses",
+            "Payback 9 meses",
+            "Payback 18 meses"
+          ],
           "optional": false
         },
         {
@@ -957,28 +1125,42 @@
           "key": "Nombre",
           "concept": "Nombre corto de la iniciativa para la portada express.",
           "type": "text",
-          "examples": ["SSO Corporativo", "Asistente IA N1", "Strangler · Core"],
+          "examples": [
+            "SSO Corporativo",
+            "Asistente IA N1",
+            "Strangler · Core"
+          ],
           "optional": false
         },
         {
           "key": "Área",
           "concept": "Área responsable, en versión corta (portada express).",
           "type": "text",
-          "examples": ["Seguridad de Identidad", "Operaciones de Servicio", "Arquitectura"],
+          "examples": [
+            "Seguridad de Identidad",
+            "Operaciones de Servicio",
+            "Arquitectura"
+          ],
           "optional": false
         },
         {
           "key": "Sponsor",
           "concept": "Sponsor (rol corto) para portada express y decisión express.",
           "type": "text",
-          "examples": ["CISO", "COO", "CTO"],
+          "examples": [
+            "CISO",
+            "COO",
+            "CTO"
+          ],
           "optional": false
         },
         {
           "key": "Título Slide 12",
           "concept": "Título de la slide 12 express (síntesis problema/solución/beneficios).",
           "type": "text",
-          "examples": ["Problema, solución y beneficios"],
+          "examples": [
+            "Problema, solución y beneficios"
+          ],
           "optional": true
         },
         {
@@ -1029,14 +1211,20 @@
           "key": "Indicador / meta",
           "concept": "Indicador o meta de soporte al beneficio principal (muted bajo callout verde).",
           "type": "text",
-          "examples": ["Hallazgos cerrados", "Autoresolución 60%", "6 dominios extraídos"],
+          "examples": [
+            "Hallazgos cerrados",
+            "Autoresolución 60%",
+            "6 dominios extraídos"
+          ],
           "optional": false
         },
         {
           "key": "Título Slide 13",
           "concept": "Título de la slide 13 express (decisión).",
           "type": "text",
-          "examples": ["Decisión requerida"],
+          "examples": [
+            "Decisión requerida"
+          ],
           "optional": true
         },
         {

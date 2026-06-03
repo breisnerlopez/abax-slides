@@ -1,54 +1,18 @@
 # Reporte de Validación de Calidad
 
-## comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v1
+## comite-ejecutivo-q2-2026-06-03T19-58-03-631Z-v1
 
 ✅ **Estado: VÁLIDO**
 
 ### Estadísticas
-- Placeholders totales: 88
-- Placeholders reemplazados: 88
+- Placeholders totales: 93
+- Placeholders reemplazados: 93
 - Placeholders restantes: 0
 - Tasa de reemplazo: 100%
 
 ---
 
-## incidente-pagos-mayo-2026-05-26T05-43-24-480Z-v1
-
-✅ **Estado: VÁLIDO**
-
-### Estadísticas
-- Placeholders totales: 90
-- Placeholders reemplazados: 90
-- Placeholders restantes: 0
-- Tasa de reemplazo: 100%
-
----
-
-## roadmap-transformacion-digital-2026-05-26T05-43-24-480Z-v1
-
-✅ **Estado: VÁLIDO**
-
-### Estadísticas
-- Placeholders totales: 86
-- Placeholders reemplazados: 86
-- Placeholders restantes: 0
-- Tasa de reemplazo: 100%
-
----
-
-## propuesta-cloud-aws-2026-05-26T05-43-24-480Z-v1
-
-✅ **Estado: VÁLIDO**
-
-### Estadísticas
-- Placeholders totales: 101
-- Placeholders reemplazados: 101
-- Placeholders restantes: 0
-- Tasa de reemplazo: 100%
-
----
-
-## riesgos-proyecto-sap-2026-05-26T05-43-24-480Z-v1
+## incidente-pagos-mayo-2026-06-03T19-58-03-631Z-v1
 
 ✅ **Estado: VÁLIDO**
 
@@ -60,61 +24,61 @@
 
 ---
 
-## equipos-squads-agiles-2026-05-26T05-43-24-480Z-v1
+## roadmap-transformacion-digital-2026-06-03T19-58-03-631Z-v1
 
 ✅ **Estado: VÁLIDO**
 
 ### Estadísticas
-- Placeholders totales: 66
-- Placeholders reemplazados: 66
+- Placeholders totales: 89
+- Placeholders reemplazados: 89
 - Placeholders restantes: 0
 - Tasa de reemplazo: 100%
 
 ---
 
-## rollout-migracion-cloud-2026-05-26T05-43-24-480Z-v1
+## propuesta-cloud-aws-2026-06-03T19-58-03-631Z-v1
 
 ✅ **Estado: VÁLIDO**
 
 ### Estadísticas
-- Placeholders totales: 111
-- Placeholders reemplazados: 111
+- Placeholders totales: 104
+- Placeholders reemplazados: 104
 - Placeholders restantes: 0
 - Tasa de reemplazo: 100%
 
 ---
 
-## comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v2
+## riesgos-proyecto-sap-2026-06-03T19-58-03-631Z-v1
 
 ✅ **Estado: VÁLIDO**
 
 ### Estadísticas
-- Placeholders totales: 88
-- Placeholders reemplazados: 88
+- Placeholders totales: 95
+- Placeholders reemplazados: 95
 - Placeholders restantes: 0
 - Tasa de reemplazo: 100%
 
 ---
 
-## comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v3
+## equipos-squads-agiles-2026-06-03T19-58-03-631Z-v1
 
 ✅ **Estado: VÁLIDO**
 
 ### Estadísticas
-- Placeholders totales: 88
-- Placeholders reemplazados: 88
+- Placeholders totales: 69
+- Placeholders reemplazados: 69
 - Placeholders restantes: 0
 - Tasa de reemplazo: 100%
 
 ---
 
-## comite-ejecutivo-q2-2026-05-26T05-43-24-480Z-v4
+## rollout-migracion-cloud-2026-06-03T19-58-03-631Z-v1
 
 ✅ **Estado: VÁLIDO**
 
 ### Estadísticas
-- Placeholders totales: 88
-- Placeholders reemplazados: 88
+- Placeholders totales: 114
+- Placeholders reemplazados: 114
 - Placeholders restantes: 0
 - Tasa de reemplazo: 100%
 
@@ -122,7 +86,7 @@
 
 ## Resumen
 
-- Total presentaciones: 10
+- Total presentaciones: 7
 - Total errores: 0
 - Total advertencias: 0
 - Estado general: ✅ TODAS VÁLIDAS

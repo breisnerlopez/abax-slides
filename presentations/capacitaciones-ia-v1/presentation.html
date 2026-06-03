@@ -3,20 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1280" />
-  <title>Plantilla 04 — Propuesta / Business Case</title>
-  <style>/* Plantilla 04 — Propuesta / Business Case */
-@import url("../../shared/slide-deck.css");
-@import url("../../shared/components.css");
-
-/* =========================================================
-   Slide deck — layout, navegación, impresión
-   ========================================================= */
-
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
-@import url("./tokens.css");
-
+  <title>Propuesta · Business case</title>
+  <style>
 * { box-sizing: border-box; }
-
 html, body {
   margin: 0;
   padding: 0;
@@ -27,7 +16,13 @@ html, body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-
+/* ---------- Reset tipográfico (evita márgenes default del navegador) ---------- */
+.slide h1, .slide h2, .slide h3, .slide h4, .slide h5, .slide h6,
+.slide p, .slide blockquote, .slide figure, .slide ul, .slide ol, .slide dl {
+  margin: 0;
+  padding: 0;
+}
+.slide ul, .slide ol { list-style-position: inside; }
 /* ---------- Deck container ---------- */
 .deck {
   display: flex;
@@ -36,7 +31,6 @@ html, body {
   gap: 28px;
   padding: 32px 0 96px;
 }
-
 /* ---------- Slide canvas ---------- */
 .slide {
   position: relative;
@@ -49,7 +43,6 @@ html, body {
   flex-direction: column;
   color: var(--ink);
 }
-
 .slide__header,
 .slide__footer {
   flex: 0 0 auto;
@@ -65,7 +58,6 @@ html, body {
 }
 .slide__header { border-bottom: 1px solid var(--line); }
 .slide__footer { border-top: 1px solid var(--line); }
-
 .slide__header .brand-mark {
   display: inline-flex; align-items: center; gap: 10px;
   color: var(--ink);
@@ -76,7 +68,6 @@ html, body {
   background: var(--brand);
   display: inline-block;
 }
-
 .slide__body {
   flex: 1 1 auto;
   padding: 36px var(--slide-pad-x);
@@ -85,10 +76,19 @@ html, body {
   gap: 22px;
   min-height: 0;
 }
-
+/* Fallback de scroll: solo en modo navegación (cuando el deck
+   se ve scrolleado todo seguido en el navegador). En modo
+   presentación (body.deck-mode-present) y en impresión/PDF el
+   slide vuelve a comportarse como lienzo fijo y el contenido
+   que excede se recorta — porque no hay nada que rescatable
+   visualmente cuando se proyecta. */
+.slide__body { overflow-y: auto; }
+body.deck-mode-present .slide__body { overflow-y: hidden; }
+@media print {
+  .slide__body { overflow-y: hidden; }
+}
 /* Body sin gaps cuando un componente full-bleed lo necesite */
 .slide__body--flush { padding: 0; gap: 0; }
-
 /* ---------- Slide titulares ---------- */
 .eyebrow {
   font-family: var(--font-mono);
@@ -130,7 +130,6 @@ html, body {
 .section-title .section-title__rule {
   flex: 1; height: 1px; background: var(--line);
 }
-
 /* ---------- Deck navigator (oculto al imprimir) ---------- */
 .deck-nav {
   position: fixed;
@@ -170,7 +169,6 @@ html, body {
   cursor: pointer;
   height: 28px;
 }
-
 /* ---------- Modo "presentación" (un slide a la vez) ---------- */
 body.deck-mode-present {
   background: oklch(0.12 0.005 250);
@@ -186,7 +184,6 @@ body.deck-mode-present .slide.is-active {
   /* escalar para encajar en viewport */
   transform-origin: center center;
 }
-
 /* ---------- Impresión / PDF ---------- */
 @page {
   size: 13.333in 7.5in;
@@ -207,23 +204,6 @@ body.deck-mode-present .slide.is-active {
   .slide:last-child { page-break-after: auto; }
 }
 
-/* =========================================================
-   Componentes reutilizables
-   - Portada            .cover
-   - KPI cards          .kpi-grid / .kpi
-   - Tabla ejecutiva    .exec-table
-   - Semáforos          .dot / .chip
-   - Timeline           .timeline
-   - Roadmap            .roadmap
-   - Matriz de riesgos  .risk-matrix
-   - Checklist          .checklist
-   - Decisión           .decision
-   - Plan de acción     .action-plan
-   - Diagrama arq.      .arch
-   - Mensaje ejecutivo  .exec-message
-   ========================================================= */
-
-/* ---------- Layout helpers ---------- */
 .grid           { display: grid; gap: 16px; }
 .grid-2         { grid-template-columns: repeat(2, 1fr); }
 .grid-3         { grid-template-columns: repeat(3, 1fr); }
@@ -240,7 +220,6 @@ body.deck-mode-present .slide.is-active {
 .fill           { flex: 1 1 0; min-width: 0; }
 .muted          { color: var(--ink-3); }
 .mono           { font-family: var(--font-mono); }
-
 /* =========================================================
    Portada
    ========================================================= */
@@ -305,7 +284,6 @@ body.deck-mode-present .slide.is-active {
   height: 4px;
   background: var(--brand);
 }
-
 /* =========================================================
    KPI cards
    ========================================================= */
@@ -314,7 +292,6 @@ body.deck-mode-present .slide.is-active {
 .kpi-grid.kpi-grid--4 { grid-template-columns: repeat(4, 1fr); }
 .kpi-grid.kpi-grid--5 { grid-template-columns: repeat(5, 1fr); }
 .kpi-grid.kpi-grid--6 { grid-template-columns: repeat(6, 1fr); }
-
 .kpi {
   background: var(--surface-2);
   border: 1px solid var(--line);
@@ -345,7 +322,6 @@ body.deck-mode-present .slide.is-active {
 .kpi--green  { background: var(--green-soft); border-color: oklch(0.85 0.07 150); }
 .kpi--amber  { background: var(--amber-soft); border-color: oklch(0.88 0.08 75); }
 .kpi--red    { background: var(--red-soft);   border-color: oklch(0.85 0.08 25); }
-
 /* Variante "primary" — KPI ejecutivo destacado */
 .kpi--primary {
   background: var(--brand);
@@ -355,7 +331,6 @@ body.deck-mode-present .slide.is-active {
 .kpi--primary .kpi__label { color: oklch(0.99 0.005 250 / 0.7); }
 .kpi--primary .kpi__value { color: var(--brand-ink); font-size: 44px; }
 .kpi--primary .kpi__meta  { color: oklch(0.99 0.005 250 / 0.8); }
-
 /* =========================================================
    Tabla ejecutiva
    ========================================================= */
@@ -398,7 +373,6 @@ body.deck-mode-present .slide.is-active {
   border: 1px solid var(--line);
 }
 .exec-table--card thead th { background: var(--surface-2); }
-
 /* =========================================================
    Semáforos (estado)
    ========================================================= */
@@ -414,7 +388,6 @@ body.deck-mode-present .slide.is-active {
 .dot--green { background: var(--green); box-shadow: 0 0 0 3px oklch(from var(--green) l c h / 0.18); }
 .dot--amber { background: var(--amber); box-shadow: 0 0 0 3px oklch(from var(--amber) l c h / 0.20); }
 .dot--red   { background: var(--red);   box-shadow: 0 0 0 3px oklch(from var(--red)   l c h / 0.18); }
-
 .chip {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--font-mono);
@@ -448,7 +421,6 @@ body.deck-mode-present .slide.is-active {
   border-color: var(--ink);
 }
 .chip--solid::before { background: var(--surface); }
-
 /* Barra de progreso */
 .progress {
   position: relative;
@@ -467,7 +439,6 @@ body.deck-mode-present .slide.is-active {
 .progress--green .progress__fill { background: var(--green); }
 .progress--amber .progress__fill { background: var(--amber); }
 .progress--red   .progress__fill { background: var(--red); }
-
 .progress-row { display: flex; align-items: center; gap: 12px; }
 .progress-row .progress { flex: 1; }
 .progress-row .progress-row__val {
@@ -476,7 +447,6 @@ body.deck-mode-present .slide.is-active {
   color: var(--ink-2);
   min-width: 38px; text-align: right;
 }
-
 /* =========================================================
    Timeline (horizontal y vertical)
    ========================================================= */
@@ -529,7 +499,6 @@ body.deck-mode-present .slide.is-active {
 }
 .timeline__title { font-size: var(--t-body); font-weight: 500; margin: 4px 0; }
 .timeline__desc  { font-size: var(--t-small); color: var(--ink-2); }
-
 /* Timeline vertical */
 .timeline--v { padding-left: 18px; }
 .timeline--v .timeline__step {
@@ -547,7 +516,6 @@ body.deck-mode-present .slide.is-active {
   border-radius: 999px;
 }
 .timeline--v .timeline__step.is-done .timeline__node { background: var(--ink); }
-
 /* =========================================================
    Roadmap (Gantt simple)
    ========================================================= */
@@ -578,7 +546,6 @@ body.deck-mode-present .slide.is-active {
 .roadmap__row:last-child { border-bottom: 0; }
 .roadmap__name { font-weight: 500; color: var(--ink); font-size: var(--t-body); }
 .roadmap__name small { display: block; color: var(--ink-3); font-weight: 400; font-size: var(--t-small); margin-top: 2px; }
-
 .roadmap__track {
   position: relative;
   height: 28px;
@@ -615,7 +582,6 @@ body.deck-mode-present .slide.is-active {
 .roadmap__bar--amber { background: var(--amber); color: oklch(0.20 0.05 75); }
 .roadmap__bar--red   { background: var(--red); }
 .roadmap__bar--ghost { background: oklch(0.92 0.005 250); color: var(--ink-2); }
-
 /* =========================================================
    Matriz de riesgos 3x3
    ========================================================= */
@@ -647,7 +613,6 @@ body.deck-mode-present .slide.is-active {
   font-weight: 500;
 }
 .risk-matrix__axis-y { writing-mode: vertical-rl; transform: rotate(180deg); padding: 4px; }
-
 .risk-cell {
   background: var(--surface-2);
   border: 1px solid var(--line);
@@ -662,7 +627,6 @@ body.deck-mode-present .slide.is-active {
 .risk-cell--low    { background: var(--green-soft); border-color: oklch(0.85 0.07 150); }
 .risk-cell--med    { background: var(--amber-soft); border-color: oklch(0.88 0.08 75); }
 .risk-cell--high   { background: var(--red-soft);   border-color: oklch(0.85 0.08 25); }
-
 .risk-cell__label {
   font-family: var(--font-mono);
   font-size: var(--t-micro);
@@ -686,7 +650,6 @@ body.deck-mode-present .slide.is-active {
   border-radius: 999px;
   background: var(--ink);
 }
-
 /* =========================================================
    Checklist
    ========================================================= */
@@ -722,7 +685,6 @@ body.deck-mode-present .slide.is-active {
 .check-box.is-warn::after    { content: "!"; }
 .check-box.is-blocked { background: var(--red); border-color: var(--red); }
 .check-box.is-blocked::after { content: "×"; }
-
 .checklist__label small {
   display: block;
   color: var(--ink-3);
@@ -735,7 +697,6 @@ body.deck-mode-present .slide.is-active {
   color: var(--ink-3);
   white-space: nowrap;
 }
-
 /* =========================================================
    Decisión requerida
    ========================================================= */
@@ -793,7 +754,6 @@ body.deck-mode-present .slide.is-active {
   padding: 6px 10px;
   border-radius: var(--r-1);
 }
-
 /* =========================================================
    Plan de acción
    ========================================================= */
@@ -827,7 +787,6 @@ body.deck-mode-present .slide.is-active {
   margin-right: 10px;
   vertical-align: middle;
 }
-
 /* =========================================================
    Diagrama de arquitectura (bloques + flujos)
    ========================================================= */
@@ -876,7 +835,6 @@ body.deck-mode-present .slide.is-active {
 .arch-node--primary .arch-node__meta { color: color-mix(in oklab, var(--brand-ink) 78%, transparent); }
 .arch-node--accent { background: var(--accent-soft); border-color: color-mix(in oklab, var(--accent) 35%, var(--line-2)); }
 .arch-node--ghost  { background: var(--surface); border-style: dashed; }
-
 .arch__layer-label {
   position: absolute;
   left: -8px; top: 16px;
@@ -889,7 +847,6 @@ body.deck-mode-present .slide.is-active {
   white-space: nowrap;
 }
 .arch__layer { position: relative; padding-left: 110px; }
-
 .arch__arrow {
   height: 26px;
   display: grid;
@@ -900,7 +857,6 @@ body.deck-mode-present .slide.is-active {
   letter-spacing: var(--tracking-meta);
 }
 .arch__arrow::after { content: "↓"; font-size: 18px; color: var(--ink-2); }
-
 /* Variante compacta — para slides con muchas capas o que comparten espacio */
 .arch--compact { gap: 12px; }
 .arch--compact .arch-node { padding: 10px 12px 9px; gap: 4px; }
@@ -909,7 +865,6 @@ body.deck-mode-present .slide.is-active {
 .arch--compact .arch__arrow { height: 14px; }
 .arch--compact .arch__arrow::after { font-size: 14px; }
 .arch--compact .arch__layer-label { top: 12px; }
-
 /* =========================================================
    Mensaje ejecutivo (cierre)
    ========================================================= */
@@ -934,7 +889,6 @@ body.deck-mode-present .slide.is-active {
   font-family: var(--font-mono);
   font-size: 0.85em;
 }
-
 /* =========================================================
    Bloque genérico (callout, sidebar info)
    ========================================================= */
@@ -961,7 +915,6 @@ body.deck-mode-present .slide.is-active {
 .callout--green  { background: var(--green-soft);  border-color: oklch(0.85 0.07 150); }
 .callout--amber  { background: var(--amber-soft);  border-color: oklch(0.88 0.08 75); }
 .callout--red    { background: var(--red-soft);    border-color: oklch(0.85 0.08 25); }
-
 /* Bloques fact small */
 .fact-list {
   display: grid;
@@ -986,7 +939,6 @@ body.deck-mode-present .slide.is-active {
   padding-top: 2px;
 }
 .fact__v { color: var(--ink); font-size: var(--t-body); }
-
 /* Pill button for "express" tag etc */
 .tag {
   font-family: var(--font-mono);
@@ -1002,7 +954,6 @@ body.deck-mode-present .slide.is-active {
   color: var(--ink-3);
   border: 1px solid var(--line-2);
 }
-
 /* Section divider header (uso en slides 2-col) */
 .panel {
   background: var(--surface-2);
@@ -1021,22 +972,15 @@ body.deck-mode-present .slide.is-active {
   margin: 0;
 }
 
-/* =========================================================
-   Design tokens — Pack de plantillas ejecutivas
-   Editar aquí para cambiar la apariencia de TODAS las plantillas
-   ========================================================= */
-
 :root {
   /* ---------- Tipografía ---------- */
   --font-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, sans-serif;
   --font-mono: "IBM Plex Mono", "Menlo", "Courier New", monospace;
-
   /* ---------- Lienzo del slide (16:9) ---------- */
   --slide-w: 1280px;
   --slide-h: 720px;
   --slide-pad-x: 64px;
   --slide-pad-y: 48px;
-
   /* ---------- Color: tinta y superficies ---------- */
   --ink:        oklch(0.18 0.015 250);   /* texto principal */
   --ink-2:      oklch(0.32 0.015 250);   /* texto secundario */
@@ -1047,13 +991,11 @@ body.deck-mode-present .slide.is-active {
   --surface:    oklch(0.995 0.002 250);  /* fondo del slide */
   --surface-2:  oklch(0.975 0.004 250);  /* fondo de tarjetas */
   --surface-3:  oklch(0.945 0.006 250);  /* fondo de filas / chips */
-
   /* ---------- Color: marca + acento ---------- */
   --brand:      oklch(0.28 0.05 255);    /* navy ejecutivo */
   --brand-ink:  oklch(0.99 0.002 250);   /* tinta sobre brand */
   --accent:     oklch(0.55 0.13 250);    /* azul acción */
   --accent-soft:oklch(0.95 0.03 250);
-
   /* ---------- Semáforos ---------- */
   --green:        oklch(0.60 0.14 150);
   --green-soft:   oklch(0.95 0.04 150);
@@ -1063,7 +1005,6 @@ body.deck-mode-present .slide.is-active {
   --red-soft:     oklch(0.95 0.04 25);
   --grey:         oklch(0.65 0.008 250);
   --grey-soft:    oklch(0.94 0.005 250);
-
   /* ---------- Radios y sombras ---------- */
   --r-1: 3px;
   --r-2: 6px;
@@ -1072,7 +1013,6 @@ body.deck-mode-present .slide.is-active {
               0 2px 6px oklch(0.18 0.015 250 / 0.04);
   --shadow-2: 0 2px 6px oklch(0.18 0.015 250 / 0.08),
               0 8px 24px oklch(0.18 0.015 250 / 0.06);
-
   /* ---------- Escala tipográfica ---------- */
   --t-display: 60px;
   --t-h1:      36px;
@@ -1081,16 +1021,13 @@ body.deck-mode-present .slide.is-active {
   --t-body:    14px;
   --t-small:   12px;
   --t-micro:   10.5px;
-
   --lh-tight:  1.15;
   --lh-snug:   1.3;
   --lh-normal: 1.5;
-
   /* ---------- Letter-spacing ---------- */
   --tracking-tight: -0.015em;
   --tracking-meta:  0.12em;
 }
-
 /* =========================================================
    Temas de color — 3 variantes para alternar entre presentaciones
    Aplicar añadiendo la clase al <body> (o a <main class="deck">):
@@ -1099,7 +1036,6 @@ body.deck-mode-present .slide.is-active {
      <body class="theme-bronze">
    Cada plantilla cae al tema "navy" si no se indica nada.
    ========================================================= */
-
 /* Tema A · Navy (default) — ya está definido en :root, no hace falta override */
 .theme-navy {
   --brand:       oklch(0.28 0.05 255);
@@ -1107,7 +1043,6 @@ body.deck-mode-present .slide.is-active {
   --accent:      oklch(0.55 0.13 250);
   --accent-soft: oklch(0.95 0.03 250);
 }
-
 /* Tema B · Graphite — carbón neutro + acento teal */
 .theme-graphite {
   --brand:       oklch(0.26 0.012 240);
@@ -1115,7 +1050,6 @@ body.deck-mode-present .slide.is-active {
   --accent:      oklch(0.52 0.085 200);
   --accent-soft: oklch(0.95 0.025 200);
 }
-
 /* Tema C · Bronze — marrón cálido + acento ámbar tostado */
 .theme-bronze {
   --brand:       oklch(0.32 0.045 55);
@@ -1124,7 +1058,11 @@ body.deck-mode-present .slide.is-active {
   --accent-soft: oklch(0.95 0.035 65);
 }
 </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 </head>
+<!-- Opciones de tema: theme-navy (default) | theme-graphite | theme-bronze. Ver shared/tokens.css -->
 <body class="theme-graphite">
   <main class="deck">
 
@@ -1135,8 +1073,8 @@ body.deck-mode-present .slide.is-active {
         <div class="cover">
           <div class="cover__rule"></div>
           <div>
-            <p class="cover__eyebrow">Plantilla 04 · Propuesta / Business Case</p>
-            <h1 class="cover__title">Capacitaciones en IA</h1>
+            <p class="cover__eyebrow">Propuesta · Business case</p>
+            <h1 class="cover__title"></h1>
             <p class="cover__subtitle">Expandir el uso efectivo de la IA en más equipos</p>
           </div>
           <dl class="cover__meta">
@@ -1147,7 +1085,7 @@ body.deck-mode-present .slide.is-active {
           </dl>
         </div>
       </div>
-      <footer class="slide__footer"><span>Confidencial — Uso interno</span><span>Pack de plantillas ejecutivas</span></footer>
+      <footer class="slide__footer"><span>Confidencial — Uso interno</span><span>Documento ejecutivo interno</span></footer>
     </section>
 
     <!-- ===== SLIDE 2 — PROBLEMA ACTUAL ===== -->
@@ -1427,7 +1365,7 @@ body.deck-mode-present .slide.is-active {
           <div class="cover__rule"></div>
           <div>
             <p class="cover__eyebrow">Versión express · 3 slides</p>
-            <h1 class="cover__title">Capacitaciones en IA</h1>
+            <h1 class="cover__title"></h1>
             <p class="cover__subtitle">Expandir el uso efectivo de la IA en más equipos</p>
           </div>
           <dl class="cover__meta">

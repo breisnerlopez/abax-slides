@@ -163,6 +163,35 @@
       "title": "Slide 1 - Portada",
       "placeholders": [
         {
+          "key": "Título navegador",
+          "concept": "Titulo del navegador (<title>) del documento.",
+          "type": "text",
+          "examples": [
+            "Ejemplo · Arquitectura — API Gateway Fintech",
+            "Ejemplo · Arquitectura — Motor de Recomendaciones",
+            "Ejemplo · Arquitectura — Plataforma de Eventos"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Eyebrow portada",
+          "concept": "Eyebrow descriptivo encima del titulo de portada.",
+          "type": "text",
+          "examples": [
+            "Ejemplo · API Gateway · Comité técnico",
+            "Ejemplo · Reco-engine · Comité técnico",
+            "Ejemplo · Eventos · Comité técnico"
+          ],
+          "optional": true
+        },
+        {
+          "key": "Pie del documento",
+          "concept": "Texto del pie de portada al lado de la clasificacion (info adicional).",
+          "type": "text",
+          "examples": ["Pack de plantillas ejecutivas"],
+          "optional": true
+        },
+        {
           "key": "Área / Jefatura",
           "concept": "Area o jefatura emisora mostrada en el brand-mark de la portada.",
           "type": "text",

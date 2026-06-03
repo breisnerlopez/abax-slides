@@ -753,42 +753,6 @@
       ]
     },
     {
-      "id": "branding",
-      "title": "Branding y meta",
-      "placeholders": [
-        {
-          "key": "Título navegador",
-          "concept": "Texto del <title> del HTML — aparece en la pestaña del navegador y como nombre al guardar como PDF.",
-          "type": "text",
-          "examples": [
-            "Seguimiento de equipos"
-          ],
-          "optional": true,
-          "guidance": "Si no se personaliza, usa el tipo de presentación (default de la plantilla)."
-        },
-        {
-          "key": "Eyebrow portada",
-          "concept": "Texto pequeño sobre el título principal de la portada.",
-          "type": "text",
-          "examples": [
-            "Seguimiento de equipos"
-          ],
-          "optional": true,
-          "guidance": "Mantén 2–4 palabras."
-        },
-        {
-          "key": "Pie del documento",
-          "concept": "Texto institucional del footer del slide de portada.",
-          "type": "text",
-          "examples": [
-            "Documento ejecutivo interno"
-          ],
-          "optional": true,
-          "guidance": "Default 'Documento ejecutivo interno'."
-        }
-      ]
-    },
-    {
       "id": "express-bloqueos",
       "title": "Slides 11-12 — Versión express (estado y necesidades)",
       "placeholders": [
